@@ -1,40 +1,31 @@
 # subject-in-swe
 
-مواقع مراجعة لثلاث مواد في هندسة البرمجيات.
+Exam revision websites for three Software Engineering courses.
 
-**مراجعة غير رسمية.** ليست من الجامعة ولا من أساتذة المواد، وقد تحتوي أخطاء. المرجع هو سلايدات المادة.
+**Live site:** https://frezx99.github.io/subject-in-swe/
 
-الموقع: https://frezx99.github.io/subject-in-swe/
+> Unofficial study material. It is not from the university or the course instructors and may contain mistakes. The course slides are the reference.
 
-## وش يسوي كل ملف
+## Files
 
-| الملف | وظيفته |
+| File | What it does |
 |---|---|
-| `index.html` | الصفحة الرئيسية، فيها ثلاث بطاقات توديك لكل مادة |
-| `se3102/index.html` | موقع تصميم ومعمارية البرمجيات: شرح الشباتر وأسئلة التدريب |
-| `se3104/index.html` | موقع هندسة تطبيقات الجوال والويب: شرح وأسئلة وألعاب |
-| `se4705/index.html` | موقع موضوعات مختارة: شرح وأسئلة واختبار وألعاب |
-| `THIRD-PARTY-NOTICES.md` | رخص المكتبات والخطوط المستخدمة (لا تحذفه) |
-| `.nojekyll` | ملف فاضي يقول لـ GitHub Pages: انشر الملفات كما هي |
-| `README.md` | هذا الملف |
+| `index.html` | Home page with a card linking to each course |
+| `se3102/index.html` | Software Design and Architecture: chapter notes and practice questions |
+| `se3104/index.html` | Mobile and Web Application Engineering: notes, practice questions and quiz games |
+| `se4705/index.html` | Selected Topics in Software Engineering: notes, practice questions, mixed final exam and quiz games |
+| `THIRD-PARTY-NOTICES.md` | Licenses of the libraries and fonts used (keep this file) |
+| `.nojekyll` | Empty file that tells GitHub Pages to publish the files as they are |
+| `README.md` | This file |
 
-كل موقع ملف واحد فيه التصميم (CSS) والبرمجة (JavaScript) والأسئلة. بدون سيرفر ولا قاعدة بيانات، وتقدم الطالب يحفظ في متصفحه.
+## How it works
 
-## النشر على GitHub Pages
-1. افتح **Settings** في الـ repo ثم **Pages**.
-2. في **Source** اختر **Deploy from a branch**.
-3. اختر **main** والمجلد **/ (root)** ثم **Save**.
-4. انتظر دقيقة تقريباً وافتح الرابط فوق.
+Each course is a single HTML file containing its styles, scripts and questions. There is no server or database, and study progress is saved in the visitor's browser.
 
-أي تعديل ترفعه على `main` ينتشر تلقائياً.
+## Built with
 
-## Pages ولا Actions؟
-- **Pages**: الاستضافة، يعني المكان اللي يعرض موقعك للناس.
-- **Actions**: روبوت ينفذ أوامر تلقائياً (بناء، اختبار، نشر) إذا صار شي مثل رفع كود.
+HTML, CSS and JavaScript, with components from [React Bits](https://reactbits.dev) running on Preact and bundled with esbuild. React Bits components may not be sold or redistributed on their own.
 
-هنا ما تحتاج تكتب أي Action لأن الملفات جاهزة. (GitHub يشغّل Action داخلي من نفسه وقت النشر، وبتشوفه في تبويب Actions.)
+## Contact
 
-## التقنيات والحقوق
-HTML و CSS و JavaScript، مع عناصر من [React Bits](https://reactbits.dev) على Preact ومجمعة بـ esbuild. رخص المكتبات في `THIRD-PARTY-NOTICES.md`. عناصر React Bits لا يجوز بيعها أو إعادة توزيعها وحدها.
-
-التواصل: [@frezx99_](https://x.com/frezx99_)
+[@frezx99_](https://x.com/frezx99_)
