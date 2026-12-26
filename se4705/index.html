@@ -209,6 +209,56 @@ main:has(.gnext),main:has(.gdock){padding-bottom:110px}
 @media(min-width:900px){main:has(.swipe) .gnext+p{margin-top:12px!important}main:has(.swipe) .gnext{position:static!important;display:block;margin-top:16px!important}.gdock{position:static;margin-top:20px}.gdock button{box-shadow:none}.fb{margin-bottom:0}.swipe{min-height:160px!important}}
 @media(min-width:700px) and (min-height:501px){main:has(>.qnav){display:flex;flex-direction:column}main>.qnav{order:1;top:auto;bottom:0;margin:12px 0 0}main>.qnav~.row{order:2;margin-top:8px}main:has(>.qnav) .fb{scroll-margin-bottom:96px}}
 </style>
+<style>
+.qmap{order:3;box-sizing:border-box;width:100%;margin:16px 0;border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:16px;padding:4px 12px}
+.qmap summary{min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none}
+.qmap summary::-webkit-details-marker{display:none}
+.qmap summary::before{content:"";width:0;height:0;border-inline:6px solid transparent;border-top:8px solid currentColor}
+.qmap:not([open]) summary::before{transform:rotate(90deg)}
+.qmap:not([open]):dir(ltr) summary::before{transform:rotate(-90deg)}
+.qmap summary span{margin-inline-start:auto;font-weight:500;font-size:14px;opacity:.75}
+.qmap ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px;margin:0;padding:4px 2px 10px;list-style:none;max-height:min(46vh,340px);overflow:auto}
+.qmap li{margin:0;padding:0}
+.qmap li::before,.qmap li::after{content:none}
+.qmap li button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;height:44px;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.qmap li button.big{font-size:13px}
+.qmap li button.ok{background:#8fe0ae;border-color:#2f8f5b;color:#10180f}
+.qmap li button.no{background:#ff968c;border-color:#c0453c;color:#1d0e0c}
+.qmap li button[aria-current]{outline:2px solid currentColor;outline-offset:-4px;border-width:2px}
+.qmap li button:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,currentColor 55%,transparent)}
+</style>
+<script>
+/* qmap: jump to any question; states[i] is null (not answered), true or false */
+window.QMAP=function(states,current,go){
+  var ar=(document.documentElement.lang||'').indexOf('ar')===0;
+  var el=function(t){return document.createElement(t);};
+  var box=el('details'),sum=el('summary'),count=el('span'),list=el('ol'),open=true;
+  try{open=localStorage.getItem('qmap-open')!=='0';}catch(e){}
+  if(window.__qmapOpen!==undefined) open=window.__qmapOpen;
+  box.className='qmap';box.open=open;
+  sum.textContent=ar?'كل الأسئلة':'All questions';
+  count.textContent='\u2066'+states.filter(function(s){return s!=null;}).length+' / '+states.length+'\u2069';
+  sum.appendChild(count);
+  sum.addEventListener('click',function(){window.__qmapOpen=!box.open;try{localStorage.setItem('qmap-open',box.open?'0':'1');}catch(e){}});
+  /* the quiz's own Enter shortcut must not fire while opening or closing the box */
+  sum.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')e.stopPropagation();});
+  var here;
+  states.forEach(function(s,i){
+    var li=el('li'),b=el('button');b.type='button';b.textContent=i+1;
+    if(s!=null)b.className=s?'ok':'no';
+    if(i>=99)b.className+=' big';
+    var state=s==null?(ar?'بدون إجابة':'not answered'):s?(ar?'صحيحة':'correct'):(ar?'خاطئة':'wrong');
+    b.setAttribute('aria-label',(ar?'السؤال ':'Question ')+(i+1)+(ar?'، ':', ')+state);
+    if(i===current){b.setAttribute('aria-current','step');here=b;}
+    b.addEventListener('click',function(){go(i);});
+    li.appendChild(b);list.appendChild(li);
+  });
+  box.appendChild(sum);box.appendChild(list);
+  /* long sets scroll inside the box: keep the current number in view */
+  requestAnimationFrame(function(){ if(here&&list.scrollHeight>list.clientHeight) list.scrollTop=here.parentNode.offsetTop-list.offsetTop-list.clientHeight/2; });
+  return box;
+};
+</script>
 </head>
 <body>
 <main id="app"></main>
@@ -1659,7 +1709,8 @@ function quiz(){
   h('section',{class:'card'},h('div',{class:'tag cap mut'},h('span',null,types[q.type]),/^ch-|^full-/.test(view.key)?null:h('span',null,T('Chapter ','الشابتر ')+q.ch)),h('h2',{class:'q'},P(q.q))),
   h('div',{class:'stack',style:'--s:8px'},q.opts.map((o,i)=>btn([h('span',{class:'k'},letter(q,i)),h('span',{dir:'auto'},P(o)),done&&i===q.ans?RB.mark(true,24):done&&i===a?RB.mark(false,24):null],()=>answer(i),'opt'+(done&&i===q.ans?' ok':done&&i===a?' no':''),{'aria-disabled':done?'true':null}))),
   h('div',{'aria-live':'polite'},done?h('div',{class:'fb '+(right?'ok':'no')},verdict(right),right?null:h('p',null,T('Right answer: ','الإجابة الصحيحة: '),h('b',{dir:'auto'},P(q.opts[q.ans]))),h('p',null,P(q.ex))):null)),
-  !left?null:h('div',{class:'row fill'},btn(armed?T('Tap again to finish','اضغط مرة أخرى للإنهاء'):T('Finish now','أنهِ الآن'),()=>{if(armed)return finish();armed=true;render()}))];
+  !left?null:h('div',{class:'row fill'},btn(armed?T('Tap again to finish','اضغط مرة أخرى للإنهاء'):T('Finish now','أنهِ الآن'),()=>{if(armed)return finish();armed=true;render()})),
+  QMAP(s.ids.map(x=>s.ans[x]==null?null:s.ans[x]===Q[x].ans),s.i,j=>move(j-s.i))];
 }
 function result(){
  const s=S.saved[view.key],right=s.ids.filter(id=>s.ans[id]===Q[id].ans).length,p=s.pct;

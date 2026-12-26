@@ -542,6 +542,56 @@ html[lang=ar] body,html[lang=ar] body *:not(svg):not(svg *),[lang=ar],[lang=ar] 
 html[lang=ar] body{line-height:1.8}
 @media(min-width:700px) and (min-height:501px){.quiz:has(>.dock.qnav){display:flex;flex-direction:column}.quiz>.dock.qnav:not([hidden]){order:1;top:auto;bottom:0;margin:12px 0 0}.quiz>.dock.qnav~.tail{order:2}.quiz .qstage{min-height:calc(100vh - 230px)}.quiz .fb{scroll-margin-bottom:96px}}
 </style>
+<style>
+.qmap{order:3;box-sizing:border-box;width:100%;margin:16px 0;border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:16px;padding:4px 12px}
+.qmap summary{min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none}
+.qmap summary::-webkit-details-marker{display:none}
+.qmap summary::before{content:"";width:0;height:0;border-inline:6px solid transparent;border-top:8px solid currentColor}
+.qmap:not([open]) summary::before{transform:rotate(90deg)}
+.qmap:not([open]):dir(ltr) summary::before{transform:rotate(-90deg)}
+.qmap summary span{margin-inline-start:auto;font-weight:500;font-size:14px;opacity:.75}
+.qmap ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px;margin:0;padding:4px 2px 10px;list-style:none;max-height:min(46vh,340px);overflow:auto}
+.qmap li{margin:0;padding:0}
+.qmap li::before,.qmap li::after{content:none}
+.qmap li button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;height:44px;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.qmap li button.big{font-size:13px}
+.qmap li button.ok{background:#8fe0ae;border-color:#2f8f5b;color:#10180f}
+.qmap li button.no{background:#ff968c;border-color:#c0453c;color:#1d0e0c}
+.qmap li button[aria-current]{outline:2px solid currentColor;outline-offset:-4px;border-width:2px}
+.qmap li button:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,currentColor 55%,transparent)}
+</style>
+<script>
+/* qmap: jump to any question; states[i] is null (not answered), true or false */
+window.QMAP=function(states,current,go){
+  var ar=(document.documentElement.lang||'').indexOf('ar')===0;
+  var el=function(t){return document.createElement(t);};
+  var box=el('details'),sum=el('summary'),count=el('span'),list=el('ol'),open=true;
+  try{open=localStorage.getItem('qmap-open')!=='0';}catch(e){}
+  if(window.__qmapOpen!==undefined) open=window.__qmapOpen;
+  box.className='qmap';box.open=open;
+  sum.textContent=ar?'كل الأسئلة':'All questions';
+  count.textContent='\u2066'+states.filter(function(s){return s!=null;}).length+' / '+states.length+'\u2069';
+  sum.appendChild(count);
+  sum.addEventListener('click',function(){window.__qmapOpen=!box.open;try{localStorage.setItem('qmap-open',box.open?'0':'1');}catch(e){}});
+  /* the quiz's own Enter shortcut must not fire while opening or closing the box */
+  sum.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')e.stopPropagation();});
+  var here;
+  states.forEach(function(s,i){
+    var li=el('li'),b=el('button');b.type='button';b.textContent=i+1;
+    if(s!=null)b.className=s?'ok':'no';
+    if(i>=99)b.className+=' big';
+    var state=s==null?(ar?'بدون إجابة':'not answered'):s?(ar?'صحيحة':'correct'):(ar?'خاطئة':'wrong');
+    b.setAttribute('aria-label',(ar?'السؤال ':'Question ')+(i+1)+(ar?'، ':', ')+state);
+    if(i===current){b.setAttribute('aria-current','step');here=b;}
+    b.addEventListener('click',function(){go(i);});
+    li.appendChild(b);list.appendChild(li);
+  });
+  box.appendChild(sum);box.appendChild(list);
+  /* long sets scroll inside the box: keep the current number in view */
+  requestAnimationFrame(function(){ if(here&&list.scrollHeight>list.clientHeight) list.scrollTop=here.parentNode.offsetTop-list.offsetTop-list.clientHeight/2; });
+  return box;
+};
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -1761,9 +1811,11 @@ function quiz(){
   dock.classList.add("qnav");
   var tail=h("div",{"class":"tail"});
   var root=h("div",{"class":"quiz"},h("h1",null,runName(run)),pills,segs,dock,stage,tail);
+  var qmapAt=h("div",{style:{order:"3"}}); root.appendChild(qmapAt);
 
   function head(at){
     var t=tally(run);
+    qmapAt.textContent=""; qmapAt.appendChild(QMAP(run.items.map(function(q,j){ return run.log[j]==null?null:run.log[j]===Q[q.k].a; }),at,function(j){ run.cur=j; keep(); show(); window.scrollTo(0,0); }));
     pills.textContent="";
     add(pills,[h("span",{"class":"pill"},"Question "+(at+1)+" / "+n),h("span",{"class":"pill"},tr("Score "+t.points).replace(String(t.points),""),RB.count("score",t.points)),t.streak>1?h("span",{"class":"pill streak"},"Streak "+t.streak):null]);
     segs.setAttribute("aria-valuenow",answered(run));
