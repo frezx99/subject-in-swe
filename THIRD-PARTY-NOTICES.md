@@ -713,3 +713,9 @@ SOFTWARE.
 
 ## GSAP copyright
 @license Copyright 2008-2026, GreenSock. All rights reserved. Subject to the terms at https://gsap.com/standard-license
+
+## Home page: terminal window style
+Adapted from a card by mrhyddenn on Uiverse (https://uiverse.io), MIT License.
+
+## Home page: X logo
+Path from Simple Icons (https://simpleicons.org), CC0 1.0. The X logo is a trademark of X Corp.
