@@ -543,7 +543,8 @@ html[lang=ar] body{line-height:1.8}
 @media(min-width:700px) and (min-height:501px){.quiz:has(>.dock.qnav){display:flex;flex-direction:column}.quiz>.dock.qnav:not([hidden]){order:1;top:auto;bottom:0;margin:12px 0 0}.quiz>.dock.qnav~.tail{order:2}.quiz .qstage{min-height:calc(100vh - 230px)}.quiz .fb{scroll-margin-bottom:96px}}
 </style>
 <style>
-.qmap{order:3;box-sizing:border-box;width:100%;margin:16px 0;border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:16px;padding:4px 12px}
+@media(min-width:700px) and (min-height:501px){.quiz:has(>.dock.qnav){min-height:calc(100vh - 120px)}.quiz .qstage{min-height:0}.qmap-wrap{margin-bottom:auto}}
+.qmap{box-sizing:border-box;width:100%;margin:16px 0;border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:16px;padding:4px 12px}
 .qmap summary{min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none}
 .qmap summary::-webkit-details-marker{display:none}
 .qmap summary::before{content:"";width:0;height:0;border-inline:6px solid transparent;border-top:8px solid currentColor}
@@ -1811,7 +1812,7 @@ function quiz(){
   dock.classList.add("qnav");
   var tail=h("div",{"class":"tail"});
   var root=h("div",{"class":"quiz"},h("h1",null,runName(run)),pills,segs,dock,stage,tail);
-  var qmapAt=h("div",{style:{order:"3"}}); root.appendChild(qmapAt);
+  var qmapAt=h("div",{"class":"qmap-wrap"}); root.appendChild(qmapAt);
 
   function head(at){
     var t=tally(run);
