@@ -208,6 +208,8 @@ main:has(.gnext),main:has(.gdock){padding-bottom:110px}
 .fb{scroll-margin-bottom:96px}
 @media(min-width:900px){main:has(.swipe) .gnext+p{margin-top:12px!important}main:has(.swipe) .gnext{position:static!important;display:block;margin-top:16px!important}.gdock{position:static;margin-top:20px}.gdock button{box-shadow:none}.fb{margin-bottom:0}.swipe{min-height:160px!important}}
 @media(min-width:700px) and (min-height:501px){main:has(>.qnav){display:flex;flex-direction:column}main>.qnav{order:1;top:auto;bottom:0;margin:12px 0 0}main>.qnav~.row{order:2;margin-top:8px}main:has(>.qnav) .fb{scroll-margin-bottom:96px}}
+.kp{background:var(--tn);border:2px solid var(--ac);border-radius:var(--r);padding:16px}.kp h2{color:var(--ont)}.kp p{color:var(--ont);margin-bottom:8px}.kp li+li{margin-top:10px}
+.kbadge{display:inline-block;margin-top:8px;padding:2px 12px;border-radius:var(--c);background:var(--ac);color:var(--on);font-size:13px;font-weight:600}
 </style>
 <style>
 .qmap{box-sizing:border-box;width:100%;margin:16px 0;border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:16px;padding:4px 12px}
@@ -1466,49 +1468,157 @@ q:[
 ["s","Marketing must react to UserEmailUpdated from another context. Best design?","يجب أن يتفاعل التسويق مع UserEmailUpdated من سياق آخر. التصميم؟",["An event via a broker triggers a function","Share the same database tables","Poll by hand daily","Merge both contexts"],["حدث عبر وسيط يشغل دالة","مشاركة جداول القاعدة","فحص يدوي يومياً","دمج السياقين"],"Loose coupling.","ترابط ضعيف."],
 ["s","Where to start investing effort in DDD?","أين تركز الجهد أولاً في DDD؟",["The core domain","Logging setup","Colour palette","Generic utilities"],["المجال الأساسي","إعداد السجلات","الألوان","أدوات عامة"],"It is the competitive advantage.","هو الميزة التنافسية."]
 ]});
-CH.push({n:8,
-title:["DevOps and Code Management","DevOps وإدارة الكود"],
-overview:["DevOps joins development, deployment and support in one team. It relies on code management, automation and measurement.","يجمع DevOps التطوير والنشر والدعم في فريق واحد، ويعتمد على إدارة الكود والأتمتة والقياس."],
+/* ===== AI-Driven Software Development (file 04) ===== */
+CH.push({n:9,
+title:["AI-Driven Software Development","تطوير البرمجيات المدعوم بالذكاء الاصطناعي"],
+overview:["AI in SE applies machine learning, NLP and intelligent algorithms to software development tasks, across every phase of the lifecycle.","الذكاء الاصطناعي في هندسة البرمجيات يعني تطبيق تعلم الآلة ومعالجة اللغة (NLP) والخوارزميات الذكية على مهام التطوير، في كل مراحل دورة الحياة."],
 sections:[
-[["DevOps","DevOps"],["The traditional model had separate development, release and support teams, causing delays. DevOps came from agile, Amazon's service teams, and software as a service on the cloud.","النموذج التقليدي بفرق منفصلة للتطوير والإصدار والدعم سبب التأخير. ظهر DevOps من Agile وفرق الخدمات في Amazon والبرمجيات كخدمة على السحابة."],[["Principles: everyone is responsible; automate everything possible; measure first, change later","المبادئ: الجميع مسؤول، أتمت كل ما يمكن، قِس أولاً ثم غيّر"],["Benefits: faster deployment, reduced risk, faster repair, productive teams","الفوائد: نشر أسرع، مخاطر أقل، إصلاح أسرع، فرق أكثر إنتاجية"]]],
-[["Code management and Git","إدارة الكود و Git"],["Practices to manage an evolving codebase so developers do not overwrite each other. Git (Linus Torvalds, 2005) is distributed: every computer holds a clone.","ممارسات لإدارة الكود المتطور حتى لا يمسح المطورون عمل بعضهم. Git (Linus Torvalds عام 2005) موزع: كل جهاز يحمل نسخة كاملة."],[["Areas: code transfer, version storage, merging and branching, version information","المجالات: نقل الكود، حفظ الإصدارات، الدمج والتفريع، معلومات الإصدارات"],["Features: identification, change history, independent development, project support, storage management","الميزات: تعريف الإصدارات، سجل التغيير، تطوير مستقل، دعم المشروع، إدارة التخزين"],["Benefits: resilience, speed, flexibility","الفوائد: الصمود والسرعة والمرونة"]]],
-[["Integration","التكامل"],["Continuous integration builds and tests on every push. Do not break the build: integrate and test locally first. Incremental builds rebuild only what changed, using dependencies and timestamps.","التكامل المستمر يبني ويختبر مع كل دفع (push). لا تكسر البناء: ادمج واختبر محلياً أولاً. البناء التزايدي يعيد بناء المتغير فقط بالاعتماد على التبعيات والتوقيتات."],[["Recompile if the source (or a dependency) is newer than the compiled code","أعد الترجمة إذا كان المصدر (أو تبعيته) أحدث من الملف المترجم"],["Small changes make bugs easier to find","التغييرات الصغيرة تسهل إيجاد الأخطاء"]]],
-[["Delivery, IaC and containers","التسليم و IaC والحاويات"],["Continuous delivery keeps the system ready by testing in a replica of production. Continuous deployment releases every change. Infrastructure as code describes servers in machine-readable models (Puppet, Chef). Docker images come from a Dockerfile.","التسليم المستمر يبقي النظام جاهزاً باختباره في بيئة مطابقة للإنتاج. النشر المستمر يطلق كل تغيير. البنية ككود تصف الخوادم بنماذج تقرؤها الآلة (Puppet و Chef). صور Docker تبنى من Dockerfile."],[["IaC: visibility, reproducibility, reliability, recovery","IaC: الوضوح، قابلية التكرار، الموثوقية، الاسترجاع"],["Continuous deployment: lower cost, faster fixes, faster feedback, A/B testing","النشر المستمر: تكلفة أقل، إصلاح أسرع، تغذية راجعة أسرع، اختبار A/B"]]],
-[["Measurement","القياس"],["Four types: process, service, usage and business success. Payal Chakravarty (IBM) suggests a scorecard of 9 metrics.","أربعة أنواع: العملية والخدمة والاستخدام ونجاح العمل. تقترح Payal Chakravarty من IBM بطاقة من 9 مقاييس."],[["Should fall: failed deployments, mean time to recovery, lead time, complaints","يجب أن تنخفض: النشرات الفاشلة، متوسط زمن الاستعادة، زمن التسليم، الشكاوى"],["Should rise: deployment frequency, changed lines shipped, new customers","يجب أن ترتفع: تكرار النشر، الأسطر المشحونة، العملاء الجدد"],["Availability and performance stable or better","التوفر والأداء ثابتان أو أفضل"]]]],
-terms:[["DevOps",["Same team develops, deploys and supports","الفريق نفسه يطور وينشر ويدعم"]],["Repository",["Shared store of files, versions and their information","مخزن مشترك للملفات وإصداراتها ومعلوماتها"]],["Branch",["Independent version for separate changes","نسخة مستقلة للتغييرات"]],["Continuous integration",["Build and test on every push","بناء واختبار مع كل دفع"]],["Continuous delivery",["Changed system always ready for customers","النظام المعدل جاهز دائماً للعملاء"]],["Continuous deployment",["Every change is released to users","كل تغيير ينشر للمستخدمين"]],["Infrastructure as code",["Machine-readable model of infrastructure","نموذج للبنية تقرؤه الآلة"]],["Container",["Stand-alone execution environment on an OS","بيئة تنفيذ مستقلة فوق نظام التشغيل"]]],
-tips:[["Distinguish integration, delivery and deployment","فرّق بين التكامل والتسليم والنشر"],["Know which metrics should go up or down","اعرف أي المقاييس ترتفع وأيها تنخفض"],["Be ready to decide whether a file must be recompiled","استعد لتقرير هل يعاد ترجمة الملف"]],
+[["AI in SE: tools and benefits","الأدوات والفوائد"],["Tools learn code patterns, make predictions (e.g., bug likelihood) and automate complex tasks.","الأدوات تتعلم أنماط الكود وتتنبأ (مثل احتمال الأخطاء) وتؤتمت المهام المعقدة."],[
+["GitHub Copilot: AI pair programmer (2021), powered by OpenAI Codex","GitHub Copilot: مبرمج مساعد (2021) يعتمد على OpenAI Codex"],
+["OpenAI Codex: writes code, fixes bugs and creates pull requests","OpenAI Codex: يكتب الكود ويصلح الأخطاء وينشئ pull requests"],
+["Diffblue Cover: reinforcement learning to generate Java unit tests","Diffblue Cover: تعلم معزز لتوليد اختبارات وحدة بلغة Java"],
+["Appvance IQ: generates and runs thousands of UI/API tests","Appvance IQ: يولّد وينفذ آلاف اختبارات UI/API"],
+["Copilot study: ~55% faster, 85% more confident, 90% more fulfilled, 95% enjoyed coding more","دراسة Copilot: أسرع بنحو 55%، و85% أكثر ثقة، و90% أكثر رضا، و95% استمتعوا أكثر"],
+["Benefits: productivity, code quality, intelligent automation","الفوائد: الإنتاجية وجودة الكود والأتمتة الذكية"]]],
+[["AI4SE vs SE4AI","AI4SE مقابل SE4AI"],["Two sides that are closely related and complementary.","وجهان مترابطان ومتكاملان."],[
+["AI4SE: using AI to improve software engineering tasks","AI4SE: استخدام الذكاء الاصطناعي لتحسين مهام هندسة البرمجيات"],
+["SE4AI: applying SE practices to build and maintain AI systems","SE4AI: تطبيق ممارسات هندسة البرمجيات لبناء أنظمة الذكاء الاصطناعي وصيانتها"],
+["Focus: AI4SE helps developers, SE4AI builds the AI","التركيز: AI4SE يساعد المطورين وSE4AI يبني الذكاء الاصطناعي"],
+["Goal: automate dev tasks vs rigorous engineering for scalable AI","الهدف: أتمتة مهام التطوير مقابل هندسة صارمة لأنظمة قابلة للتوسع"]]],
+[["Requirements and design","المتطلبات والتصميم"],["AI finds problems early and suggests designs.","الذكاء الاصطناعي يكشف المشاكل مبكراً ويقترح التصاميم."],[
+["IBM RQA: Watson tool in DOORS that catches vague requirements; up to 60% lower defect cost","IBM RQA: أداة Watson داخل DOORS تكشف المتطلبات الغامضة، وتقلل كلفة العيوب حتى 60%"],
+["NLP (BERT, GPT) extracts and validates requirements","نماذج NLP مثل BERT وGPT تستخرج المتطلبات وتتحقق منها"],
+["NER: identifies actors and functionalities, gives contextual clarity","NER: يحدد الفاعلين والوظائف ويوضح المعنى حسب السياق"],
+["Design: detects patterns such as Singleton, optimises architecture trade-offs","التصميم: اكتشاف أنماط مثل Singleton وموازنة خيارات المعمارية"],
+["ChatGPT for UML: brute force, start small and grow, focus on the problem's goal","ChatGPT لرسم UML: إدخال المشكلة كاملة، أو البدء صغيراً ثم التوسع، أو التركيز على هدف المشكلة"]]],
+[["Coding, testing and debugging","البرمجة والاختبار وتتبع الأخطاء"],["AI writes code and tests, and predicts where bugs are.","الذكاء الاصطناعي يكتب الكود والاختبارات ويتنبأ بمكان الأخطاء."],[
+["Code completion and code synthesis from comments or specifications","إكمال الكود وتوليده من التعليقات أو المواصفات"],
+["Defect prediction: code metrics (complexity, churn, previous bugs); ADE-QVAET ~98% F1","التنبؤ بالعيوب من مقاييس الكود (التعقيد وكثرة التغيير والأخطاء السابقة)؛ نموذج ADE-QVAET نحو 98% F1"],
+["Vibe Coding: AI produces code; lower barrier to entry","Vibe Coding: الذكاء الاصطناعي ينتج الكود ويسهّل دخول غير المبرمجين"],
+["Diffblue: JUnit tests up to 250x faster than manual","Diffblue: اختبارات JUnit أسرع من اليدوي حتى 250 مرة"],
+["Log mining (e.g., Isolation Forest) detects anomalies; NLP suggests root causes","تحليل السجلات (مثل Isolation Forest) يكشف الشذوذ، وNLP يقترح السبب الجذري"]]],
+[["Maintenance, management and delivery","الصيانة والإدارة والتسليم"],["AI continues after coding.","دور الذكاء الاصطناعي يستمر بعد البرمجة."],[
+["Predictive maintenance from telemetry; code smell detection (e.g., God Class)","صيانة تنبؤية من بيانات التشغيل، وكشف روائح الكود مثل God Class"],
+["Project management: effort estimation and risk prediction","إدارة المشاريع: تقدير الجهد والتنبؤ بالمخاطر"],
+["QA and documentation: trend quality metrics, generate comments and README files","الجودة والتوثيق: تتبع مقاييس الجودة وتوليد التعليقات وملفات README"],
+["CI/CD: SonarQube and DeepCode analyse commits; Harness.ai can roll back a risky canary","CI/CD: أدوات SonarQube وDeepCode تحلل كل commit، وHarness.ai يتراجع عن نشر canary خطر"],
+["AI won't replace programmers; engineers supervise it","الذكاء الاصطناعي لن يستبدل المبرمجين، بل يشرف عليه المهندس"]]]],
+terms:[["AI4SE",["Using AI techniques to improve software engineering tasks","استخدام تقنيات الذكاء الاصطناعي لتحسين مهام هندسة البرمجيات"]],["SE4AI",["Applying SE practices to build and maintain AI systems","تطبيق ممارسات هندسة البرمجيات لبناء أنظمة الذكاء الاصطناعي"]],["NLP",["Natural language processing","معالجة اللغة الطبيعية"]],["LLM",["Large language model","نموذج لغوي كبير"]],["NER",["Identifies and classifies key entities in text","يحدد الكيانات المهمة في النص ويصنفها"]],["GitHub Copilot",["AI pair programmer inside the IDE","مبرمج مساعد داخل بيئة التطوير"]],["Diffblue Cover",["AI agent that generates Java unit tests","وكيل ذكي يولّد اختبارات Java"]],["Vibe Coding",["Using AI to produce code","استخدام الذكاء الاصطناعي لإنتاج الكود"]],["Code smell",["A sign of poor code design","علامة على تصميم كود ضعيف"]]],
+tips:[["Do not swap AI4SE and SE4AI","لا تخلط بين AI4SE وSE4AI"],["Match each tool to its job (RQA, Copilot, Diffblue, Appvance, Harness.ai)","اربط كل أداة بعملها"],["Know which AI technique belongs to which lifecycle phase","اعرف كل تقنية لأي مرحلة من دورة الحياة"]],
 q:[
-["m","DevOps is short for","DevOps اختصار",["Development and Operations","Device Operations","Design and Optimization","Delivery Options"],["Development + Operations","Device Operations","Design and Optimization","Delivery Options"],"One team for development and operations.","فريق واحد للتطوير والتشغيل."],
-["m","Which is a DevOps principle?","أي من مبادئ DevOps؟",["Measure first, change later","Change first, measure never","Deploy manually","One person owns everything"],["قِس أولاً ثم غيّر","غيّر أولاً ولا تقس","انشر يدوياً","شخص واحد يملك كل شيء"],"Data informs changes.","البيانات توجه التغيير."],
-["m","Who developed Git?","من طور Git؟",["Linus Torvalds","Eric Evans","Geert Hofstede","Payal Chakravarty"],null,"In 2005 for the Linux kernel.","عام 2005 لنواة Linux."],
-["m","Git is a","Git هو",["Distributed version control system","Centralized database","Container engine","Monitoring tool"],["نظام إدارة إصدارات موزع","قاعدة بيانات مركزية","محرك حاويات","أداة مراقبة"],"Each user has a clone.","لكل مستخدم نسخة."],
-["m","Building and testing on every push is","البناء والاختبار مع كل دفع هو",["Continuous integration","Continuous billing","A/B testing","Chaos engineering"],["التكامل المستمر","الفوترة المستمرة","اختبار A/B","هندسة الفوضى"],"CI.","CI."],
-["m","Which tools automate infrastructure configuration?","أي أدوات تؤتمت إعداد البنية؟",["Puppet and Chef","LIME and SHAP","Jaeger and Zipkin","Zuul and Hystrix"],["Puppet و Chef","LIME و SHAP","Jaeger و Zipkin","Zuul و Hystrix"],"Configuration management tools.","أدوات إدارة الإعدادات."],
-["m","A Docker image is specified using a","تُحدد صورة Docker باستخدام",["Dockerfile","Context Map","Makefile only","Scorecard"],null,"Infrastructure as code.","بنية ككود."],
-["m","Which metric should decrease?","أي مقياس يجب أن ينخفض؟",["Mean time to recovery","Deployment frequency","New customers","Availability"],["متوسط زمن الاستعادة","تكرار النشر","العملاء الجدد","التوفر"],"Faster recovery is better.","الاستعادة الأسرع أفضل."],
-["m","How many metrics are in the suggested scorecard?","كم مقياساً في البطاقة المقترحة؟",["9","4","6","12"],null,"Chakravarty's 9 metrics.","تسعة مقاييس."],
-["m","Analysing how customers use the product is","تحليل كيفية استخدام العملاء للمنتج هو",["Usage measurement","Process measurement","Service measurement","Build measurement"],["قياس الاستخدام","قياس العملية","قياس الخدمة","قياس البناء"],"One of four types.","أحد الأنواع الأربعة."],
-["t","In DevOps, only the support team is responsible for failures.","في DevOps فريق الدعم وحده مسؤول عن الأعطال.",false,"Everyone is responsible.","الجميع مسؤول."],
-["t","Committing in Git is a local operation.","الـ commit في Git عملية محلية.",true,"No network transfer needed.","لا يحتاج شبكة."],
-["t","Code management prevents later changes from silently overwriting files.","إدارة الكود تمنع التغييرات اللاحقة من مسح الملفات بصمت.",true,"A new version is created.","ينشأ إصدار جديد."],
-["t","Continuous delivery and continuous deployment are identical.","التسليم المستمر والنشر المستمر متطابقان.",false,"Deployment releases to users automatically.","النشر يطلق للمستخدمين آلياً."],
-["t","Small release increments reduce risk.","الإصدارات الصغيرة تقلل المخاطر.",true,"Less feature interaction.","تفاعل أقل بين الميزات."],
-["s","Bob saves an old copy over Alice's bug fix. What would have prevented it?","حفظ Bob نسخة قديمة فوق إصلاح Alice. ما الذي يمنع ذلك؟",["A code management system with merging","A faster computer","More meetings only","A bigger file"],["نظام إدارة كود مع الدمج","حاسب أسرع","اجتماعات فقط","ملف أكبر"],"Branches cannot overwrite without merge.","لا تُكتب الفروع دون دمج."],
-["s","You pushed code and system tests failed. What first?","دفعت كوداً ففشلت اختبارات النظام. ما أول خطوة؟",["Find and fix the problem in your new code","Ignore it","Delete the tests","Push more features"],["إيجاد وإصلاح المشكلة في كودك الجديد","تجاهلها","حذف الاختبارات","دفع ميزات أخرى"],"You broke the build.","لقد كسرت البناء."],
-["s","Source file A is older than its object file, but a class it depends on changed after. Rebuild?","الملف المصدر أقدم من المترجم لكن صنفاً يعتمد عليه تغير بعده. هل يعاد البناء؟",["Yes, the dependency is newer","No, the source is older","Only on Fridays","No, objects never rebuild"],["نعم، التبعية أحدث","لا، المصدر أقدم","يوم الجمعة فقط","لا يعاد أبداً"],"Dependencies are considered.","التبعيات تؤخذ بالحسبان."],
-["s","Test works locally but fails in production due to different libraries. Best fix?","يعمل محلياً ويفشل بالإنتاج لاختلاف المكتبات. ما الحل؟",["Define environments as code or containers","Stop testing","Edit servers by hand","Use more developers"],["تعريف البيئات ككود أو حاويات","إيقاف الاختبار","تعديل الخوادم يدوياً","زيادة المطورين"],"Identical environments.","بيئات متطابقة."],
-["s","Send 10% of users to a new version and compare. What is it?","توجيه 10% من المستخدمين لنسخة جديدة والمقارنة. ما هذا؟",["A/B testing","Incremental build","Branch merge","Code review"],["اختبار A/B","بناء تزايدي","دمج فرع","مراجعة كود"],"A load balancer diverts users.","موزع الحمل يوجههم."],
-["m","Which is a benefit of distributed code management?","أي من فوائد الإدارة الموزعة؟",["Work continues if the shared repo is damaged","No need for merges ever","No storage used","Automatic bug fixing"],["يستمر العمل إذا تضرر المستودع","لا حاجة للدمج أبداً","لا تستهلك تخزيناً","إصلاح تلقائي"],"Clones can restore it.","النسخ تعيده."],
-["m","Which factor helped DevOps arise?","ما العامل الذي ساعد على ظهور DevOps؟",["Release bottleneck after agile sped up development","Fall of cloud computing","Fewer software products","End of testing"],["اختناق الإصدار بعد تسريع Agile","تراجع السحابة","قلة المنتجات","نهاية الاختبار"],"Also Amazon and SaaS.","وكذلك Amazon و SaaS."],
-["m","An integration step includes","من خطوات تكامل النظام",["Loading test data into the database","Writing marketing copy","Hiring testers","Choosing a logo"],["تحميل بيانات الاختبار في القاعدة","كتابة إعلان","توظيف مختبرين","اختيار شعار"],"Part of system building.","من بناء النظام."],
-["m","The test environment before production should be","بيئة الاختبار قبل الإنتاج يجب أن تكون",["A replica of production","Much smaller and different","On paper","Unrelated"],["مطابقة للإنتاج","أصغر ومختلفة","على الورق","لا علاقة لها"],"Staged environment.","بيئة مرحلية."],
-["m","IaC characteristic that lets you revert to a known version","خاصية IaC التي تتيح الرجوع لإصدار معروف",["Recovery","Visibility","Speed","Resilience of staff"],["الاسترجاع Recovery","الوضوح","السرعة","صمود الموظفين"],"Versioned like code.","تُحفظ إصداراتها كالكود."],
-["t","Continuous deployment is only practical for cloud-based services.","النشر المستمر ممكن فقط للخدمات السحابية.",true,"Stated in the key points.","مذكور في النقاط الرئيسية."],
-["t","An incremental build recompiles every file each time.","البناء التزايدي يعيد ترجمة كل الملفات كل مرة.",false,"Only changed ones and dependents.","المتغيرة وتابعاتها فقط."],
-["s","Integration tests run weekly and a bug is hard to locate. Best change?","الاختبارات أسبوعية ويصعب تحديد الخطأ. ما التغيير؟",["Integrate on every push","Integrate monthly","Remove branches","Skip builds"],["التكامل مع كل دفع","التكامل شهرياً","حذف الفروع","تخطي البناء"],"Small changes isolate bugs.","التغييرات الصغيرة تعزل الأخطاء."],
-["s","To deploy without losing running transactions, you should","للنشر دون فقد المعاملات الجارية",["Stop new requests, finish pending ones, then switch","Switch instantly and drop them","Delete the database","Wait a year"],["إيقاف الطلبات الجديدة وإنهاء المعلقة ثم التبديل","التبديل فوراً وإسقاطها","حذف القاعدة","الانتظار سنة"],"Described in the deployment pipeline.","كما في خط النشر."],
-["s","A manager wants to change tools because 'it feels slow'. DevOps advice?","مدير يريد تغيير الأدوات لأنها «تبدو بطيئة». نصيحة DevOps؟",["Collect data first, then decide","Replace everything now","Stop deploying","Blame developers"],["اجمع البيانات أولاً ثم قرر","غيّر كل شيء الآن","أوقف النشر","ألقِ اللوم على المطورين"],"Measure first, change later.","قِس أولاً ثم غيّر."]
+["m","AI in SE means applying","الذكاء الاصطناعي في هندسة البرمجيات يعني تطبيق",["Machine learning, NLP and intelligent algorithms","Only manual code reviews","Only hardware upgrades","Only project schedules"],["تعلم الآلة وNLP والخوارزميات الذكية","المراجعة اليدوية فقط","ترقية العتاد فقط","جداول المشاريع فقط"],"Definition from the lecture.","تعريف المحاضرة."],
+["m","Which tool is described as an AI pair programmer?","أي أداة توصف بأنها مبرمج مساعد؟",["GitHub Copilot","IBM DOORS","Harness.ai","SonarQube"],null,"Copilot suggests code as you type.","Copilot يقترح الكود أثناء الكتابة."],
+["m","GitHub Copilot is powered by","يعتمد GitHub Copilot على",["OpenAI Codex","TensorFlow Extended","IBM Watson","Diffblue"],null,"A GPT-based model trained on public code.","نموذج مبني على GPT ومدرب على كود عام."],
+["m","Diffblue Cover auto-generates unit tests for","يولّد Diffblue Cover اختبارات وحدة للغة",["Java","Python","C++","PHP"],null,"It uses reinforcement learning on Java code.","يستخدم التعلم المعزز على كود Java."],
+["m","Developers using Copilot coded about how much faster?","المطورون مع Copilot كانوا أسرع بنحو؟",["55%","5%","25%","90%"],null,"Empirical study: about 55%.","الدراسة: نحو 55%."],
+["m","IBM Requirements Quality Assistant mainly","أداة IBM RQA وظيفتها الأساسية",["Catches ambiguous requirements in real time","Generates Java unit tests","Deploys canary releases","Draws user interfaces"],["كشف المتطلبات الغامضة لحظياً","توليد اختبارات Java","نشر إصدارات canary","رسم واجهات المستخدم"],"It uses NLP inside IBM DOORS.","تستخدم NLP داخل IBM DOORS."],
+["m","The NLP subtask that identifies actors and dates in text is","مهمة NLP التي تحدد الفاعلين والتواريخ في النص هي",["Named Entity Recognition","Code synthesis","Effort estimation","Log mining"],null,"NER classifies entities into categories.","NER يصنف الكيانات إلى فئات."],
+["m","Which pattern was detected in code by BERT-based classifiers?","أي نمط كشفته مصنفات BERT في الكود؟",["Singleton","Waterfall","Scrum","Kanban"],null,"Singleton is the lecture example.","Singleton مثال المحاضرة."],
+["m","Which is NOT one of the three ChatGPT UML prompting strategies?","أي مما يلي ليس من استراتيجيات ChatGPT لرسم UML؟",["Blind random guessing","Brute force","Start small and grow","Focus on the problem's goal"],["التخمين العشوائي","إدخال المشكلة كاملة","البدء صغيراً ثم التوسع","التركيز على هدف المشكلة"],"The three are brute force, start small, and goal focus.","الثلاث المعروفة في المحاضرة."],
+["m","Which model is named for anomaly detection in logs?","أي نموذج ذُكر لكشف الشذوذ في السجلات؟",["Isolation Forest","Singleton","Context Map","Pub/Sub"],null,"AIOps platforms apply ML to logs.","منصات AIOps تطبق تعلم الآلة على السجلات."],
+["t","SE4AI means using AI tools to help software developers.","SE4AI تعني استخدام أدوات الذكاء الاصطناعي لمساعدة المطورين.",false,"That is AI4SE.","هذا تعريف AI4SE."],
+["t","AI4SE and SE4AI are complementary.","AI4SE وSE4AI متكاملان.",true,"Closely related and complementary.","مترابطان ومتكاملان."],
+["t","Appvance IQ can create and run thousands of UI/API tests automatically.","يستطيع Appvance IQ إنشاء وتنفيذ آلاف اختبارات UI/API تلقائياً.",true,"It is an autonomous testing system.","نظام اختبار ذاتي."],
+["t","Vibe Coding makes software development harder for non-programmers to access.","الـ Vibe Coding يصعّب دخول غير المبرمجين للتطوير.",false,"It lowers the barrier to entry.","هو يسهّل الدخول."],
+["t","Predictive maintenance uses telemetry to forecast system issues.","الصيانة التنبؤية تستخدم بيانات التشغيل لتوقع المشاكل.",true,"Error rates and performance metrics.","مثل معدلات الأخطاء ومقاييس الأداء."],
+["s","A team wants QA to focus on the riskiest modules. Which AI use fits?","فريق يريد تركيز الاختبار على أخطر الوحدات. ما الاستخدام المناسب؟",["Defect prediction","Auto-documentation","Code completion","UML generation"],["التنبؤ بالعيوب","التوثيق التلقائي","إكمال الكود","توليد UML"],"Models predict defect-prone modules.","النماذج تتنبأ بالوحدات المعرضة للعيوب."],
+["s","A class does far too much. Which AI capability flags it?","صنف يقوم بأشياء أكثر من اللازم. أي قدرة تنبه عليه؟",["Code smell detection","Effort estimation","Named entity recognition","Risk modelling"],["كشف روائح الكود","تقدير الجهد","التعرف على الكيانات","نمذجة المخاطر"],"God Class is a code smell.","God Class من روائح الكود."],
+["s","A canary deployment looks risky. What can Harness.ai do?","نشر canary يبدو خطراً. ماذا يفعل Harness.ai؟",["Predict failure and roll back","Rewrite the requirements","Delete the tests","Estimate team size"],["يتوقع الفشل ويتراجع","يعيد كتابة المتطلبات","يحذف الاختبارات","يقدّر حجم الفريق"],"Predictive CD from past deployments.","يتعلم من عمليات النشر السابقة."],
+["s","A manager wants to forecast cost and time of a new project. Use","مدير يريد توقع وقت وكلفة مشروع جديد. يستخدم",["Predictive analytics on past project data","A circuit breaker","Log rotation","A code formatter"],["تحليلات تنبؤية على بيانات مشاريع سابقة","قاطع دائرة","تدوير السجلات","منسق كود"],"Effort estimation.","تقدير الجهد."],
+["s","An agent per phase, and one component coordinates them. It is the","وكيل لكل مرحلة، ومكوّن ينسقهم. هذا المكوّن هو",["Core orchestrator","Event broker","API gateway","Context map"],["المنسق المركزي","وسيط الأحداث","بوابة API","خريطة السياق"],"End-to-end AI-driven SDLC vision.","رؤية دورة حياة مدعومة بالكامل."],
+["m","What percentage of developers reported higher confidence with Copilot?","كم نسبة المطورين الأكثر ثقة مع Copilot؟",["85%","35%","55%","99%"],null,"85% per the case study.","85% حسب دراسة الحالة."],
+["m","IBM reports up to what reduction in defect cost by fixing requirement issues early?","تقول IBM إن كلفة العيوب تنخفض مبكراً حتى؟",["60%","10%","30%","95%"],null,"Up to 60%.","حتى 60%."],
+["m","Which tools analyse code quality at each commit?","أي أدوات تحلل جودة الكود مع كل commit؟",["SonarQube and DeepCode","Zuul and Hystrix","Kafka and SQS","Redis and DynamoDB"],null,"They plug into CI.","تُدمج في CI."],
+["m","Diffblue tests can be created up to how much faster than manually?","اختبارات Diffblue أسرع من اليدوي حتى؟",["250 times","2 times","10 times","25 times"],["250 مرة","مرتين","10 مرات","25 مرة"],"Up to 250x.","حتى 250 ضعفاً."],
+["m","An NLP tool summarising what a function does is an example of","أداة NLP تلخص عمل الدالة مثال على",["AI in documentation","AI in project management","Predictive maintenance","Risk modelling"],["التوثيق","إدارة المشاريع","الصيانة التنبؤية","نمذجة المخاطر"],"Auto-documentation.","توثيق تلقائي."],
+["t","GitHub Copilot integrates into IDEs such as VS Code.","يندمج GitHub Copilot في بيئات مثل VS Code.",true,"It supports many languages.","ويدعم لغات كثيرة."],
+["t","The lecture says AI will fully replace software engineers.","المحاضرة تقول إن الذكاء الاصطناعي سيستبدل المهندسين تماماً.",false,"It becomes an essential tool under human supervision.","يصبح أداة أساسية بإشراف بشري."],
+["s","Ensuring an AI product's quality with version control and testing is an example of","ضمان جودة منتج ذكاء اصطناعي بالتحكم بالإصدارات والاختبار مثال على",["SE4AI","AI4SE","NER","Vibe Coding"],null,"SE practices applied to AI.","ممارسات هندسية مطبقة على الذكاء الاصطناعي."],
+["s","Using AI code reviews to speed up a team is an example of","استخدام مراجعة كود بالذكاء الاصطناعي لتسريع الفريق مثال على",["AI4SE","SE4AI","DDD","Serverless"],null,"AI improving SE tasks.","الذكاء الاصطناعي يحسن مهام الهندسة."],
+["s","Requirements say 'fast and friendly'. What would AI-based validation do?","المتطلب يقول «سريع وسهل». ماذا يفعل التحقق بالذكاء الاصطناعي؟",["Flag the vague terms","Accept them as final","Turn them into unit tests","Delete the document"],["ينبه على العبارات الغامضة","يعتمدها نهائياً","يحولها لاختبارات","يحذف المستند"],"NLP flags vague terms.","NLP ينبه على العبارات الغامضة."]
 ]});
+
+/* ===== Key points: the last slide of every chapter. ids chapter.k0, k1 ... ===== */
+const KP={
+9:[
+["AI4SE integrates AI into software development: smarter coding, testing and maintenance. LLMs and ML models learn from code and data, improving efficiency and reducing errors.","AI4SE يدمج الذكاء الاصطناعي في التطوير: برمجة واختبار وصيانة أذكى. النماذج تتعلم من الكود والبيانات فتحسن الكفاءة وتقلل الأخطاء."],
+["AI4SE (using AI in software development) and SE4AI (using SE to build AI) complement each other to enhance productivity, quality and innovation.","AI4SE (الذكاء الاصطناعي في التطوير) وSE4AI (الهندسة لبناء الذكاء الاصطناعي) يكمل بعضهما لرفع الإنتاجية والجودة والابتكار."],
+["They serve different but interlinked purposes. Both are needed.","هدفهما مختلف لكن مترابط، ونحتاج الاثنين."],
+["AI transforms each SDLC phase: NLP-assisted requirements and design, LLM-driven coding, AI-generated testing, predictive maintenance.","الذكاء الاصطناعي يغير كل مرحلة: متطلبات وتصميم بمساعدة NLP، وبرمجة بالـ LLM، واختبار مولّد، وصيانة تنبؤية."],
+["This AI4SE revolution gives smarter workflows and more satisfied developers; future engineers collaborate closely with AI at every stage.","النتيجة سير عمل أذكى ومطورون أكثر رضا، ومهندس المستقبل يتعاون مع الذكاء الاصطناعي في كل مرحلة."]],
+6:[
+["Sustainability includes environmental, economic, social, individual and technical factors.","الاستدامة تشمل العوامل البيئية والاقتصادية والاجتماعية والفردية والتقنية."],
+["Sustainability should be a core consideration in all software development activities.","الاستدامة اعتبار أساسي في كل أنشطة التطوير."],
+["Use metrics, tools and lifecycle assessments to guide technical decisions.","استخدم المقاييس والأدوات وتقييم دورة الحياة لتوجيه القرارات."],
+["Optimize code, infrastructure and user interactions to reduce energy consumption.","حسّن الكود والبنية وتفاعل المستخدم لتقليل الطاقة."],
+["Understand and mitigate direct, indirect and rebound effects.","افهم الآثار المباشرة وغير المباشرة والارتدادية وقلل ضررها."],
+["Collaborate across disciplines for holistic outcomes.","تعاون بين التخصصات لنتائج شاملة."],
+["Continuously improve practices based on monitoring and real-world evidence.","حسّن الممارسات باستمرار بناءً على المراقبة والأدلة الواقعية."],
+["Promote transparency, accountability and ethics in sustainability efforts.","عزز الشفافية والمساءلة والأخلاق."],
+["Case studies demonstrate practical applications across various software sectors.","دراسات الحالة تبين التطبيق العملي في قطاعات مختلفة."]],
+4:[
+["Public Safety & Welfare: prioritize user and public well-being in design.","السلامة والرفاه العام: قدّم مصلحة المستخدم والمجتمع في التصميم."],
+["Honesty & Transparency: disclose limitations; give accurate information to users and stakeholders.","الصدق والشفافية: وضّح القيود وأعط معلومات دقيقة."],
+["Fairness & Non-discrimination: prevent unjust bias; ensure equal access.","العدالة وعدم التمييز: امنع التحيز الظالم واضمن تساوي الوصول."],
+["Privacy & Data Protection: collect minimal data, protect it and respect consent.","الخصوصية وحماية البيانات: اجمع الأقل واحمه واحترم الموافقة."],
+["Accountability: accept responsibility for code; report and fix errors.","المساءلة: تحمّل مسؤولية الكود وأبلغ عن الأخطاء وأصلحها."],
+["Hofstede's theory explains how national cultural values influence behaviour, decisions and interactions, including how people use technology.","نظرية هوفستيد تشرح كيف تؤثر القيم الوطنية على السلوك والقرارات، ومنها استخدام التقنية."]],
+7:[
+["DDD: defines What we build (the business model).","DDD: يحدد «ماذا» نبني (نموذج العمل)."],
+["EDA: defines How we integrate (asynchronously and decoupled).","EDA: يحدد «كيف» نربط (بشكل غير متزامن ومنفصل)."],
+["Serverless: defines Where and How we run it (elastically and pay-per-use).","Serverless: يحدد «أين وكيف» نشغّل (بمرونة ودفع حسب الاستخدام)."],
+["Collective goal: systems aligned with the business, highly resilient and maximally cost-efficient.","الهدف المشترك: أنظمة متوافقة مع العمل وعالية المرونة وأقل كلفة."]],
+5:[
+["Netflix: microservices solved scalability and failure isolation; Chaos Engineering built trust; CI/CD (Spinnaker) enabled high deployment frequency.","Netflix: الخدمات المصغرة حلت التوسع وعزل الأعطال، وهندسة الفوضى بنت الثقة، وSpinnaker رفع وتيرة النشر."],
+["Spotify: DDD gave the blueprint for microservice boundaries; DevOps culture empowered autonomous Squads; organisation aligned with the architecture.","Spotify: ‏DDD رسم حدود الخدمات، وثقافة DevOps مكّنت فرق Squads المستقلة، وهيكل الفرق وافق المعمارية."],
+["Google/TensorFlow: established MLOps; drove hardware innovation (TPUs) for energy efficiency; built tooling to measure and combat algorithmic bias.","Google/TensorFlow: أسست MLOps، وطورت TPUs لكفاءة الطاقة، وبنت أدوات لقياس تحيز الخوارزميات ومكافحته."],
+["Amazon/Lambda: launched the Serverless/FaaS model; functions fit EDA well; shared, highly utilized infrastructure drives energy efficiency.","Amazon/Lambda: أطلقت نموذج Serverless/FaaS، والدوال مناسبة للأحداث، والبنية المشتركة ترفع كفاءة الطاقة."]]
+};
+const KQ={
+9:[
+["m","According to the key points, AI4SE leads to smarter","حسب النقاط الرئيسية، AI4SE يقود إلى ذكاء أكبر في",["Coding, testing and maintenance","Hiring, payroll and sales","Cabling, cooling and power","Marketing, pricing and support"],["البرمجة والاختبار والصيانة","التوظيف والرواتب والمبيعات","التمديدات والتبريد والطاقة","التسويق والتسعير والدعم"],"Key point 1.","النقطة الأولى."],
+["m","SE4AI is best described as","أفضل وصف لـ SE4AI",["Using SE to build AI","Using AI to write requirements","Replacing SE with AI","Testing hardware with AI"],["استخدام هندسة البرمجيات لبناء الذكاء الاصطناعي","استخدام الذكاء الاصطناعي لكتابة المتطلبات","استبدال الهندسة بالذكاء الاصطناعي","اختبار العتاد بالذكاء الاصطناعي"],"SE for AI.","الهندسة من أجل الذكاء الاصطناعي."],
+["t","AI4SE and SE4AI compete, so a project should choose only one.","AI4SE وSE4AI متنافسان فيختار المشروع أحدهما.",false,"They are interlinked and both are needed.","مترابطان ونحتاج الاثنين."],
+["t","AI4SE aims to improve efficiency and reduce errors.","يهدف AI4SE إلى تحسين الكفاءة وتقليل الأخطاء.",true,"Stated in the key points.","مذكور في النقاط الرئيسية."],
+["m","Which pairing of phase and AI use is correct?","أي ربط بين المرحلة والاستخدام صحيح؟",["Requirements: NLP assistance","Testing: predicting hiring","Maintenance: drawing logos","Coding: cooling data centres"],["المتطلبات: مساعدة NLP","الاختبار: توقع التوظيف","الصيانة: رسم الشعارات","البرمجة: تبريد مراكز البيانات"],"NLP-assisted requirements and design.","متطلبات وتصميم بمساعدة NLP."],
+["m","In the AI-driven SDLC, coding is mainly","في دورة الحياة المدعومة، البرمجة تكون",["LLM-driven","Paper-based","Outsourced only","Fully manual"],["بقيادة النماذج اللغوية","على الورق","بإسناد خارجي فقط","يدوية بالكامل"],"LLM-driven coding.","برمجة بالـ LLM."],
+["t","The key points say AI transforms only the coding phase.","النقاط الرئيسية تقول إن الذكاء الاصطناعي يغير مرحلة البرمجة فقط.",false,"It transforms each phase.","يغير كل المراحل."],
+["t","Future engineers will collaborate closely with AI systems at every stage.","مهندسو المستقبل سيتعاونون مع الذكاء الاصطناعي في كل مرحلة.",true,"A symbiotic AI-driven SDLC.","دورة حياة تكافلية."]],
+6:[
+["m","Which list gives the factors of sustainability?","أي قائمة تمثل عوامل الاستدامة؟",["Environmental, economic, social, individual, technical","Legal, financial, marketing, sales, design","Speed, size, price, colour, brand","Input, process, output, storage, network"],["البيئي والاقتصادي والاجتماعي والفردي والتقني","القانوني والمالي والتسويق والمبيعات والتصميم","السرعة والحجم والسعر واللون والعلامة","الإدخال والمعالجة والإخراج والتخزين والشبكة"],"Five factors.","خمسة عوامل."],
+["t","Sustainability should be a core consideration only during deployment.","الاستدامة اعتبار أساسي وقت النشر فقط.",false,"In all development activities.","في كل أنشطة التطوير."],
+["m","What should guide technical decisions for sustainability?","ما الذي يوجه القرارات التقنية للاستدامة؟",["Metrics, tools and lifecycle assessments","Personal taste only","The newest framework","The shortest deadline"],["المقاييس والأدوات وتقييم دورة الحياة","الذوق الشخصي فقط","أحدث إطار عمل","أقصر موعد"],"Key point 3.","النقطة الثالثة."],
+["m","To reduce energy consumption, optimize","لتقليل استهلاك الطاقة حسّن",["Code, infrastructure and user interactions","Logos, fonts and colours","Meetings, emails and reports","Licences, prices and contracts"],["الكود والبنية وتفاعل المستخدم","الشعارات والخطوط والألوان","الاجتماعات والبريد والتقارير","التراخيص والأسعار والعقود"],"Key point 4.","النقطة الرابعة."],
+["m","Which three effects should be understood and mitigated?","ما الآثار الثلاثة التي يجب فهمها وتقليلها؟",["Direct, indirect and rebound","Local, global and random","Visual, audio and touch","Input, output and cache"],["المباشرة وغير المباشرة والارتدادية","المحلية والعالمية والعشوائية","البصرية والسمعية واللمسية","الإدخال والإخراج والذاكرة"],"Key point 5.","النقطة الخامسة."],
+["t","Holistic sustainability outcomes need collaboration across disciplines.","النتائج الشاملة تحتاج تعاوناً بين التخصصات.",true,"Key point 6.","النقطة السادسة."],
+["t","Practices should be improved based on monitoring and real-world evidence.","تُحسن الممارسات بناءً على المراقبة والأدلة الواقعية.",true,"Key point 7.","النقطة السابعة."],
+["m","Which values should sustainability efforts promote?","ما القيم التي تعززها جهود الاستدامة؟",["Transparency, accountability and ethics","Secrecy, speed and profit","Competition, rank and status","Luxury, novelty and fashion"],["الشفافية والمساءلة والأخلاق","السرية والسرعة والربح","المنافسة والترتيب والمكانة","الرفاهية والجِدة والموضة"],"Key point 8.","النقطة الثامنة."]],
+4:[
+["m","'Prioritize user and public well-being in design' is the principle of","«قدّم مصلحة المستخدم والمجتمع في التصميم» هو مبدأ",["Public Safety and Welfare","Privacy and Data Protection","Accountability","Honesty and Transparency"],["السلامة والرفاه العام","الخصوصية وحماية البيانات","المساءلة","الصدق والشفافية"],"Key point 1.","النقطة الأولى."],
+["m","Telling users what the system cannot do reflects","إخبار المستخدمين بما لا يستطيعه النظام يعكس",["Honesty and Transparency","Fairness and Non-discrimination","Indulgence","Power Distance"],["الصدق والشفافية","العدالة وعدم التمييز","الانغماس","مسافة السلطة"],"Disclose limitations.","وضّح القيود."],
+["m","'Prevent unjust bias; ensure equal access' belongs to","«امنع التحيز الظالم واضمن تساوي الوصول» يتبع",["Fairness and Non-discrimination","Accountability","Public Safety and Welfare","Privacy and Data Protection"],["العدالة وعدم التمييز","المساءلة","السلامة العامة","الخصوصية"],"Key point 3.","النقطة الثالثة."],
+["t","Good privacy practice is to collect as much data as possible in case it is useful later.","من الخصوصية جمع أكبر قدر من البيانات احتياطاً.",false,"Collect minimal data and respect consent.","اجمع الأقل واحترم الموافقة."],
+["t","Accountability means accepting responsibility for code and fixing errors.","المساءلة تعني تحمل مسؤولية الكود وإصلاح الأخطاء.",true,"Key point 5.","النقطة الخامسة."],
+["m","Hofstede's theory explains the influence of","نظرية هوفستيد تشرح تأثير",["National cultural values","Processor speed","Database design","Network bandwidth"],["القيم الثقافية الوطنية","سرعة المعالج","تصميم قاعدة البيانات","سرعة الشبكة"],"It affects how people use technology.","تؤثر على استخدام التقنية."]],
+7:[
+["m","Which pillar defines WHAT we build?","أي ركيزة تحدد «ماذا» نبني؟",["DDD","EDA","Serverless","CI/CD"],null,"The business model.","نموذج العمل."],
+["m","Which pillar defines HOW we integrate?","أي ركيزة تحدد «كيف» نربط؟",["EDA","DDD","Serverless","MLOps"],null,"Asynchronous and decoupled.","غير متزامن ومنفصل."],
+["m","Which pillar defines WHERE and how we run the system?","أي ركيزة تحدد «أين وكيف» نشغل النظام؟",["Serverless","DDD","EDA","Context Map"],null,"Elastic and pay-per-use.","مرن والدفع حسب الاستخدام."],
+["t","EDA integrates services synchronously and tightly coupled.","EDA يربط الخدمات بشكل متزامن ومترابط بشدة.",false,"Asynchronously and decoupled.","غير متزامن ومنفصل."],
+["t","The goal of the three pillars includes resilience and cost efficiency.","هدف الركائز الثلاث يشمل المرونة وتقليل الكلفة.",true,"Aligned, resilient and cost-efficient.","متوافق ومرن واقتصادي."]],
+5:[
+["m","In Netflix, microservices solved","في Netflix حلت الخدمات المصغرة",["Scalability and failure isolation","Algorithmic bias","Cultural localization","Requirement ambiguity"],["التوسع وعزل الأعطال","تحيز الخوارزميات","التوطين الثقافي","غموض المتطلبات"],"Netflix key point.","نقطة Netflix."],
+["m","What built trust in Netflix's architecture?","ما الذي بنى الثقة في معمارية Netflix؟",["Chaos Engineering","Manual releases","One shared database","Longer release cycles"],["هندسة الفوضى","الإصدار اليدوي","قاعدة بيانات واحدة","دورات إصدار أطول"],"Resilience engineering.","هندسة المرونة."],
+["m","At Spotify, what gave the blueprint for microservice boundaries?","في Spotify ما الذي رسم حدود الخدمات المصغرة؟",["DDD","TPUs","Hofstede","Chaos Monkey"],null,"Domain-Driven Design.","التصميم المقاد بالمجال."],
+["t","Spotify's DevOps culture gave Squads end-to-end ownership.","ثقافة DevOps في Spotify أعطت الفرق ملكية كاملة.",true,"Autonomous teams.","فرق مستقلة."],
+["m","Which company established MLOps as a distinct discipline in the case studies?","أي شركة أسست MLOps كمجال مستقل في دراسات الحالة؟",["Google","Netflix","Spotify","Amazon"],null,"Google with TensorFlow.","Google مع TensorFlow."],
+["t","Google built TPUs to optimize energy efficiency.","طورت Google معالجات TPU لكفاءة الطاقة.",true,"Sustainability through hardware.","استدامة عبر العتاد."],
+["m","Which case launched and validated the Serverless/FaaS model?","أي حالة أطلقت نموذج Serverless/FaaS؟",["Amazon Lambda","Netflix Zuul","Spotify Squads","Google TFX"],null,"AWS Lambda.","AWS Lambda."],
+["t","Lambda improves energy efficiency through shared, highly utilized infrastructure.","يرفع Lambda كفاءة الطاقة ببنية مشتركة عالية الاستغلال.",true,"Amazon key point.","نقطة Amazon."]]
+};
+CH.forEach(c=>{c.kp=KP[c.n];c.kq=KQ[c.n]});
+/* chapters 4 to 8 in order, then the case studies */
+{const ord=[9,6,4,7,5];CH.sort((a,b)=>ord.indexOf(a.n)-ord.indexOf(b.n));}
 
 const KEY='se4705-v1';
 let S={best:{},weak:{},saved:{},lang:'en',theme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'};
@@ -1525,20 +1635,25 @@ const verdict=ok=>h('strong',{class:'verdict'},RB.mark(ok,30),ok?T('Correct','ص
 const btn=(label,fn,cls,extra)=>h('button',Object.assign({type:'button',class:cls,onclick:fn},extra),label);
 /* questions: id = chapter.index ; 0-19 core, 20-29 extra */
 const Q={};
-CH.forEach(c=>c.q.forEach((r,i)=>{
-  const id=c.n+'.'+i,tf=r[0]==='t';
-  let o={id,ch:c.n,type:r[0],q:[r[1],r[2]],extra:i>=20};
+const addQ=(c,r,i,id,key)=>{
+  const tf=r[0]==='t';
+  let o={id,ch:c.n,type:r[0],q:[r[1],r[2]],extra:!key&&i>=20,key};
   if(tf){o.opts=[['True','صح'],['False','خطأ']];o.ans=r[3]?0:1;o.ex=[r[4],r[5]]}
   else{const en=r[3],ar=r[4]||r[3];const pos=(i*3+c.n+(i>>2))%4;const order=[1,2,3];const k=(i+c.n)%3;order.push(...order.splice(0,k));order.splice(pos,0,0);
     o.opts=order.map(j=>[en[j],ar[j]]);o.ans=pos;o.ex=[r[5],r[6]]}
-  Q[id]=o}));
-const core=n=>Object.keys(Q).filter(k=>Q[k].ch===n&&!Q[k].extra);
+  Q[id]=o};
+CH.forEach(c=>{c.q.forEach((r,i)=>addQ(c,r,i,c.n+'.'+i,false));(c.kq||[]).forEach((r,i)=>addQ(c,r,i,c.n+'.k'+i,true))});
+/* drop saved sessions that point at removed questions */
+for(const k in S.saved)if(!S.saved[k].ids.every(i=>Q[i]))delete S.saved[k];
+/* core = 20 chapter questions with the key point questions spread between them */
+const core=n=>{const a=Object.keys(Q).filter(k=>Q[k].ch===n&&!Q[k].extra&&!Q[k].key),b=Object.keys(Q).filter(k=>Q[k].ch===n&&Q[k].key),out=[],step=Math.max(1,Math.floor(a.length/(b.length||1)));a.forEach((k,i)=>{if(i%step===0&&b.length)out.push(b.shift());out.push(k)});return out.concat(b)};
+const chName=n=>T('Chapter ','الشابتر ')+({9:4,6:5,4:6,7:7,5:8})[n];
 const extra=n=>Object.keys(Q).filter(k=>Q[k].ch===n&&Q[k].extra);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function start(key,ids){S.saved[key]={ids,ans:{},i:0,pts:0,streak:0,top:0,done:false};save();go({n:'quiz',key})}
 function open(key,make){const s=S.saved[key];if(s&&!s.done&&s.ids.every(i=>Q[i]))go({n:'quiz',key});else start(key,make())}
 function go(v){const same=view.n===v.n;view=v;armed=false;render();scrollTo(0,0);if(!same&&v.n!=='quiz'&&v.n!=='game')RB.rise([...app.children].slice(1))}
-function title(key){if(key==='mock')return T('Mock exam','اختبار تجريبي');if(key==='all')return T('All questions','كل الأسئلة');if(key==='weak')return T('Weak spots','نقاط الضعف');const n=+key.split('-')[1];return T('Chapter ','الشابتر ')+n}
+function title(key){if(key==='mock')return T('Mock exam','اختبار تجريبي');if(key==='all')return T('All questions','كل الأسئلة');if(key==='weak')return T('Weak spots','نقاط الضعف');return chName(+key.split('-')[1])}
 const horizon=p=>h('div',{class:'hz','aria-hidden':'true'},h('i',{style:'width:'+Math.round(p*100)+'%'}));
 function keepPlace(fn){
   function list(){ return Array.prototype.filter.call(document.querySelectorAll("h1,h2,h3,p,li"),function(e){ return e.getClientRects().length && !e.closest("header,.top,.tabs,.dock,.sticky") && getComputedStyle(e).position!=="sticky"; }); }
@@ -1565,38 +1680,40 @@ function home(){
  const bests=CH.map(c=>S.best[c.n]).filter(x=>x!=null);
  const avg=bests.length?Math.round(bests.reduce((a,b)=>a+b,0)/bests.length):0;
  const weak=Object.keys(S.weak).filter(k=>Q[k]);
- const sel=h('select',{'aria-label':T('Exam type','نوع الاختبار')},h('option',{value:'mock'},T('Mock exam: 30 mixed questions','اختبار تجريبي: 30 سؤالاً منوعاً')),h('option',{value:'all'},T('All questions','كل الأسئلة')),CH.map(c=>h('option',{value:'full-'+c.n},T('All of chapter ','كل أسئلة الشابتر ')+c.n)));
- const make=v=>v==='mock'?shuffle(CH.flatMap(c=>shuffle([...core(c.n),...extra(c.n)]).slice(0,6))):v==='all'?Object.keys(Q):[...core(+v.split('-')[1]),...extra(+v.split('-')[1])];
+ const sel=h('select',{'aria-label':T('Exam type','نوع الاختبار')},h('option',{value:'mock'},T('Mock exam: 30 mixed questions','اختبار تجريبي: 30 سؤالاً منوعاً')),h('option',{value:'all'},T('All questions','كل الأسئلة')),CH.map(c=>h('option',{value:'full-'+c.n},T('All of: ','كل أسئلة: ')+chName(c.n))));
+ const make=v=>v==='mock'?shuffle(CH.flatMap(c=>{const ids=[...core(c.n),...extra(c.n)],k=shuffle(ids.filter(i=>Q[i].key)).slice(0,3);return[...k,...shuffle(ids.filter(i=>!Q[i].key)).slice(0,6-k.length)]})):v==='all'?Object.keys(Q):[...core(+v.split('-')[1]),...extra(+v.split('-')[1])];
  const startB=btn('',()=>open(sel.value,()=>make(sel.value)),'p'),overB=btn(T('Start over','ابدأ من جديد'),()=>start(sel.value,make(sel.value)));
  const upd=()=>{const s=S.saved[sel.value],on=s&&!s.done;startB.textContent=on?T('Resume ','أكمل ')+Object.keys(s.ans).length+'/'+s.ids.length:T('Start exam','ابدأ الاختبار');overB.hidden=!on};
  sel.onchange=upd;upd();
  return [head(),
  salute(),
  h('div',{class:'lead-row'},h('div',null,h('h1',{class:'big'},RB.title(T('Selected Topics in Software Engineering','موضوعات مختارة في هندسة البرمجيات'))),
- h('p',{class:'mut'},T('Final exam, chapters 4 to 8','الاختبار النهائي، الشابترات 4 إلى 8'))),
+ h('p',{class:'mut'},T('Final exam, chapters 4 to 8: true or false and multiple choice. Review the Key Points.','الاختبار النهائي، الشابترات 4 إلى 8: صح أو خطأ واختيار من متعدد. راجع النقاط الرئيسية (Key Points).'))),
  h('div',{class:'stats'},[[CH.length,'',T('Chapters','شابترات')],[Object.keys(Q).length,'',T('Questions','سؤال')],[avg,'%',T('Average best','متوسط الأفضل')]].map(([v,x,l])=>h('div',null,h('b',null,RB.count(null,v,x)),h('span',{class:'cap mut'},l))))),
  h('div',{class:'desk'},
  h('section',{class:'card stack exam'},h('h2',null,T('Exam','الاختبار')),h('p',{class:'cap mut'},T('Chapters practised ','الشابترات التي تدربت عليها ')+bests.length+'/'+CH.length),horizon(bests.length/CH.length),sel,
   h('div',{class:'row fill'},startB,overB,btn([ic('games'),T('10 game modes','10 أنماط لعب')],()=>go({n:'games',ch:0})))),
  h('div',{class:'lines'},row('weak',T('Weak spots','نقاط الضعف'),weak.length?weak.length+' '+T('to review','للمراجعة'):T('Questions you miss collect here','الأسئلة الخاطئة تتجمع هنا'),()=>go({n:'weak'})),row('sheet',T('Revision sheet','ورقة المراجعة'),T('Search every key point','ابحث في كل النقاط'),()=>go({n:'sheet'})))),
  h('div',{class:'grid chs'},CH.map(c=>{const s=S.saved['ch-'+c.n];return RB.spot([
-  h('span',{class:'cap mut'},T('Chapter ','الشابتر ')+c.n),h('h2',null,P(c.title)),
-  h('p',{class:'cap mut'},T('20 questions and 10 extra. ','20 سؤالاً و10 إضافية. ')+(S.best[c.n]!=null?T('Best ','الأفضل ')+S.best[c.n]+'%':T('Not tried yet','لم تجرب بعد'))),
+  h('span',{class:'cap mut'},chName(c.n)),h('h2',null,P(c.title)),
+  h('p',{class:'cap mut'},T(core(c.n).length+' questions and 10 extra. ',core(c.n).length+' سؤالاً و10 إضافية. ')+(S.best[c.n]!=null?T('Best ','الأفضل ')+S.best[c.n]+'%':T('Not tried yet','لم تجرب بعد'))),
   S.best[c.n]!=null&&horizon(S.best[c.n]/100),
   h('div',{class:'three row'},btn([ic('study'),T('Study','ادرس')],()=>go({n:'study',ch:c.n,tab:0})),btn([ic('practice'),s&&!s.done?T('Resume','أكمل'):T('Practice','تدرّب')],()=>open('ch-'+c.n,()=>core(c.n)),'t'),btn([ic('games'),T('Games','ألعاب')],()=>go({n:'games',ch:c.n})))].filter(Boolean),'chcard')}))];
 }
+const keyBox=c=>c.kp?h('section',{class:'kp'},h('h2',null,T('★ Key Points','★ النقاط الرئيسية (Key Points)')),h('p',{class:'cap'},T('Important for the exam','مهمة للاختبار')),h('ul',null,c.kp.map(k=>h('li',null,...lead(P(k)))))):null;
 function study(){
  const c=CH.find(x=>x.n===view.ch),tabs=[T('Notes','الملخص'),T('Key terms','المصطلحات'),T('Exam tips','نصائح الاختبار')];
  let body;
- if(view.tab===0)body=c.sections.map(s=>h('section',{class:'sec stack'},h('h2',null,P(s[0])),h('p',null,P(s[1])),h('ul',null,s[2].map(k=>h('li',null,...rich(P(k))))),DG(c.n+'|'+s[0][0],S.lang==='ar',SPECS)));
+ if(view.tab===0)body=[keyBox(c),...c.sections.map(s=>h('section',{class:'sec stack'},h('h2',null,P(s[0])),h('p',null,P(s[1])),h('ul',null,s[2].map(k=>h('li',null,...rich(P(k))))),DG(c.n+'|'+s[0][0],S.lang==='ar',SPECS)))];
  else if(view.tab===1)body=h('div',{class:'terms'},c.terms.map(([t,d])=>{const w=()=>h('b',{dir:'ltr'},t),hint=T('Tap to reveal','اضغط للكشف');return RB.term({front:[w(),h('span',{class:'cap mut'},hint)],back:[w(),h('span',null,P(d))],label:t,answer:P(d),hint})}));
  else body=h('ol',{class:'tipl'},c.tips.map(x=>h('li',null,P(x))));
  return [head({n:'home'}),h('h1',null,P(c.title)),h('p',{class:'mut',style:'margin-top:8px'},P(c.overview)),h('div',{class:'stack',style:'margin-top:16px'},
   RB.tabs('study'+c.n+S.lang,tabs,view.tab,i=>{view.tab=i;render()},P(c.title)),body),
-  h('div',{class:'cta'},btn(T("I'm ready · Practice 20 questions",'أنا جاهز · تدرّب على 20 سؤالاً'),()=>open('ch-'+c.n,()=>core(c.n)),'p'))];
+  h('div',{class:'cta'},btn(T("I'm ready · Practice "+core(c.n).length+' questions','أنا جاهز · تدرّب على '+core(c.n).length+' سؤالاً'),()=>open('ch-'+c.n,()=>core(c.n)),'p'))];
 }
 /* per chapter: ordered steps, and two buckets */
 const X={
+9:{order:[['AI across the lifecycle','الذكاء الاصطناعي عبر دورة الحياة'],[['NLP extracts requirements','NLP يستخرج المتطلبات'],['AI suggests the design','اقتراح التصميم'],['LLM writes code','النموذج يكتب الكود'],['AI generates tests','توليد الاختبارات'],['Predictive maintenance','الصيانة التنبؤية']]],sort:[['AI4SE','AI4SE'],['Code completion','AI test generation','Bug prediction','Auto-documentation'],['SE4AI','SE4AI'],['Testing an ML model','Data management for ML','Versioning a model','Requirements for an AI system']]},
 4:{order:[['Applying Hofstede','تطبيق هوفستيد'],[['Identify cultural traits','حدد السمات الثقافية'],['Map traits to UI choices','اربط السمات بخيارات الواجهة'],['Localize','وطّن'],['Offer customisation','قدّم التخصيص'],['Test with target users','اختبر مع المستخدمين']]],sort:[['Saudi higher','السعودية أعلى'],['PDI','UAI','LTO'],['Australia higher','أستراليا أعلى'],['IDV','IVR']]},
 5:{order:[['Netflix release pipeline','خط إطلاق Netflix'],[['Build','البناء'],['Test','الاختبار'],['Canary deployment','النشر التجريبي'],['Rollout or rollback','النشر أو التراجع']]],sort:[['Netflix','Netflix'],['Zuul','Hystrix','Chaos Monkey','Spinnaker'],['Spotify','Spotify'],['Squads','Tribes','Guilds','Chapters']]},
 6:{order:[['Modelling DriveNow sustainability','نمذجة استدامة DriveNow'],[['Analyse generic values','تحليل القيم العامة'],['Identify activities and indicators','تحديد الأنشطة والمؤشرات'],['Link activities to indicators','ربط الأنشطة بالمؤشرات']]],sort:[['Direct impact','أثر مباشر'],['Image compression','Efficient algorithm','Smaller data transfer'],['Rebound effect','أثر ارتدادي'],['Data hoarding on cheap storage','Heavier use after efficiency gains']]},
@@ -1628,7 +1745,7 @@ const card=(...k)=>h('section',{class:'card stack'},...k);
 const flash=(g,ok,then)=>{g.pick=ok;const on=()=>{if(view.g!==g||g.pick==null||g.over)return;g.pick=null;g.next=null;then();render()};
  g.next=ok||g.mode==='speed'?null:on;render();const b=document.getElementById('gnext');if(b){b.focus({preventScroll:true});if(g.mode!=='swipe')document.querySelector('.fb')?.scrollIntoView({block:'nearest'})}if(!g.next)setTimeout(on,g.mode==='speed'?(ok?500:1000):900)};
 function games(){
- const sel=h('select',{'aria-label':T('Chapter','الشابتر'),onchange:e=>{view.ch=+e.target.value}},h('option',{value:0},T('All chapters','كل الشابترات')),CH.map(c=>h('option',{value:c.n},c.n+'. '+P(c.title))));sel.value=view.ch;
+ const sel=h('select',{'aria-label':T('Chapter','الشابتر'),onchange:e=>{view.ch=+e.target.value}},h('option',{value:0},T('All chapters','كل الشابترات')),CH.map(c=>h('option',{value:c.n},chName(c.n)+': '+P(c.title))));sel.value=view.ch;
  return[head({n:'home'}),h('h1',null,T('Pick a game','اختر لعبة')),h('div',{class:'stack',style:'margin-top:16px'},sel,h('div',{class:'lines two'},MODES.map(m=>row(m[0],T(m[1],m[2]),T(m[3],m[4]),()=>newGame(m[0],+sel.value)))))];
 }
 function game(){
@@ -1670,7 +1787,7 @@ function weakView(){
   h('div',{class:'stack',style:'margin-top:16px'},
   view.undo?h('div',{class:'row'},h('span',null,T('Deleted','تم الحذف')),btn(T('Undo','تراجع'),()=>{Object.assign(S.weak,view.undo);view.undo=null;save();render()})):null,
   ids.length?h('div',{class:'row fill'},btn(T('Practice these','تدرّب عليها')+' ('+ids.length+')',()=>start('weak',shuffle(ids)),'p'),btn(T('Delete all','احذف الكل'),()=>{view.undo={...S.weak};S.weak={};save();render()})):card(h('p',null,T('No weak spots yet.','ما فيه نقاط ضعف.'))),
-  ids.map(id=>{const q=Q[id];return card(h('p',{class:'cap mut'},T('Chapter ','الشابتر ')+q.ch),h('h3',null,P(q.q)),h('p',null,T('Correct: ','الصحيح: '),h('bdi',null,P(q.opts[q.ans]))),h('p',{class:'cap mut'},P(q.ex)),btn(T('Delete','حذف'),()=>{view.undo={[id]:S.weak[id]};delete S.weak[id];save();render()}))}))];
+  ids.map(id=>{const q=Q[id];return card(h('p',{class:'cap mut'},chName(q.ch)),h('h3',null,P(q.q)),h('p',null,T('Correct: ','الصحيح: '),h('bdi',null,P(q.opts[q.ans]))),h('p',{class:'cap mut'},P(q.ex)),btn(T('Delete','حذف'),()=>{view.undo={[id]:S.weak[id]};delete S.weak[id];save();render()}))}))];
 }
 function sheet(){
  const rows=[],row=(el,all)=>{el.dataset.r='';rows.push([el,all.toLowerCase()]);return el};
@@ -1683,7 +1800,8 @@ function sheet(){
    return grp(P(s[0]),'',h('ul',{class:'pts'},items))});
   const terms=grp(T('Key terms','المصطلحات'),'',h('dl',null,c.terms.map(([t,d])=>row(h('div',null,h('dt',null,h('bdi',null,t)),h('dd',null,P(d))),t+' '+d.join(' ')))));
   const tips=grp(T('Exam tips','نصائح الاختبار'),'tips',h('ul',{class:'pts'},c.tips.map(k=>row(h('li',null,P(k)),k.join(' ')))));
-  return h('details',{class:'card sheet'},h('summary',null,h('b',null,c.n+'. '+P(c.title))),secs,terms,tips)});
+  const keys=c.kp?grp(T('★ Key Points','★ النقاط الرئيسية'),'tips',h('ul',{class:'pts'},c.kp.map(k=>row(h('li',null,...lead(P(k))),'key points '+k.join(' '))))):null;
+  return h('details',{class:'card sheet'},h('summary',null,h('b',null,chName(c.n)+': '+P(c.title))),keys,secs,terms,tips)});
  const none=h('p',{class:'mut',hidden:true},T('Nothing matches your search.','ما فيه نتيجة لبحثك.'));
  const find=h('input',{type:'search',placeholder:T('Search every key point','ابحث في كل النقاط'),'aria-label':T('Search','بحث'),oninput:e=>{const v=e.target.value.trim().toLowerCase();rows.forEach(r=>r[0].hidden=!r[1].includes(v));cards.forEach(d=>{d.querySelectorAll('.grp').forEach(g=>g.hidden=!g.querySelector('[data-r]:not([hidden])'));d.hidden=!d.querySelector('.grp:not([hidden])');d.open=!!v&&!d.hidden});none.hidden=cards.some(d=>!d.hidden)}});
  return[head({n:'home'}),h('h1',null,T('Revision sheet','ورقة المراجعة')),h('div',{class:'stack',style:'margin-top:16px'},find,none,cards)];
@@ -1706,7 +1824,7 @@ function quiz(){
   h('div',{class:'cap mut row',style:'margin-bottom:8px'},h('span',null,title(view.key)),h('span',null,T('Points ','النقاط '),RB.count('pts',s.pts)),s.streak>1?h('span',null,T('Streak ','متتالية ')+s.streak):null),
   h('div',{class:'qnav'},btn(T('Previous','السابق'),()=>move(-1),null,{disabled:s.i===0}),btn(left?T('Next','التالي'):T('See results','عرض النتيجة'),()=>left?next():finish(),'p',{id:'next',disabled:!done&&left<2})),
   h('div',{class:'stack'},
-  h('section',{class:'card'},h('div',{class:'tag cap mut'},h('span',null,types[q.type]),/^ch-|^full-/.test(view.key)?null:h('span',null,T('Chapter ','الشابتر ')+q.ch)),h('h2',{class:'q'},P(q.q))),
+  h('section',{class:'card'},h('div',{class:'tag cap mut'},h('span',null,types[q.type]),/^ch-|^full-/.test(view.key)?null:h('span',null,chName(q.ch))),q.key?h('span',{class:'kbadge'},T('★ Key Points','★ من النقاط الرئيسية')):null,h('h2',{class:'q'},P(q.q))),
   h('div',{class:'stack',style:'--s:8px'},q.opts.map((o,i)=>btn([h('span',{class:'k'},letter(q,i)),h('span',{dir:'auto'},P(o)),done&&i===q.ans?RB.mark(true,24):done&&i===a?RB.mark(false,24):null],()=>answer(i),'opt'+(done&&i===q.ans?' ok':done&&i===a?' no':''),{'aria-disabled':done?'true':null}))),
   h('div',{'aria-live':'polite'},done?h('div',{class:'fb '+(right?'ok':'no')},verdict(right),right?null:h('p',null,T('Right answer: ','الإجابة الصحيحة: '),h('b',{dir:'auto'},P(q.opts[q.ans]))),h('p',null,P(q.ex))):null)),
   !left?null:h('div',{class:'row fill'},btn(armed?T('Tap again to finish','اضغط مرة أخرى للإنهاء'):T('Finish now','أنهِ الآن'),()=>{if(armed)return finish();armed=true;render()})),
@@ -1731,7 +1849,7 @@ function result(){
    missed.length?btn(T('Retry missed only','أعد الخاطئة فقط'),()=>start('weak',missed.slice())):null,
    n?btn(T('Study chapter','ادرس الشابتر'),()=>go({n:'study',ch:n,tab:0})):null,
    btn(T('Back to chapters','العودة للشابترات'),()=>go({n:'home'}))),
-  n?null:h('section',{class:'card stack'},h('h2',null,T('By chapter','حسب الشابتر')),CH.map(c=>{const ids=s.ids.filter(i=>Q[i].ch===c.n);if(!ids.length)return null;const r=ids.filter(i=>s.ans[i]===Q[i].ans).length;return h('div',{class:'row'},h('span',null,c.n+'. '+P(c.title)),h('b',null,h('bdi',{dir:'ltr'},r+' / '+ids.length)),horizon(r/ids.length))})),
+  n?null:h('section',{class:'card stack'},h('h2',null,T('By chapter','حسب الشابتر')),CH.map(c=>{const ids=s.ids.filter(i=>Q[i].ch===c.n);if(!ids.length)return null;const r=ids.filter(i=>s.ans[i]===Q[i].ans).length;return h('div',{class:'row'},h('span',null,chName(c.n)),h('b',null,h('bdi',{dir:'ltr'},r+' / '+ids.length)),horizon(r/ids.length))})),
   missed.length?h('h2',null,T('Missed questions','الأسئلة الخاطئة')):null,
   missed.map(id=>{const q=Q[id],a=s.ans[id];return h('section',{class:'card'},h('h3',null,P(q.q)),h('p',{class:'mut'},T('Your answer: ','إجابتك: '),h('bdi',null,a==null?T('Not answered','لم تجب'):P(q.opts[a]))),h('p',null,T('Correct answer: ','الصحيح: '),h('b',null,P(q.opts[q.ans]))),h('p',{class:'cap'},P(q.ex)))}),foot())];
 }
