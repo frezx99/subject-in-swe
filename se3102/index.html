@@ -1532,7 +1532,10 @@ function keepPlace(fn){
   back(); requestAnimationFrame(back);
 }
 function topbar(extra){
-  add(bar, view.name==="home" ? h("span",{"class":"brand"},C.code) : button([icon("back",18),"Chapters"],"btn small",function(){go("home")}));
+  window.__home=function(){go("home")};
+  var wk=(view.name==="quiz"||view.name==="results")&&run&&run.id==="weak";window.__deep=!!wk;
+  bar.classList.toggle("pin",view.name==="weak");
+  add(bar, view.name==="home" ? h("span",{"class":"brand"},C.code) : button([icon("back",18),wk?"Weak spots":view.name==="weak"?(lang==="ar"?"القائمة الرئيسية":"Main menu"):"Chapters"],"btn small",function(){go(wk?"weak":"home")}));
   var lb=h("button",{type:"button","class":"btn small",lang:lang==="ar"?"en":"ar",on:{click:function(){
     if(view.name!=="quiz"){ keepPlace(function(){ setLang(lang==="ar"?"en":"ar"); try{ localStorage.setItem("examprep:lang",lang); }catch(e){} render(); }); return; }
     setLang(lang==="ar"?"en":"ar"); try{ localStorage.setItem("examprep:lang",lang); }catch(e){}
@@ -1652,19 +1655,26 @@ function doctor(){
 }
 
 /* ---------- weak spots manager ---------- */
-var weakUndo=null;
+var weakUndo=null,weakSel={};
 function weakList(){
   topbar();
   function L(e,a){ return lang==="ar"?a:e; }
-  var keys=weakKeys();
+  var keys=weakKeys(), boxes=[];
+  Object.keys(weakSel).forEach(function(k){ if(keys.indexOf(k)<0) delete weakSel[k]; });
+  function picked(){ return Object.keys(weakSel); }
+  var delSel=button("","btn",function(){drop(picked())}), allBtn=button("","btn",function(){ var on=picked().length!==keys.length; weakSel={}; if(on) keys.forEach(function(k){weakSel[k]=1}); boxes.forEach(function(b){b.checked=on}); sync(); });
+  function sync(){ var n=picked().length; delSel.textContent=L("Delete selected","احذف المحدد")+" ("+n+")"; delSel.disabled=!n; allBtn.textContent=n===keys.length?L("Clear selection","إلغاء التحديد"):L("Select all","تحديد الكل"); }
+  sync();
   function drop(list){ weakUndo={}; list.forEach(function(k){ weakUndo[k]=S.weak[k]; delete S.weak[k]; }); delete S.runs.weak; save(); render(); say(L("Deleted","تم الحذف")); }
   return h("div",{"class":"weak"},
     h("h1",null,L("Weak spots","نقاط الضعف")),
     h("div",{"class":"weak-ops"},
       keys.length?button(L("Practice these","تدرّب عليها"),"btn main",function(){start("weak")}):null,
-      keys.length?armed(L("Delete all","حذف الكل"),L("Tap again to delete all","اضغط مرة ثانية لحذف الكل"),"btn",function(){drop(weakKeys())}):null,
+      keys.length?allBtn:null,
+      keys.length?delSel:null,
       weakUndo?button(L("Undo delete","تراجع عن الحذف"),"btn",function(){ for(var k in weakUndo) S.weak[k]=weakUndo[k]; weakUndo=null; delete S.runs.weak; save(); render(); }):null),
-    keys.length?h("ul",null,keys.map(function(k){ return h("li",null,h("span",null,rich(Q[k].q.q)),button(L("Delete","حذف"),"btn small",function(){drop([k])})); })):h("p",{"class":"muted"},L("No weak questions.","لا توجد أسئلة ضعف.")));
+    keys.length?h("ul",null,keys.map(function(k){ var cb=document.createElement("input"); cb.type="checkbox"; cb.checked=!!weakSel[k]; boxes.push(cb); cb.onchange=function(){ if(cb.checked) weakSel[k]=1; else delete weakSel[k]; sync(); };
+      return h("li",null,h("label",{"class":"wsel"},cb,h("span",null,rich(Q[k].q.q))),button(L("Delete","حذف"),"btn small",function(){drop([k])})); })):h("p",{"class":"muted"},L("No weak questions.","لا توجد أسئلة ضعف.")));
 }
 
 function mvcFig(){
@@ -2378,5 +2388,294 @@ on('pointerup',drop);on('pointercancel',drop);
 window.addEventListener('click',function(e){if(swallow&&e.isTrusted){e.stopPropagation();e.preventDefault();swallow=false;}},true);
 })();
 </script>
+<style>
+ul:has(>li.cmp){list-style:none;padding:0;margin-inline:0;display:grid;gap:14px}
+li.cmp{list-style:none;margin:0!important;padding:0!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:color-mix(in srgb,currentColor 16%,transparent);border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:14px;overflow:hidden}
+li.cmp::before,li.cmp::marker{content:none}
+li.cmp>div{background:var(--card,var(--surface,var(--sf,Canvas)));padding:12px 14px;text-align:start;min-width:0}
+li.cmp b{display:inline-block;background:color-mix(in srgb,var(--dh-s) 22%,transparent);border-inline-start:4px solid var(--dh-a);border-radius:6px;padding:2px 10px;margin-bottom:6px;font-size:1.05rem;font-weight:800;line-height:1.6;overflow-wrap:anywhere}
+li.cmp span{display:block;font-size:1rem;font-weight:400;line-height:1.8}
+</style>
+<script>
+(function(){
+var MAP={"Refinement vs refactoring: refinement adds detail; refactoring reorganises existing code": [["Refinement", "Adds detail"], ["Refactoring", "Reorganises existing code"]], "Refinement مقابل refactoring: الأول يضيف تفاصيل، والثاني يعيد تنظيم كود موجود": [["Refinement", "يضيف تفاصيل"], ["Refactoring", "يعيد تنظيم كود موجود"]], "Throwaway vs incremental: throwaway solves late testing of requirements; incremental solves late delivery": [["Throwaway", "Solves late testing of requirements"], ["Incremental", "Solves late delivery"]], "Throwaway مقابل incremental: الأول يحل تأخر اختبار المتطلبات، والثاني يحل تأخر التسليم": [["Throwaway", "يحل تأخر اختبار المتطلبات"], ["Incremental", "يحل تأخر التسليم"]], "Concurrency structure vs Layers: Concurrency is C&C because it is runtime; Layers is module because it is static": [["Concurrency structure", "C&C, because it is runtime"], ["Layers", "Module, because it is static"]], "بنية Concurrency مقابل Layers: Concurrency من C&C لأنها وقت التشغيل، و Layers من Module لأنها ثابتة": [["Concurrency structure", "من C&C لأنها وقت التشغيل"], ["Layers", "من Module لأنها ثابتة"]], "Precondition vs postcondition: before the use case starts and after it ends": [["Precondition", "Before the use case starts"], ["Postcondition", "After it ends"]], "Precondition مقابل postcondition: قبل بداية حالة الاستخدام، وبعد نهايتها": [["Precondition", "قبل بداية حالة الاستخدام"], ["Postcondition", "بعد نهايتها"]], "Complete vs consistent: nothing missing and nothing in conflict": [["Complete", "Nothing missing"], ["Consistent", "Nothing in conflict"]], "Complete مقابل consistent: لا شيء ناقص، ولا شيء متعارض": [["Complete", "لا شيء ناقص"], ["Consistent", "لا شيء متعارض"]], "Description vs alternatives: the basic path and its variants": [["Description", "The basic path"], ["Alternatives", "Its variants"]], "Description مقابل alternatives: المسار الأساسي، وتفرعاته": [["Description", "المسار الأساسي"], ["Alternatives", "تفرعات المسار"]], "Composition vs aggregation: parts die with the whole; parts survive alone": [["Composition", "Parts die with the whole"], ["Aggregation", "Parts survive alone"]], "Composition مقابل aggregation: الأجزاء تنتهي مع الكل، والأجزاء تبقى وحدها": [["Composition", "الأجزاء تنتهي مع الكل"], ["Aggregation", "الأجزاء تبقى وحدها"]], "External vs boundary classes: external classes are outside the system; boundary classes are inside": [["External classes", "Outside the system"], ["Boundary classes", "Inside the system"]], "External مقابل boundary: الأولى خارج النظام، والثانية داخله": [["External classes", "خارج النظام"], ["Boundary classes", "داخل النظام"]], "0..* vs 1..*: zero makes it optional; one makes it mandatory": [["0..*", "Zero makes it optional"], ["1..*", "One makes it mandatory"]], "0..* مقابل 1..*: الصفر يجعلها اختيارية، والواحد يجعلها إلزامية": [["0..*", "الصفر يجعلها اختيارية"], ["1..*", "الواحد يجعلها إلزامية"]], "Business logic vs algorithm: business rules; scientific formulas": [["Business logic", "Business rules"], ["Algorithm", "Scientific formulas"]], "Business logic مقابل algorithm: قواعد العمل، والمعادلات العلمية": [["Business logic", "قواعد العمل"], ["Algorithm", "المعادلات العلمية"]], "Action vs activity: an instant; the whole state": [["Action", "An instant"], ["Activity", "The whole state"]], "Action مقابل activity: لحظة واحدة، وطوال الحالة": [["Action", "لحظة واحدة"], ["Activity", "طوال الحالة"]], "Event vs state: a point in time; an interval of time": [["Event", "A point in time"], ["State", "An interval of time"]], "Event مقابل state: نقطة زمنية، وفترة زمنية": [["Event", "نقطة زمنية"], ["State", "فترة زمنية"]], "Transition in vs transition out: to one substate; from every substate": [["Transition in", "To one substate"], ["Transition out", "From every substate"]], "انتقال الدخول مقابل الخروج: إلى حالة فرعية واحدة، ومن كل الحالات الفرعية": [["Transition in", "إلى حالة فرعية واحدة"], ["Transition out", "من كل الحالات الفرعية"]], "Abstract Factory vs Factory Method: a matching family; one object whose type the subclass decides": [["Abstract Factory", "A matching family"], ["Factory Method", "One object whose type the subclass decides"]], "Abstract Factory مقابل Factory Method: عائلة متناسقة، وكائن واحد يحدد نوعه الصنف الفرعي": [["Abstract Factory", "عائلة متناسقة"], ["Factory Method", "كائن واحد يحدد نوعه الصنف الفرعي"]], "Adapter vs Bridge: fixes incompatible interfaces; lets two sides vary independently": [["Adapter", "Fixes incompatible interfaces"], ["Bridge", "Lets two sides vary independently"]], "Adapter مقابل Bridge: يصلح واجهات غير متوافقة، ويجعل الطرفين يتغيران باستقلال": [["Adapter", "يصلح واجهات غير متوافقة"], ["Bridge", "يجعل الطرفين يتغيران باستقلال"]], "Decorator vs Proxy: adds responsibilities; controls access": [["Decorator", "Adds responsibilities"], ["Proxy", "Controls access"]], "Decorator مقابل Proxy: يضيف مسؤوليات، ويتحكم في الوصول": [["Decorator", "يضيف مسؤوليات"], ["Proxy", "يتحكم في الوصول"]], "Facade vs Mediator: a simple front for a subsystem; a centre for communication between objects": [["Facade", "A simple front for a subsystem"], ["Mediator", "A centre for communication between objects"]], "Facade مقابل Mediator: واجهة بسيطة لنظام فرعي، ومركز للتواصل بين الكائنات": [["Facade", "واجهة بسيطة لنظام فرعي"], ["Mediator", "مركز للتواصل بين الكائنات"]], "Strategy vs State: you choose the algorithm; the internal state chooses the behaviour": [["Strategy", "You choose the algorithm"], ["State", "The internal state chooses the behaviour"]], "Strategy مقابل State: أنت تختار الخوارزمية، والحالة الداخلية تحدد السلوك": [["Strategy", "أنت تختار الخوارزمية"], ["State", "الحالة الداخلية تحدد السلوك"]], "Strategy vs Template Method: swaps the whole algorithm; varies some steps of a fixed skeleton": [["Strategy", "Swaps the whole algorithm"], ["Template Method", "Varies some steps of a fixed skeleton"]], "Strategy مقابل Template Method: يبدّل الخوارزمية كاملة، ويغيّر بعض خطوات هيكل ثابت": [["Strategy", "يبدّل الخوارزمية كاملة"], ["Template Method", "يغيّر بعض خطوات هيكل ثابت"]], "Prototype vs Flyweight: copies objects; shares them": [["Prototype", "Copies objects"], ["Flyweight", "Shares objects"]], "Prototype مقابل Flyweight: ينسخ الكائنات، ويشاركها": [["Prototype", "ينسخ الكائنات"], ["Flyweight", "يشارك الكائنات"]], "Availability vs reliability: uptime and recovery (MTTR); failure-free operation (MTBF)": [["Availability", "Uptime and recovery (MTTR)"], ["Reliability", "Failure-free operation (MTBF)"]], "Availability مقابل reliability: وقت العمل والاستعادة (MTTR)، والتشغيل دون أعطال (MTBF)": [["Availability", "وقت العمل والاستعادة (MTTR)"], ["Reliability", "التشغيل دون أعطال (MTBF)"]], "Response vs response measure: the visible action; how well it must be done": [["Response", "The visible action"], ["Response measure", "How well it must be done"]], "Response مقابل response measure: الفعل المرئي، وبأي مستوى يجب أن يُنفذ": [["Response", "الفعل المرئي"], ["Response measure", "بأي مستوى يجب أن يُنفذ"]], "Gap vs erosion: in people's understanding; in the built system": [["Gap", "In people's understanding"], ["Erosion", "In the built system"]], "Gap مقابل erosion: في فهم الناس، وفي النظام المبني": [["Gap", "في فهم الناس"], ["Erosion", "في النظام المبني"]], "ADD vs ATAM vs CBAM: designs; evaluates; weighs benefit against cost": [["ADD", "Designs"], ["ATAM", "Evaluates"], ["CBAM", "Weighs benefit against cost"]], "ADD مقابل ATAM مقابل CBAM: تصمّم، وتقيّم، وتوازن الفائدة مع التكلفة": [["ADD", "تصمّم"], ["ATAM", "تقيّم"], ["CBAM", "توازن الفائدة مع التكلفة"]], "Lead time vs deployment frequency: how long one change takes; how often you deploy": [["Lead time", "How long one change takes"], ["Deployment frequency", "How often you deploy"]], "Lead time مقابل deployment frequency: كم يستغرق التغيير الواحد، وكم مرة تنشر": [["Lead time", "كم يستغرق التغيير الواحد"], ["Deployment frequency", "كم مرة تنشر"]], "Logical vs process: classes and abstractions; threads and tasks": [["Logical", "Classes and abstractions"], ["Process", "Threads and tasks"]], "Logical مقابل process: الأصناف والتجريدات، والـ threads والـ tasks": [["Logical", "الأصناف والتجريدات"], ["Process", "الـ threads والـ tasks"]], "Forwarding vs handle: the broker stays in the middle; the client goes direct": [["Forwarding", "The broker stays in the middle"], ["Handle", "The client goes direct"]], "Forwarding مقابل handle: الـ broker يبقى في الوسط، والعميل يتصل مباشرة": [["Forwarding", "الـ broker يبقى في الوسط"], ["Handle", "العميل يتصل مباشرة"]], "White pages vs yellow pages: you know the service you want; you ask which services exist": [["White pages", "You know the service you want"], ["Yellow pages", "You ask which services exist"]], "White pages مقابل yellow pages: تعرف الخدمة التي تريدها، وتسأل عن الخدمات الموجودة": [["White pages", "تعرف الخدمة التي تريدها"], ["Yellow pages", "تسأل عن الخدمات الموجودة"]], "Isolation vs durability: other transactions do not interfere; changes survive a crash": [["Isolation", "Other transactions do not interfere"], ["Durability", "Changes survive a crash"]], "Isolation مقابل durability: لا تتدخل المعاملات الأخرى، وتبقى التغييرات بعد التعطل": [["Isolation", "لا تتدخل المعاملات الأخرى"], ["Durability", "تبقى التغييرات بعد التعطل"]], "Composite object vs aggregate subsystem: parts that work together in one place; similar functions that may be in many places": [["Composite object", "Parts that work together in one place"], ["Aggregate subsystem", "Similar functions that may be in many places"]], "Composite object مقابل aggregate subsystem: أجزاء تعمل معًا في مكان واحد، ووظائف متشابهة قد تكون في عدة أماكن": [["Composite object", "أجزاء تعمل معًا في مكان واحد"], ["Aggregate subsystem", "وظائف متشابهة قد تكون في عدة أماكن"]], "Control vs coordinator: runs its own part; directs other subsystems": [["Control", "Runs its own part"], ["Coordinator", "Directs other subsystems"]], "Control مقابل coordinator: يدير جزءه، ويوجّه الأنظمة الأخرى": [["Control", "يدير جزءه"], ["Coordinator", "يوجّه الأنظمة الأخرى"]], "Distributed vs hierarchical control: no one on top; a coordinator on top": [["Distributed control", "No one on top"], ["Hierarchical control", "A coordinator on top"]], "Distributed مقابل hierarchical control: لا أحد في الأعلى، و coordinator في الأعلى": [["Distributed control", "لا أحد في الأعلى"], ["Hierarchical control", "يوجد coordinator في الأعلى"]], "Connector vs delegation connector: required to provided; outer to inner": [["Connector", "Required to provided"], ["Delegation connector", "Outer to inner"]], "Connector مقابل delegation connector: من required إلى provided، ومن الخارجي إلى الداخلي": [["Connector", "من required إلى provided"], ["Delegation connector", "من الخارجي إلى الداخلي"]], "Interface Segregation vs Single Responsibility: about unused methods; about reasons to change": [["Interface Segregation", "About unused methods"], ["Single Responsibility", "About reasons to change"]], "Interface Segregation مقابل Single Responsibility: عن methods غير مستخدمة، وعن أسباب التغيير": [["Interface Segregation", "عن methods غير مستخدمة"], ["Single Responsibility", "عن أسباب التغيير"]], "Impact analysis vs CCB: finds the effects; approves the change": [["Impact analysis", "Finds the effects"], ["CCB", "Approves the change"]], "Impact analysis مقابل CCB: يكتشف الآثار، ويعتمد التغيير": [["Impact analysis", "يكتشف الآثار"], ["CCB", "يعتمد التغيير"]], "Autoscaling vs load balancing: changes the number of nodes; divides requests among them": [["Autoscaling", "Changes the number of nodes"], ["Load balancing", "Divides requests among them"]], "Autoscaling مقابل load balancing: يغيّر عدد العُقد، ويوزع الطلبات عليها": [["Autoscaling", "يغيّر عدد العُقد"], ["Load balancing", "يوزع الطلبات على العُقد"]], "PaaS vs SaaS: you bring the code; you just use the application": [["PaaS", "You bring the code"], ["SaaS", "You just use the application"]], "PaaS مقابل SaaS: أنت تحضر الكود، وأنت تستخدم التطبيق فقط": [["PaaS", "أنت تحضر الكود"], ["SaaS", "تستخدم التطبيق فقط"]], "Docker vs Kubernetes: packages; orchestrates": [["Docker", "Packages"], ["Kubernetes", "Orchestrates"]], "Docker مقابل Kubernetes: يحزم، وينسّق": [["Docker", "يحزم"], ["Kubernetes", "ينسّق"]], "API Gateway vs service mesh: clients to services; service to service": [["API Gateway", "Clients to services"], ["Service mesh", "Service to service"]], "API Gateway مقابل service mesh: من العملاء إلى الخدمات، ومن خدمة إلى خدمة": [["API Gateway", "من العملاء إلى الخدمات"], ["Service mesh", "من خدمة إلى خدمة"]], "Registry vs load balancer: finds a service; spreads the traffic": [["Registry", "Finds a service"], ["Load balancer", "Spreads the traffic"]], "Registry مقابل load balancer: يجد الخدمة، ويوزع الحمل": [["Registry", "يجد الخدمة"], ["Load balancer", "يوزع الحمل"]], "Generative vs parametric design: goals in, many options out; adjustable values, one geometry": [["Generative design", "Goals in, many options out"], ["Parametric design", "Adjustable values, one geometry"]], "Generative مقابل parametric design: أهداف تعطي خيارات كثيرة، وقيم قابلة للضبط لشكل واحد": [["Generative design", "أهداف تعطي خيارات كثيرة"], ["Parametric design", "قيم قابلة للضبط لشكل واحد"]], "CI vs CD: merging code often; delivering it": [["CI", "Merging code often"], ["CD", "Delivering it"]], "CI مقابل CD: دمج الكود باستمرار، وتسليمه": [["CI", "دمج الكود باستمرار"], ["CD", "تسليم الكود"]]};
+function norm(s){return s.replace(/[\u200e\u200f]/g,'').replace(/\s+/g,' ').trim();}
+function el(tag,text){var n=document.createElement(tag);n.textContent=text;return n;}
+function run(){
+  document.querySelectorAll('li:not(.cmp)').forEach(function(li){
+    var rows=MAP[norm(li.textContent)];if(!rows)return;
+    li.textContent='';li.classList.add('cmp');
+    rows.forEach(function(r){var d=document.createElement('div'),b=el('b','');b.appendChild(el('bdi',r[0]));d.appendChild(b);var s=el('span',r[1]);s.dir='auto';
+      if(document.documentElement.dir==='rtl')s.dir='rtl';d.appendChild(s);li.appendChild(d);});
+  });
+}
+new MutationObserver(run).observe(document.body,{childList:true,subtree:true});run();
+})();
+</script>
+<script>(function(){var CMP=[[[["Refinement", "Adds detail", "يضيف تفاصيل"], ["Refactoring", "Reorganises existing code", "يعيد تنظيم كود موجود"]], [["Throwaway", "Solves late testing of requirements", "يحل تأخر اختبار المتطلبات"], ["Incremental", "Solves late delivery", "يحل تأخر التسليم"]], [["Concurrency structure", "C&C, because it is runtime", "من C&C لأنها وقت التشغيل"], ["Layers", "Module, because it is static", "من Module لأنها ثابتة"]]], [[["Precondition", "Before the use case starts", "قبل بداية حالة الاستخدام"], ["Postcondition", "After it ends", "بعد نهايتها"]], [["Complete", "Nothing missing", "لا شيء ناقص"], ["Consistent", "Nothing in conflict", "لا شيء متعارض"]], [["Description", "The basic path", "المسار الأساسي"], ["Alternatives", "Its variants", "تفرعات المسار"]]], [[["Composition", "Parts die with the whole", "الأجزاء تنتهي مع الكل"], ["Aggregation", "Parts survive alone", "الأجزاء تبقى وحدها"]], [["External classes", "Outside the system", "خارج النظام"], ["Boundary classes", "Inside the system", "داخل النظام"]], [["0..*", "Zero makes it optional", "الصفر يجعلها اختيارية"], ["1..*", "One makes it mandatory", "الواحد يجعلها إلزامية"]], [["Business logic", "Business rules", "قواعد العمل"], ["Algorithm", "Scientific formulas", "المعادلات العلمية"]]], [[["Action", "An instant", "لحظة واحدة"], ["Activity", "The whole state", "طوال الحالة"]], [["Event", "A point in time", "نقطة زمنية"], ["State", "An interval of time", "فترة زمنية"]], [["Transition in", "To one substate", "إلى حالة فرعية واحدة"], ["Transition out", "From every substate", "من كل الحالات الفرعية"]]], [[["Abstract Factory", "A matching family", "عائلة متناسقة"], ["Factory Method", "One object whose type the subclass decides", "كائن واحد يحدد نوعه الصنف الفرعي"]], [["Adapter", "Fixes incompatible interfaces", "يصلح واجهات غير متوافقة"], ["Bridge", "Lets two sides vary independently", "يجعل الطرفين يتغيران باستقلال"]], [["Decorator", "Adds responsibilities", "يضيف مسؤوليات"], ["Proxy", "Controls access", "يتحكم في الوصول"]], [["Facade", "A simple front for a subsystem", "واجهة بسيطة لنظام فرعي"], ["Mediator", "A centre for communication between objects", "مركز للتواصل بين الكائنات"]], [["Strategy", "You choose the algorithm", "أنت تختار الخوارزمية"], ["State", "The internal state chooses the behaviour", "الحالة الداخلية تحدد السلوك"]], [["Strategy", "Swaps the whole algorithm", "يبدّل الخوارزمية كاملة"], ["Template Method", "Varies some steps of a fixed skeleton", "يغيّر بعض خطوات هيكل ثابت"]], [["Prototype", "Copies objects", "ينسخ الكائنات"], ["Flyweight", "Shares objects", "يشارك الكائنات"]]], [[["Availability", "Uptime and recovery (MTTR)", "وقت العمل والاستعادة (MTTR)"], ["Reliability", "Failure-free operation (MTBF)", "التشغيل دون أعطال (MTBF)"]], [["Response", "The visible action", "الفعل المرئي"], ["Response measure", "How well it must be done", "بأي مستوى يجب أن يُنفذ"]], [["Gap", "In people's understanding", "في فهم الناس"], ["Erosion", "In the built system", "في النظام المبني"]], [["ADD", "Designs", "تصمّم"], ["ATAM", "Evaluates", "تقيّم"], ["CBAM", "Weighs benefit against cost", "توازن الفائدة مع التكلفة"]], [["Lead time", "How long one change takes", "كم يستغرق التغيير الواحد"], ["Deployment frequency", "How often you deploy", "كم مرة تنشر"]]], [[["Logical", "Classes and abstractions", "الأصناف والتجريدات"], ["Process", "Threads and tasks", "الـ threads والـ tasks"]], [["Forwarding", "The broker stays in the middle", "الـ broker يبقى في الوسط"], ["Handle", "The client goes direct", "العميل يتصل مباشرة"]], [["White pages", "You know the service you want", "تعرف الخدمة التي تريدها"], ["Yellow pages", "You ask which services exist", "تسأل عن الخدمات الموجودة"]], [["Isolation", "Other transactions do not interfere", "لا تتدخل المعاملات الأخرى"], ["Durability", "Changes survive a crash", "تبقى التغييرات بعد التعطل"]]], [[["Composite object", "Parts that work together in one place", "أجزاء تعمل معًا في مكان واحد"], ["Aggregate subsystem", "Similar functions that may be in many places", "وظائف متشابهة قد تكون في عدة أماكن"]], [["Control", "Runs its own part", "يدير جزءه"], ["Coordinator", "Directs other subsystems", "يوجّه الأنظمة الأخرى"]], [["Distributed control", "No one on top", "لا أحد في الأعلى"], ["Hierarchical control", "A coordinator on top", "يوجد coordinator في الأعلى"]], [["Connector", "Required to provided", "من required إلى provided"], ["Delegation connector", "Outer to inner", "من الخارجي إلى الداخلي"]]], [[["Interface Segregation", "About unused methods", "عن methods غير مستخدمة"], ["Single Responsibility", "About reasons to change", "عن أسباب التغيير"]], [["Impact analysis", "Finds the effects", "يكتشف الآثار"], ["CCB", "Approves the change", "يعتمد التغيير"]], [["Autoscaling", "Changes the number of nodes", "يغيّر عدد العُقد"], ["Load balancing", "Divides requests among them", "يوزع الطلبات على العُقد"]], [["PaaS", "You bring the code", "أنت تحضر الكود"], ["SaaS", "You just use the application", "تستخدم التطبيق فقط"]]], [[["Docker", "Packages", "يحزم"], ["Kubernetes", "Orchestrates", "ينسّق"]], [["API Gateway", "Clients to services", "من العملاء إلى الخدمات"], ["Service mesh", "Service to service", "من خدمة إلى خدمة"]], [["Registry", "Finds a service", "يجد الخدمة"], ["Load balancer", "Spreads the traffic", "يوزع الحمل"]], [["Generative design", "Goals in, many options out", "أهداف تعطي خيارات كثيرة"], ["Parametric design", "Adjustable values, one geometry", "قيم قابلة للضبط لشكل واحد"]], [["CI", "Merging code often", "دمج الكود باستمرار"], ["CD", "Delivering it", "تسليم الكود"]]]];window.MIXSITE={id:'SE3102',data:function(ar){var cmp=function(k){return (CMP[k]||[]).map(function(p){return p.map(function(r){return [r[0],r[ar?2:1]];});});};
+var C=window.COURSE,x=function(s){return ar&&window.AR&&window.AR[s]||s;};
+return C.chapters.map(function(c,i){return {id:i+1,label:(ar?'الشابتر ':'Chapter ')+(i+1),
+ q:c.questions.concat(c.extra||[]).map(function(q){return {q:x(q.q),opts:q.o.map(x),a:q.a,ex:x(q.e),tf:q.o.length===2};}),
+ terms:c.terms.map(function(v){return [v[0],x(v[1])];}),cmp:cmp(i)};});
+}};})();</script>
+<!-- mix: one game where every question can be a different kind, set up by the player -->
+<style>
+.mx-big{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:12px 0 20px;padding:14px 18px;border-radius:14px;background:var(--dh-s);color:var(--dh-on);cursor:pointer;position:relative;z-index:2}
+.mx-big b{font-size:1.1rem}.mx-big span{font-size:.9rem;opacity:.85}
+.mx{position:fixed;inset:0;z-index:9999;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.mx-in{max-width:720px;margin:0 auto;padding:14px 16px 0;min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:14px}
+.mx button{all:unset;box-sizing:border-box;cursor:pointer;min-height:48px;padding:10px 14px;border-radius:12px;text-align:center;font-weight:700;line-height:1.6;background:color-mix(in srgb,currentColor 8%,transparent);border:2px solid transparent;touch-action:manipulation;-webkit-tap-highlight-color:transparent;overflow-wrap:anywhere}
+.mx button:focus-visible{outline:2px solid var(--dh-a);outline-offset:2px}
+.mx button[aria-pressed=true]{background:color-mix(in srgb,var(--dh-s) 24%,transparent);border-color:var(--dh-a)}
+.mx button.go{background:var(--dh-s);color:var(--dh-on)}
+.mx button:disabled{cursor:default}
+.mx button.ok{border-color:#2ea05a;background:rgba(46,160,90,.22)}
+.mx button.no{border-color:#d9434f;background:rgba(217,67,79,.2)}
+.mx button.off{opacity:.35}
+.mx h2,.mx h3,.mx p{margin:0;line-height:1.6}
+.mx h2{font-size:1.35rem}.mx h3{font-size:1.15rem}
+.mx-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700}
+.mx-row{display:flex;flex-wrap:wrap;gap:8px}
+.mx-col{display:grid;gap:10px}
+.mx-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.mx-bar{height:8px;border-radius:9px;background:color-mix(in srgb,currentColor 12%,transparent);overflow:hidden}
+.mx-bar i{display:block;height:100%;background:var(--dh-s);transition:width .3s}
+.mx-tag{align-self:flex-start;font-size:.85rem;font-weight:700;padding:3px 12px;border-radius:99px;border:1px solid var(--dh-a);color:var(--dh-a)}
+.mx-card{padding:14px 16px;border-radius:14px;border:1px solid color-mix(in srgb,currentColor 16%,transparent);line-height:1.8}
+.mx pre{margin:0;padding:12px;border-radius:12px;overflow:auto;direction:ltr;text-align:left;background:color-mix(in srgb,currentColor 7%,transparent);white-space:pre-wrap}
+.mx-foot{position:sticky;bottom:0;margin-top:auto;padding:10px 0 max(14px,env(safe-area-inset-bottom));display:grid;gap:10px;background:inherit}
+html.mx-lock,html.mx-lock body{overflow:hidden}
+</style>
+<script>
+(function(){
+var d=document,SITE=window.MIXSITE,KEY='examprep:mix:'+SITE.id;
+var ar,box,cfg,game,timer;
+var t=function(en,a){return ar?a:en;};
+var KINDS={mc:['Multiple choice','اختيار من متعدد'],tf:['True or false','صح أو خطأ'],term:['Which term?','أي مصطلح؟'],match:['Match pairs','وصّل الأزواج'],cmp:['Do not mix up','لا تخلط'],order:['Put in order','رتّب الخطوات'],sort:['Sort it out','صنّف']};
+function el(tag,cls){var n=d.createElement(tag);if(cls)n.className=cls;for(var i=2;i<arguments.length;i++){var k=arguments[i];if(k==null||k===false)continue;if(Array.isArray(k))k.forEach(function(x){x&&n.append(x);});else n.append(k);}return n;}
+function auto(n){n.dir='auto';return n;}
+function btn(label,fn,cls){var b=el('button',cls||'',label);b.type='button';b.onclick=fn;return b;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,x=a[i];a[i]=a[j];a[j]=x;}return a;}
+function pick(a){return a[Math.random()*a.length|0];}
+function screen(){clearInterval(timer);var i=el('div','mx-in');i.style.background='inherit';box.replaceChildren(i);box.scrollTop=0;return i;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(cfg));}catch(e){}}
+function close(){clearInterval(timer);box.remove();box=null;d.documentElement.classList.remove('mx-lock');}
+
+function open(){
+  ar=d.documentElement.dir==='rtl';
+  var data=SITE.data(ar),ids=data.map(function(c){return c.id;});
+  try{cfg=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+  cfg=cfg||{};cfg.ch=(cfg.ch||ids).filter(function(x){return ids.indexOf(x)>=0;});if(!cfg.ch.length)cfg.ch=ids;
+  cfg.kinds=cfg.kinds||Object.keys(KINDS);cfg.n=cfg.n||10;cfg.mode=cfg.mode||'calm';
+  box=el('div','mx');box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.dir=ar?'rtl':'ltr';box.lang=ar?'ar':'en';
+  var cs=getComputedStyle(d.body),bg=cs.backgroundColor;
+  if(!bg||bg==='transparent'||bg==='rgba(0, 0, 0, 0)')bg=getComputedStyle(d.documentElement).backgroundColor;
+  box.style.cssText='background:'+(bg==='rgba(0, 0, 0, 0)'?'Canvas':bg)+';color:'+cs.color+';font-family:'+cs.fontFamily;
+  d.body.appendChild(box);d.documentElement.classList.add('mx-lock');
+  setup(data);
+}
+function available(data){
+  var sel=data.filter(function(c){return cfg.ch.indexOf(c.id)>=0;}),has=function(k){return sel.some(function(c){return c[k]&&c[k].length;});};
+  return Object.keys(KINDS).filter(function(k){return k==='mc'||k==='tf'?has('q'):k==='term'||k==='match'?has('terms'):has(k);});
+}
+function setup(data){
+  var s=screen(),avail=available(data);
+  var chips=function(list,on,toggle){return el('div','mx-row',list.map(function(x){var b=btn(x[1],function(){toggle(x[0]);save();setup(data);});b.setAttribute('aria-pressed',on(x[0]));return b;}));};
+  var flip=function(a,v){var i=a.indexOf(v);if(i<0)a.push(v);else if(a.length>1)a.splice(i,1);};
+  var active=cfg.kinds.filter(function(k){return avail.indexOf(k)>=0;});
+  s.append(el('div','mx-top',el('h2','',t('Mix game','لعبة ميكس')),btn(t('Close','إغلاق'),close)),
+    el('p','',t('Every question can be a different game. Pick what you want.','كل سؤال ممكن يكون لعبة مختلفة. اختر اللي تبيه.')),
+    el('h3','',t('Chapters','الشباتر')),
+    chips(data.map(function(c){return [c.id,c.label];}),function(v){return cfg.ch.indexOf(v)>=0;},function(v){if(cfg.ch.length===data.length)cfg.ch=[v];else flip(cfg.ch,v);}),
+    el('div','mx-row',btn(t('All chapters','كل الشباتر'),function(){cfg.ch=data.map(function(c){return c.id;});save();setup(data);})),
+    el('h3','',t('Game types','أنواع الألعاب')),
+    chips(avail.map(function(k){return [k,t(KINDS[k][0],KINDS[k][1])];}),function(v){return cfg.kinds.indexOf(v)>=0;},function(v){
+      var i=cfg.kinds.indexOf(v);if(i<0)cfg.kinds.push(v);else if(active.length>1)cfg.kinds.splice(i,1);}),
+    el('h3','',t('How many','عدد الأسئلة')),
+    chips([[10,'10'],[20,'20'],[30,'30']],function(v){return cfg.n===v;},function(v){cfg.n=v;}),
+    el('h3','',t('Challenge','التحدي')),
+    chips([['calm',t('Relaxed','بدون ضغط')],['lives',t('3 hearts','3 قلوب')],['time',t('20 seconds each','20 ثانية للسؤال')]],function(v){return cfg.mode===v;},function(v){cfg.mode=v;}),
+    el('div','mx-foot',btn(t('Start','ابدأ'),function(){start(data);},'go')));
+  if(!active.length)cfg.kinds=cfg.kinds.concat(avail[0]);
+}
+/* build a round: walk the chosen kinds in shuffled turns, never repeating an item */
+function start(data){
+  var sel=data.filter(function(c){return cfg.ch.indexOf(c.id)>=0;});
+  var all=function(k){return sel.reduce(function(a,c){return a.concat(c[k]||[]);},[]);};
+  var qs=shuffle(all('q')),terms=shuffle(all('terms')),pools={order:shuffle(all('order')),sort:shuffle(all('sort')),cmp:shuffle(all('cmp'))};
+  var allTerms=terms.slice(),matchAt=0,termAt=0;
+  var make={
+    mc:function(){var q=qs.shift();return q&&{k:'mc',q:q};},
+    tf:function(){var q=qs.shift();if(!q)return;if(q.tf)return {k:'mc',tag:'tf',q:q};
+      var right=Math.random()<.5,shown=right?q.opts[q.a]:pick(q.opts.filter(function(_,i){return i!==q.a;}));
+      return {k:'tf',q:q,shown:shown,right:right};},
+    term:function(){if(allTerms.length<4||termAt>=terms.length)return;var x=terms[termAt++];
+      return {k:'pick',tag:'term',text:x[1],answer:x[0],opts:shuffle([x[0]].concat(shuffle(allTerms.filter(function(y){return y[0]!==x[0];})).slice(0,3).map(function(y){return y[0];})))};},
+    match:function(){var set=[],seen={};while(set.length<4&&matchAt<terms.length){var x=terms[matchAt++];if(!seen[x[0]]){seen[x[0]]=1;set.push(x);}}
+      return set.length===4?{k:'match',set:set}:null;},
+    cmp:function(){var p=pools.cmp.shift();if(!p)return;var r=pick(p);return {k:'pick',tag:'cmp',text:r[1],answer:r[0],opts:p.map(function(x){return x[0];})};},
+    order:function(){var o=pools.order.shift();return o&&{k:'order',o:o};},
+    sort:function(){var s=pools.sort.shift();return s&&{k:'sort',s:s};}
+  };
+  var live=cfg.kinds.filter(function(k){return available(data).indexOf(k)>=0;}),list=[],turn=[];
+  while(list.length<cfg.n&&live.length){
+    if(!turn.length)turn=shuffle(live);
+    var k=turn.pop(),item=make[k]();
+    if(item){item.tag=item.tag||item.k;list.push(item);}else{live.splice(live.indexOf(k),1);turn=turn.filter(function(x){return x!==k;});}
+  }
+  run(data,list);
+}
+function run(data,list){game={data:data,list:list,i:0,score:0,hearts:3,wrong:[]};ask();}
+function ask(){
+  var g=game,it=g.list[g.i],s=screen(),done=false,left=20;
+  var clock=el('bdi','',cfg.mode==='time'?'⏱ '+left:cfg.mode==='lives'?'♥'.repeat(g.hearts):'✓ '+g.score);
+  var bar=el('i');bar.style.width=(g.i/g.list.length*100)+'%';
+  var body=el('div','mx-col'),foot=el('div','mx-foot');
+  s.append(el('div','mx-top',btn(t('Exit','خروج'),function(){setup(g.data);}),el('bdi','',(g.i+1)+' / '+g.list.length),clock),
+    el('div','mx-bar',bar),el('span','mx-tag',t(KINDS[it.tag][0],KINDS[it.tag][1])),body,foot);
+  function finish(ok,why){
+    if(done)return;done=true;clearInterval(timer);
+    if(ok)g.score++;else{g.wrong.push(it);if(cfg.mode==='lives')g.hearts--;}
+    if(cfg.mode==='lives')clock.textContent='♥'.repeat(Math.max(0,g.hearts))||'0';else if(cfg.mode==='calm')clock.textContent='✓ '+g.score;
+    body.querySelectorAll('button').forEach(function(b){b.disabled=true;});
+    var last=g.i===g.list.length-1||(cfg.mode==='lives'&&g.hearts<=0);
+    var next=btn(last?t('See result','النتيجة'):t('Next','التالي'),function(){if(last)result();else{g.i++;ask();}},'go');
+    var verdict=el('div','mx-card',el('b','',ok?t('✓ Correct','✓ صح'):t('✗ Wrong','✗ خطأ')),why?auto(el('p','',why)):null);
+    verdict.setAttribute('role','status');foot.append(verdict,next);next.focus({preventScroll:true});
+    setTimeout(function(){box&&box.scrollTo({top:box.scrollHeight,behavior:'smooth'});},60);
+  }
+  var head=function(x){body.append(auto(el('h3','',x)));};
+  function choices(opts,right,why){
+    var bs=opts.map(function(o){var b=auto(btn(o,function(){
+      var ok=o===right;b.classList.add(ok?'ok':'no');if(!ok)bs[opts.indexOf(right)].classList.add('ok');finish(ok,why);}));return b;});
+    body.append(el('div','mx-col',bs));
+    return function(){bs[opts.indexOf(right)].classList.add('ok');};
+  }
+  var reveal=function(){};
+  if(it.k==='mc'){head(it.q.q);if(it.q.code)body.append(el('pre','',it.q.code));reveal=choices(it.q.opts,it.q.opts[it.q.a],it.q.ex);}
+  else if(it.k==='tf'){head(it.q.q);if(it.q.code)body.append(el('pre','',it.q.code));
+    body.append(el('div','mx-card',el('p','',t('Proposed answer:','الإجابة المقترحة:')),auto(el('b','',it.shown))));
+    var yes=t('True','صح'),no=t('False','خطأ');
+    reveal=choices([yes,no],it.right?yes:no,(it.right?'':t('Correct answer: ','الإجابة الصحيحة: ')+it.q.opts[it.q.a]+'. ')+(it.q.ex||''));}
+  else if(it.k==='pick'){head(it.text);reveal=choices(it.opts,it.answer,'');}
+  else if(it.k==='match'){
+    head(t('Tap a term, then its meaning','اضغط المصطلح ثم معناه'));
+    var chosen=null,made=0,slips=0;
+    var terms=shuffle(it.set).map(function(x){var b=auto(btn(x[0],function(){if(chosen)chosen.b.setAttribute('aria-pressed',false);chosen={x:x,b:b};b.setAttribute('aria-pressed',true);}));return b;});
+    var means=shuffle(it.set).map(function(x){var b=auto(btn(x[1],function(){
+      if(!chosen)return;
+      if(chosen.x[1]===x[1]){[chosen.b,b].forEach(function(n){n.removeAttribute('aria-pressed');n.classList.remove('no');n.classList.add('ok');n.disabled=true;});chosen=null;if(++made===it.set.length)finish(!slips,slips?t('Matched, with a mistake','وصّلتها مع خطأ'):'');}
+      else{slips++;b.classList.add('no');setTimeout(function(){b.classList.remove('no');},500);}}));return b;});
+    body.append(el('div','mx-two',el('div','mx-col',terms),el('div','mx-col',means)));
+  }else if(it.k==='order'){
+    head(it.o.h);
+    var at=0,miss=0,picked=el('div','mx-col');
+    var steps=shuffle(it.o.steps.map(function(x,i){return [x,i];}));
+    var pool=el('div','mx-col',steps.map(function(x){var b=auto(btn(x[0],function(){
+      if(x[1]===at){at++;b.classList.add('ok');b.disabled=true;picked.append(b);if(at===it.o.steps.length)finish(!miss,'');}
+      else{miss++;b.classList.add('no');setTimeout(function(){b.classList.remove('no');},500);}}));return b;}));
+    body.append(el('p','',t('Tap the steps in order','اضغط الخطوات بالترتيب')),picked,pool);
+    reveal=function(){it.o.steps.forEach(function(x){picked.append(el('div','mx-card',x));});pool.remove();};
+  }else if(it.k==='sort'){
+    var items=[];it.s.forEach(function(group,gi){group.items.forEach(function(x){items.push([x,gi]);});});
+    items=shuffle(items).slice(0,6);var n=0,bad=0;
+    head(t('Which box?','في أي مجموعة؟'));
+    var card=el('div','mx-card'),word=auto(el('h2'));card.style.textAlign='center';card.append(word);word.textContent=items[0][0];
+    var boxes=it.s.map(function(group,gi){return btn(group.name,function(){
+      var b=boxes[gi],ok=items[n][1]===gi;if(!ok)bad++;b.classList.add(ok?'ok':'no');
+      setTimeout(function(){b.classList.remove('ok','no');},350);
+      if(++n===items.length)finish(!bad,bad?items.map(function(x){return x[0]+' ← '+it.s[x[1]].name;}).join('  •  '):'');else word.textContent=items[n][0];});});
+    body.append(card,el('div','mx-two',boxes));
+  }
+  if(cfg.mode==='time')timer=setInterval(function(){
+    left--;clock.textContent='⏱ '+left;if(left<=0){reveal();finish(false,t('Time is up','انتهى الوقت'));}},1000);
+}
+function result(){
+  var g=game,s=screen(),total=g.i+1,pct=Math.round(g.score/total*100);
+  var h=el('h2','',el('bdi','',g.score+' / '+total+'  ('+pct+'%)'));h.style.textAlign='center';
+  s.append(el('div','mx-top',el('span','',t('Result','النتيجة')),btn(t('Close','إغلاق'),close)),h,
+    el('p','',pct>=80?t('Great work','ممتاز'):pct>=50?t('Good, keep going','زين، كمّل'):t('Try once more','جرّب مرة ثانية')),
+    el('div','mx-foot',g.wrong.length?btn(t('Retry mistakes','أعد الأخطاء')+' ('+g.wrong.length+')',function(){run(g.data,shuffle(g.wrong));},'go'):null,
+      btn(t('New round','جولة جديدة'),function(){start(g.data);},g.wrong.length?'':'go'),btn(t('Change settings','غيّر الاختيارات'),function(){setup(g.data);})));
+}
+/* the page underneath must not react to keys while the game is open */
+window.addEventListener('keydown',function(e){if(!box)return;e.stopImmediatePropagation();if(e.key==='Escape')close();},true);
+/* entry point: inside the games list only. SE3102 has no games page, so it gets a Games row among its tool rows. */
+function add(){
+  var m=d.querySelector('main');if(!m)return;
+  var rtl=d.documentElement.dir==='rtl',old=m.querySelector('.mx-open');
+  var tools=SITE.id==='SE3102'&&m.querySelector('.tools');
+  var games=!tools&&Array.from(m.querySelectorAll('h1')).find(function(h){return /Pick a game|اختر لعبة|اختر اللعبة/.test(h.textContent);});
+  var where=tools||games;
+  if(!where){if(old)old.remove();return;}
+  if(old){if(old.dataset.rtl===String(rtl))return;old.remove();}
+  var b;
+  if(tools){
+    var like=tools.querySelector('.tool.sheet');if(!like)return;
+    b=like.cloneNode(true);b.classList.add('mx-open','mx-row3102');b.classList.remove('sheet');
+    b.querySelector('.tool-t b').textContent=rtl?'الألعاب':'Games';
+    b.querySelector('.tool-t span').textContent=rtl?'لعبة ميكس بأنواع على كيفك':'Mix game, types your way';
+    b.querySelector('.ic svg').innerHTML='<path d="M2 8a2 2 0 0 1 2 -2h16a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2z"/><path d="M6 12h4m-2 -2v4"/><path d="M15 11v.01M18 13v.01"/>';
+    tools.appendChild(b);
+  }else{
+    b=el('button','mx-open mx-big',el('b','',rtl?'لعبة ميكس':'Mix game'),el('span','',rtl?'اخلط الأنواع على كيفك':'Mix the types your way'));
+    b.type='button';games.after(b);
+  }
+  b.dataset.rtl=rtl;b.onclick=open;
+}
+new MutationObserver(add).observe(d.body,{childList:true,subtree:true});add();
+})();
+</script>
+<style>.bar.pin,.top.pin,header.pin{position:sticky;top:0;z-index:20;background:var(--bg)}@media (pointer:coarse){p.keys{display:none}}.gohome{flex:none;min-width:44px;padding-inline:10px!important;margin-inline-end:auto!important}.gohome svg{width:20px;height:20px;display:block;margin:auto}</style>
+<script>(function(){
+/* a visible main-menu button wherever Back goes somewhere else */
+var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H3l9-9 9 9h-2"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M10 21v-6h4v6"/></svg>';
+var SITE='SE3102';
+function deep(){if(SITE==='SE3102')return !!window.__deep;
+  if(SITE==='SE3104')return view.name==='game'||(view.name==='quiz'&&view.Q.meta.kind==='weak')||(view.name==='results'&&!!view.r.meta&&view.r.meta.kind==='weak');
+  return view.n==='game'||((view.n==='quiz'||view.n==='result')&&view.key==='weak');}
+function home(){if(SITE==='SE3102')window.__home();else if(SITE==='SE3104')go({name:'home'});else go({n:'home'});}
+function add(){var back=document.querySelector(SITE==='SE3102'?'.bar > button':SITE==='SE3104'?'main .top > button':'main header > button');
+  var old=document.querySelector('.gohome'),want=!!back&&deep();
+  if(old&&(!want||old.previousElementSibling!==back)){old.remove();old=null;}
+  if(!want||old)return;
+  var b=document.createElement('button');b.type='button';b.className=back.className.replace('gohome','')+' gohome';b.innerHTML=ICON;
+  var label=document.documentElement.dir==='rtl'?'القائمة الرئيسية':'Main menu';b.setAttribute('aria-label',label);b.title=label;
+  b.onclick=home;back.after(b);}
+new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add();
+})();</script>
+<style>.wsel{display:flex;gap:12px;align-items:flex-start;flex:1 1 auto;min-width:0;min-height:44px;cursor:pointer;text-align:start}.wsel input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--dh-s)}@media (max-width:520px){:has(>.gohome){gap:6px!important;flex-wrap:nowrap!important}:has(>.gohome)>.gohome~*{flex:none;gap:6px}:has(>.gohome) button{padding-inline:9px!important;font-size:13px!important;white-space:nowrap;min-width:44px}}</style>
+<script>window.POLSITE='SE3102';</script>
+<!-- usage and privacy, at the very end of the home page -->
+<style>.pol{margin:32px 0 8px;padding-top:12px;border-top:1px solid color-mix(in srgb,currentColor 16%,transparent);text-align:start;line-height:1.8;font-size:.92rem}
+.pol summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.pol h3{margin:14px 0 4px;font-size:1rem}.pol ul{margin:0;padding-inline-start:20px}.pol a{color:inherit;font-weight:700}</style>
+<script>(function(){
+var T={
+ar:{title:'سياسة الاستخدام والخصوصية',date:'آخر تحديث: 28 ديسمبر 2026',contact:'للتواصل أو الإبلاغ عن خطأ:',
+ use:['سياسة الاستخدام',['موقع طلابي للمذاكرة، وليس موقعًا رسميًا لجامعة أم القرى ولا لأي أستاذ.','المحتوى مبني على محاضرات المقرر وقد يحتوي أخطاء، والمرجع المعتمد هو مادة المقرر نفسها.','الاستخدام للمذاكرة الشخصية ومجاني، ولا يضمن نتيجة في الاختبار.','حقوق المواد الأصلية لأصحابها، وإذا كان لك حق في محتوى وتبي حذفه تواصل معي.']],
+ priv:['الخصوصية',['ما فيه تسجيل دخول، ولا نطلب اسمك أو رقمك الجامعي.','الموقع ما يستخدم كوكيز ولا أدوات تتبع أو إحصاءات.','تقدمك ونقاط ضعفك وإعداداتك وعدّاد الأذكار تنحفظ في متصفحك على جهازك فقط، وتنمسح إذا مسحت بيانات المتصفح.','ميزة الاستماع تستخدم أصوات جهازك أو متصفحك، وبعض المتصفحات قد ترسل النص لخدمة الصوت عندها.','الموقع مستضاف على GitHub Pages، وGitHub يسجل عنوان IP للزوار لأغراض الأمان.','الروابط الخارجية مثل X لها سياساتها الخاصة.']]},
+en:{title:'Terms of use and privacy',date:'Last updated: 28 December 2026',contact:'Contact me or report a mistake:',
+ use:['Terms of use',['A student study site. It is not an official site of Umm Al-Qura University or of any instructor.','Content is based on the course lectures and may contain mistakes. The official course material is the reference.','Free, for personal study. It does not guarantee an exam result.','Rights to the original material belong to their owners. If you own something here and want it removed, contact me.']],
+ priv:['Privacy',['No sign-in, and we never ask for your name or student number.','The site uses no cookies, trackers or analytics.','Your progress, weak spots, settings and dhikr counter are saved in your browser on your device only. Clearing browser data removes them.','Listen uses the voices of your device or browser. Some browsers may send the text to their own voice service.','The site is hosted on GitHub Pages, and GitHub logs visitor IP addresses for security.','External links such as X have their own policies.']]}};
+function el(t,x){var n=document.createElement(t);if(x)n.textContent=x;return n;}
+function list(box,s){box.append(el('h3',s[0]));var u=el('ul');s[1].forEach(function(i){u.append(el('li',i));});box.append(u);}
+var SITE=window.POLSITE;
+function host(){
+ if(SITE==='SE3102')return document.querySelector('.home');
+ if(SITE==='SE3104')return view.name==='home'?document.querySelector('main'):null;
+ if(SITE==='SE4705')return view.n==='home'?document.querySelector('main'):null;
+ return document.querySelector('main')||document.body;}
+function add(){
+ var h=host(),old=document.querySelector('.pol');if(!h){if(old)old.remove();return;}
+ var lang=document.documentElement.dir==='rtl'?'ar':'en';
+ if(old&&old.dataset.l===lang&&h.lastElementChild===old)return;
+ var open=old&&old.open;if(old)old.remove();
+ var s=T[lang],d=el('details');d.className='pol';d.dataset.l=lang;d.open=!!open;d.dir=lang==='ar'?'rtl':'ltr';
+ d.style.gridColumn='1 / -1';
+ d.append(el('summary',s.title));list(d,s.use);list(d,s.priv);
+ var p=el('p',s.contact+' '),a=el('a','@frezx99_');a.href='https://x.com/frezx99_';a.target='_blank';a.rel='noopener';a.dir='ltr';p.append(a);d.append(p,el('p',s.date));h.append(d);}
+new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add();
+})();</script>
 </body>
 </html>

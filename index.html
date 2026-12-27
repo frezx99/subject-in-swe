@@ -45,4 +45,36 @@ gsap/CSSPlugin.js:
    * @author: Jack Doyle, jack@greensock.com
   *)
 */
-</script></body></html>
+</script><script>window.POLSITE='landing';</script>
+<!-- usage and privacy, at the very end of the home page -->
+<style>.pol{margin:32px 0 8px;padding-top:12px;border-top:1px solid color-mix(in srgb,currentColor 16%,transparent);text-align:start;line-height:1.8;font-size:.92rem}
+.pol summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.pol h3{margin:14px 0 4px;font-size:1rem}.pol ul{margin:0;padding-inline-start:20px}.pol a{color:inherit;font-weight:700}</style>
+<script>(function(){
+var T={
+ar:{title:'سياسة الاستخدام والخصوصية',date:'آخر تحديث: 28 ديسمبر 2026',contact:'للتواصل أو الإبلاغ عن خطأ:',
+ use:['سياسة الاستخدام',['موقع طلابي للمذاكرة، وليس موقعًا رسميًا لجامعة أم القرى ولا لأي أستاذ.','المحتوى مبني على محاضرات المقرر وقد يحتوي أخطاء، والمرجع المعتمد هو مادة المقرر نفسها.','الاستخدام للمذاكرة الشخصية ومجاني، ولا يضمن نتيجة في الاختبار.','حقوق المواد الأصلية لأصحابها، وإذا كان لك حق في محتوى وتبي حذفه تواصل معي.']],
+ priv:['الخصوصية',['ما فيه تسجيل دخول، ولا نطلب اسمك أو رقمك الجامعي.','الموقع ما يستخدم كوكيز ولا أدوات تتبع أو إحصاءات.','تقدمك ونقاط ضعفك وإعداداتك وعدّاد الأذكار تنحفظ في متصفحك على جهازك فقط، وتنمسح إذا مسحت بيانات المتصفح.','ميزة الاستماع تستخدم أصوات جهازك أو متصفحك، وبعض المتصفحات قد ترسل النص لخدمة الصوت عندها.','الموقع مستضاف على GitHub Pages، وGitHub يسجل عنوان IP للزوار لأغراض الأمان.','الروابط الخارجية مثل X لها سياساتها الخاصة.']]},
+en:{title:'Terms of use and privacy',date:'Last updated: 28 December 2026',contact:'Contact me or report a mistake:',
+ use:['Terms of use',['A student study site. It is not an official site of Umm Al-Qura University or of any instructor.','Content is based on the course lectures and may contain mistakes. The official course material is the reference.','Free, for personal study. It does not guarantee an exam result.','Rights to the original material belong to their owners. If you own something here and want it removed, contact me.']],
+ priv:['Privacy',['No sign-in, and we never ask for your name or student number.','The site uses no cookies, trackers or analytics.','Your progress, weak spots, settings and dhikr counter are saved in your browser on your device only. Clearing browser data removes them.','Listen uses the voices of your device or browser. Some browsers may send the text to their own voice service.','The site is hosted on GitHub Pages, and GitHub logs visitor IP addresses for security.','External links such as X have their own policies.']]}};
+function el(t,x){var n=document.createElement(t);if(x)n.textContent=x;return n;}
+function list(box,s){box.append(el('h3',s[0]));var u=el('ul');s[1].forEach(function(i){u.append(el('li',i));});box.append(u);}
+var SITE=window.POLSITE;
+function host(){
+ if(SITE==='SE3102')return document.querySelector('.home');
+ if(SITE==='SE3104')return view.name==='home'?document.querySelector('main'):null;
+ if(SITE==='SE4705')return view.n==='home'?document.querySelector('main'):null;
+ return document.querySelector('main')||document.body;}
+function add(){
+ var h=host(),old=document.querySelector('.pol');if(!h){if(old)old.remove();return;}
+ var lang=document.documentElement.dir==='rtl'?'ar':'en';
+ if(old&&old.dataset.l===lang&&h.lastElementChild===old)return;
+ var open=old&&old.open;if(old)old.remove();
+ var s=T[lang],d=el('details');d.className='pol';d.dataset.l=lang;d.open=!!open;d.dir=lang==='ar'?'rtl':'ltr';
+ d.style.gridColumn='1 / -1';
+ d.append(el('summary',s.title));list(d,s.use);list(d,s.priv);
+ var p=el('p',s.contact+' '),a=el('a','@frezx99_');a.href='https://x.com/frezx99_';a.target='_blank';a.rel='noopener';a.dir='ltr';p.append(a);d.append(p,el('p',s.date));h.append(d);}
+new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add();
+})();</script>
+</body></html>

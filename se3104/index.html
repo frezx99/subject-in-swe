@@ -388,6 +388,12 @@ c p { display: inline-block; }
 c <span class="hw new">HW1<\/span>
 c .hw    { color: hotpink; }
 c #title { color: purple; }
+@sec Do not mix up¦لا تخلط بينها
+p Pairs that are easy to swap.¦أزواج يسهل الخلط بينها.
+- Model vs Controller: Model holds the database and business logic; Controller handles HTTP requests and connects Model and View¦‏Model مقابل Controller: الـ Model فيه قاعدة البيانات ومنطق العمل، والـ Controller يعالج HTTP requests ويربط Model بـ View
+- SOAP vs REST: a protocol with strict rules; an architectural style using standard HTTP methods¦‏SOAP مقابل REST: الأول protocol بقواعد صارمة، والثاني أسلوب معماري يستخدم HTTP methods
+- block vs inline: full width; only as wide as its content and ignores width and height¦‏block مقابل inline: الأول يأخذ العرض كامل، والثاني بقدر محتواه ويتجاهل width و height
+- class vs id: .abc can be on many elements; #abc is exactly one element per page¦‏class مقابل id: ‏.abc لعدة عناصر، و #abc لعنصر واحد فقط في الصفحة
 @terms
 Client¦Sends HTTP requests to a server¦يرسل طلبات HTTP إلى الخادم
 Model¦The data layer and business logic in MVC¦طبقة البيانات ومنطق العمل في MVC
@@ -505,6 +511,12 @@ c <nav>      navigation
 c <article>  a document or page
 c <section>  generic section
 c <footer>   end of document or section
+@sec Do not mix up¦لا تخلط بينها
+p Pairs that are easy to swap.¦أزواج يسهل الخلط بينها.
+- p.abc vs p .abc vs p, .abc: one element with both; a descendant; a group¦‏p.abc مقابل p .abc مقابل p, .abc: عنصر واحد يجمع الاثنين، ثم عنصر داخلي (descendant)، ثم مجموعة
+- padding vs margin: inside the border; outside the border¦‏padding مقابل margin: داخل الإطار، وخارج الإطار
+- ID vs class vs element name: ID is the most specific, then class, then element¦‏ID مقابل class مقابل اسم العنصر: الـ ID أقوى، ثم class، ثم العنصر
+- Inherited vs not: font-family and color are inherited; display is not¦ما يورَّث وما لا يورَّث: font-family و color تورَّث، أما display فلا
 @terms
 Specificity¦How CSS decides which conflicting rule wins¦كيف يقرر CSS أي قاعدة تفوز
 Cascade¦The process of finding which rule applies to an element¦عملية تحديد القاعدة التي تنطبق على العنصر
@@ -611,6 +623,12 @@ c div p      { font-size: .75em; }  /* 45px  (.75*60) */
 c div p      { font-size: .75rem; } /* 22.5px (.75*30) */
 ! em and % compound through nesting; rem does not. The browser default h1 is 2em, so a nested strong can reach 30×2×2 = 120px.¦‏em و % تتضاعف مع التداخل و rem لا. الـ h1 افتراضياً 2em فقد يصل strong بداخله إلى 30×2×2 = 120px.
 - Prefer em and rem over %; also use them for line-height and margins¦فضّل em و rem على %، واستخدمهما أيضاً في line-height و margin
+@sec Do not mix up¦لا تخلط بينها
+p Pairs that are easy to swap.¦أزواج يسهل الخلط بينها.
+- relative vs absolute vs fixed: shifted from its own spot; measured from a positioned parent; stays on the viewport when scrolling¦‏relative مقابل absolute مقابل fixed: يتحرك من مكانه، ثم يُقاس من أب له position، ثم يثبت على الشاشة مع التمرير
+- em vs rem: em follows the inherited size and compounds; rem follows the root size only¦‏em مقابل rem: الـ em يتبع الحجم الموروث ويتضاعف، والـ rem يتبع حجم الـ root فقط
+- % vs vw and vh: relative to the parent; relative to the viewport¦‏% مقابل vw و vh: نسبة من الأب، ونسبة من الشاشة (viewport)
+- cover vs contain: fills and may crop; shows the whole image and may leave space¦‏cover مقابل contain: يملأ العنصر وقد يقص، أو يعرض الصورة كاملة وقد يترك فراغاً
 @terms
 viewport¦The rectangle where the page is shown¦المستطيل الذي تظهر فيه الصفحة
 chrome¦All browser UI outside the viewport¦كل واجهة المتصفح خارج viewport
@@ -735,6 +753,13 @@ c delete scores.peach;       // remove
 c for (let key in scores) { scores[key]; }
 ! for...in loops over object keys; for...of loops over list values. Neither works on the other.¦‏for...in لمفاتيح الكائن، و for...of لقيم القائمة، ولا يصلح أحدهما مكان الآخر.
 - Use dot notation normally; brackets when the key is in a variable or is not a string¦استخدم النقطة عادةً، والأقواس إذا كان المفتاح في متغير أو ليس نصاً
+@sec Do not mix up¦لا تخلط بينها
+p Pairs that are easy to swap.¦أزواج يسهل الخلط بينها.
+- var vs let vs const: function scope; block scope and reassignable; block scope and cannot be reassigned¦‏var مقابل let مقابل const: نطاق الدالة، ثم نطاق الـ block ويتغير، ثم نطاق الـ block ولا يتغير
+- == vs ===: converts types first; compares without converting¦‏== مقابل ===: الأول يحوّل الأنواع قبل المقارنة، والثاني لا يحوّل
+- null vs undefined: means no value; never assigned¦‏null مقابل undefined: يعني لا توجد قيمة، والثاني لم تُسند له قيمة
+- event.target vs event.currentTarget: the element clicked; the element with the listener¦‏event.target مقابل event.currentTarget: العنصر المضغوط، والعنصر المربوط به الـ listener
+- for...in vs for...of: object keys; list values¦‏for...in مقابل for...of: مفاتيح الكائن، وقيم القائمة
 @terms
 defer¦Run the script after the DOM is loaded¦ينفذ السكربت بعد تحميل DOM
 Hoisting¦Declarations behaving as if moved to the top¦التعريف يتصرف كأنه رُفع للأعلى
@@ -829,6 +854,12 @@ c Dialog                     feedback
 - Features: hot reload, rich widgets, high performance, large community¦المزايا: Hot Reload، مكتبة widgets غنية، أداء عالٍ، ومجتمع كبير
 ! Architecture: Dart language, Widgets, Flutter Engine (renders), Platform Channels (call native code both ways).¦المعمارية: Dart، ‏Widgets، ‏Flutter Engine للرسم، ‏Platform Channels لاستدعاء الكود الأصلي.
 - Setup: Flutter SDK and Git; Android Studio and Xcode; virtual devices (emulator, simulator)¦التجهيز: Flutter SDK و Git، ثم Android Studio و Xcode، ثم الأجهزة الافتراضية
+@sec Do not mix up¦لا تخلط بينها
+p Pairs that are easy to swap.¦أزواج يسهل الخلط بينها.
+- Activity vs Fragment: a main entry point; a part of the UI inside an Activity¦‏Activity مقابل Fragment: نقطة دخول رئيسية، وجزء من الواجهة داخل Activity
+- Android Studio vs Xcode: Kotlin or Java; Swift or Objective-C¦‏Android Studio مقابل Xcode: ‏Kotlin أو Java، ثم Swift أو Objective-C
+- Flutter vs React Native vs Xamarin: Google with Dart; Facebook with JavaScript; Microsoft with C#¦‏Flutter مقابل React Native مقابل Xamarin: ‏Google بلغة Dart، و Facebook بلغة JavaScript، و Microsoft بلغة C#
+- SharedPreferences or UserDefaults vs SQLite: small key-value data; complex data¦‏SharedPreferences أو UserDefaults مقابل SQLite: بيانات صغيرة key-value، وبيانات معقدة
 @terms
 Flutter¦Google UI toolkit with one codebase¦أدوات واجهات من Google بكود واحد
 Dart¦The programming language used by Flutter¦لغة البرمجة المستخدمة في Flutter
@@ -914,6 +945,12 @@ Android¦Kotlin;;Android Studio;;Activities;;Intents;;SharedPreferences¦iOS¦Sw
 - Forms: Form and FormField; validation such as non-empty and correct format¦النماذج: Form و FormField مع التحقق من الفراغ والصيغة
 ! GestureDetector handles tap, swipe and long press. Focus management moves between input fields.¦‏GestureDetector للضغط والسحب والضغط المطول، وإدارة focus للتنقل بين الحقول.
 - Styling: padding, margin, alignment. Emulators are set up in Android Studio or Xcode, with several screen sizes¦التنسيق: padding و margin و alignment. المحاكيات من Android Studio أو Xcode بعدة مقاسات
+@sec Do not mix up¦لا تخلط بينها
+p Pairs that are easy to swap.¦أزواج يسهل الخلط بينها.
+- Stateless vs Stateful: no internal state; re-renders when its state changes¦‏Stateless مقابل Stateful: بدون state داخلي، والثاني يعيد الرسم عند تغير الـ state
+- Column vs Row: main axis vertical; main axis horizontal¦‏Column مقابل Row: المحور الرئيسي رأسي، ثم أفقي
+- final vs const: set once; fixed at compile time¦‏final مقابل const: تُسند مرة واحدة، والثانية ثابتة وقت الترجمة (compile)
+- start vs start(): passes the function to run later; runs it now¦‏start مقابل start(): تمرير الدالة لتعمل لاحقاً، أو تشغيلها الآن
 @terms
 Widget¦Building block of a Flutter UI¦وحدة بناء واجهة Flutter
 State¦Internal data that can change¦بيانات داخلية قابلة للتغير
@@ -1003,6 +1040,11 @@ c Responsive layout  →  Flexible, Expanded
 - Prevent: clear labels, input validation, disable actions that are not allowed¦المنع: تسميات واضحة، تحقق من الإدخال، وتعطيل غير المسموح
 ! A good error message says what happened and how to fix it, in simple language, without blaming the user.¦رسالة الخطأ الجيدة تشرح ماذا حدث وكيف يُصلح، بلغة بسيطة ودون لوم المستخدم.
 - Goal: less cognitive load, more learnability and satisfaction, fewer errors¦الهدف: عبء ذهني أقل، تعلم أسهل، رضا أعلى، وأخطاء أقل
+@sec Do not mix up¦لا تخلط بينها
+p Pairs that are easy to swap.¦أزواج يسهل الخلط بينها.
+- UI vs UX: how it looks and works; how it feels and performs¦‏UI مقابل UX: الشكل وطريقة العمل، والإحساس والأداء
+- Feedback vs affordance: shows what happened; suggests how to use it¦‏Feedback مقابل Affordance: يبين ما حدث، والثاني يدل على طريقة الاستخدام
+- Material Design vs Human Interface Guidelines: Android; iOS¦‏Material Design مقابل Human Interface Guidelines: الأول لـ Android والثاني لـ iOS
 @terms
 UI¦The visual and interactive layer¦الطبقة المرئية والتفاعلية
 UX¦The overall experience and satisfaction¦التجربة الكاملة والرضا
@@ -1092,6 +1134,12 @@ p Protects passwords and personal data, builds trust and satisfies laws (GDPR, H
 - Collect text, numbers and choices with Form, TextFormField, DropdownButtonFormField and ElevatedButton¦تجمع النصوص والأرقام والخيارات بـ Form و TextFormField و DropdownButtonFormField و ElevatedButton
 - Lecture example: name (text), nationality (dropdown), qualification (text), experience (number keyboard)¦مثال المحاضرة: الاسم، الجنسية (قائمة)، المؤهل، الخبرة (لوحة أرقام)
 ! Flow: validate fields are not empty → submit → check by the rules → show the result in a dialog or message.¦التسلسل: تحقق من عدم الفراغ ← إرسال ← فحص الشروط ← عرض النتيجة في dialog أو رسالة.
+@sec Do not mix up¦لا تخلط بينها
+p Pairs that are easy to swap.¦أزواج يسهل الخلط بينها.
+- GPS vs cell tower triangulation: few metres, best outdoors; few hundred metres, works indoors¦‏GPS مقابل أبراج الاتصال: دقة أمتار وأفضل في الخارج، ثم مئات الأمتار وتعمل في الداخل
+- getCurrentPosition vs getPositionStream: location once; continuous updates¦‏getCurrentPosition مقابل getPositionStream: الموقع مرة واحدة، أو تحديثات مستمرة
+- AndroidManifest.xml vs Info.plist: permissions on Android; on iOS¦‏AndroidManifest.xml مقابل Info.plist: صلاحيات Android، ثم iOS
+- Weak authentication vs man-in-the-middle: fix with OAuth or JWT; fix with certificate pinning¦ضعف التحقق مقابل Man-in-the-middle: الأول حله OAuth أو JWT، والثاني certificate pinning
 @terms
 HTTPS¦Secure protocol for web communication¦بروتوكول آمن للاتصال
 IPv6¦Latest internet protocol, better scale and security¦أحدث بروتوكول إنترنت بتوسع وأمان أفضل
@@ -1171,6 +1219,12 @@ Security~الأمان¦TLS;;Certificate pinning;;Rate limiting;;JWT;;Secure stor
 ! Flutter Tree: view the widget tree · Pubspec Assist: add dependencies · Flutter Snippets: code templates · Error Lens: errors shown inline.¦‏Flutter Tree لعرض شجرة الويدجت · ‏Pubspec Assist لإضافة الحزم · ‏Flutter Snippets قوالب كود · ‏Error Lens يظهر الأخطاء داخل الكود.
 ! Pubspec Assist: install, open pubspec.yaml, Ctrl/Cmd+Shift+P, type "Pubspec Assist", Add Dependency or Add Dev Dependency.¦‏Pubspec Assist: ثبتها، افتح pubspec.yaml، ‏Ctrl/Cmd+Shift+P، ثم Add Dependency.
 - Lab task: a login form with validation that checks existing users¦واجب المعمل: نموذج دخول مع تحقق من المستخدمين
+@sec Do not mix up¦لا تخلط بينها
+p Pairs that are easy to swap.¦أزواج يسهل الخلط بينها.
+- JSON vs XML: lighter and preferred for APIs; verbose, good for documents and strict validation¦‏JSON مقابل XML: أخف ومفضل للـ APIs، والثاني أطول ويناسب المستندات والتحقق الصارم
+- Firestore vs Realtime Database: documents and collections; one JSON tree¦‏Firestore مقابل Realtime Database: مستندات ومجموعات، أو شجرة JSON
+- Cloud Storage vs Cloud Functions: images and videos; server code triggered by events¦‏Cloud Storage مقابل Cloud Functions: للصور والفيديو، والثاني كود سيرفر تشغله الأحداث
+- Flutter Tree vs Pubspec Assist: view the widget tree; add dependencies¦‏Flutter Tree مقابل Pubspec Assist: عرض شجرة الـ widgets، وإضافة dependencies
 @terms
 Firebase¦Google cloud backend platform¦منصة خلفية سحابية من Google
 Firestore¦NoSQL cloud database with real-time sync¦قاعدة بيانات NoSQL سحابية لحظية
@@ -1478,7 +1532,8 @@ function keepPlace(fn){
   back(); requestAnimationFrame(back);
 }
 const themeLabel=()=>[ic(theme==='dark'?'sun':'moon'),theme==='dark'?t('Light','فاتح'):t('Dark','داكن')];
-function top_(){return D(view.name==='study'?'top pin':'top',view.name==='home'?h('span',{class:'code',dir:'ltr'},RB.flap('SE3104')):B([ic('back','flip-x'),view.name==='game'?t('Back to games','رجوع للألعاب'):t('Back to chapters','رجوع للفصول')],()=>go(view.name==='game'?{name:'games',ch:view.ch}:{name:'home'})),
+function top_(){const wk=(view.name==='quiz'&&view.Q.meta.kind==='weak')||(view.name==='results'&&view.r.meta&&view.r.meta.kind==='weak');
+ return D(['study','weak'].includes(view.name)?'top pin':'top',view.name==='home'?h('span',{class:'code',dir:'ltr'},RB.flap('SE3104')):B([ic('back','flip-x'),wk?t('Weak spots','نقاط الضعف'):view.name==='weak'?t('Main menu','القائمة الرئيسية'):view.name==='game'?t('Back to games','رجوع للألعاب'):t('Back to chapters','رجوع للفصول')],()=>go(wk?{name:'weak'}:view.name==='game'?{name:'games',ch:view.ch}:{name:'home'})),
  D('row',B(lang==='ar'?'English':'العربية',()=>{lang=lang==='ar'?'en':'ar';store.set('lang',lang);keepPlace(()=>view.name==='game'&&view.restart?view.restart():render())}),
  B(themeLabel(),()=>{theme=theme==='dark'?'light':'dark';store.set('theme',theme);document.documentElement.dataset.theme=theme;$.querySelector('.top .row>button:last-child').replaceChildren(...themeLabel());if(view.name==='games'||view.name==='home')keepPlace(render)})))}
 
@@ -2087,4 +2142,295 @@ on('pointerup',drop);on('pointercancel',drop);
 window.addEventListener('click',function(e){if(swallow&&e.isTrusted){e.stopPropagation();e.preventDefault();swallow=false;}},true);
 })();
 </script>
+<style>
+ul:has(>li.cmp){list-style:none;padding:0;margin-inline:0;display:grid;gap:14px}
+li.cmp{list-style:none;margin:0!important;padding:0!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:color-mix(in srgb,currentColor 16%,transparent);border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:14px;overflow:hidden}
+li.cmp::before,li.cmp::marker{content:none}
+li.cmp>div{background:var(--card,var(--surface,var(--sf,Canvas)));padding:12px 14px;text-align:start;min-width:0}
+li.cmp b{display:inline-block;background:color-mix(in srgb,var(--dh-s) 22%,transparent);border-inline-start:4px solid var(--dh-a);border-radius:6px;padding:2px 10px;margin-bottom:6px;font-size:1.05rem;font-weight:800;line-height:1.6;overflow-wrap:anywhere}
+li.cmp span{display:block;font-size:1rem;font-weight:400;line-height:1.8}
+</style>
+<script>
+(function(){
+var MAP={"Model vs Controller: Model holds the database and business logic; Controller handles HTTP requests and connects Model and View": [["Model", "Database and business logic"], ["Controller", "Handles HTTP requests, connects Model and View"]], "Model مقابل Controller: الـ Model فيه قاعدة البيانات ومنطق العمل، والـ Controller يعالج HTTP requests ويربط Model بـ View": [["Model", "قاعدة البيانات ومنطق العمل"], ["Controller", "يعالج HTTP requests ويربط Model بـ View"]], "SOAP vs REST: a protocol with strict rules; an architectural style using standard HTTP methods": [["SOAP", "A protocol with strict rules"], ["REST", "An architectural style using standard HTTP methods"]], "SOAP مقابل REST: الأول protocol بقواعد صارمة، والثاني أسلوب معماري يستخدم HTTP methods": [["SOAP", "بروتوكول بقواعد صارمة"], ["REST", "أسلوب معماري يستخدم HTTP methods"]], "block vs inline: full width; only as wide as its content and ignores width and height": [["block", "Takes the full width"], ["inline", "Only as wide as its content, ignores width and height"]], "block مقابل inline: الأول يأخذ العرض كامل، والثاني بقدر محتواه ويتجاهل width و height": [["block", "يأخذ العرض كامل"], ["inline", "بقدر محتواه ويتجاهل width و height"]], "class vs id: .abc can be on many elements; #abc is exactly one element per page": [["class (.abc)", "Can be on many elements"], ["id (#abc)", "Exactly one element per page"]], "class مقابل id: .abc لعدة عناصر، و #abc لعنصر واحد فقط في الصفحة": [["class (.abc)", "لعدة عناصر"], ["id (#abc)", "لعنصر واحد فقط في الصفحة"]], "p.abc vs p .abc vs p, .abc: one element with both; a descendant; a group": [["p.abc", "One element with both"], ["p .abc", "A descendant"], ["p, .abc", "A group"]], "p.abc مقابل p .abc مقابل p, .abc: عنصر واحد يجمع الاثنين، ثم عنصر داخلي (descendant)، ثم مجموعة": [["p.abc", "عنصر واحد يجمع الاثنين"], ["p .abc", "عنصر داخلي (descendant)"], ["p, .abc", "مجموعة"]], "padding vs margin: inside the border; outside the border": [["padding", "Inside the border"], ["margin", "Outside the border"]], "padding مقابل margin: داخل الإطار، وخارج الإطار": [["padding", "داخل الإطار"], ["margin", "خارج الإطار"]], "ID vs class vs element name: ID is the most specific, then class, then element": [["ID", "The most specific"], ["class", "Comes after ID"], ["element name", "The weakest of the three"]], "ID مقابل class مقابل اسم العنصر: الـ ID أقوى، ثم class، ثم العنصر": [["ID", "الأقوى"], ["class", "بعد الـ ID"], ["element name", "الأضعف بين الثلاثة"]], "Inherited vs not: font-family and color are inherited; display is not": [["Inherited", "font-family and color"], ["Not inherited", "display"]], "ما يورَّث وما لا يورَّث: font-family و color تورَّث، أما display فلا": [["Inherited", "font-family و color"], ["Not inherited", "display"]], "relative vs absolute vs fixed: shifted from its own spot; measured from a positioned parent; stays on the viewport when scrolling": [["relative", "Shifted from its own spot"], ["absolute", "Measured from a positioned parent"], ["fixed", "Stays on the viewport when scrolling"]], "relative مقابل absolute مقابل fixed: يتحرك من مكانه، ثم يُقاس من أب له position، ثم يثبت على الشاشة مع التمرير": [["relative", "يتحرك من مكانه"], ["absolute", "يُقاس من أب له position"], ["fixed", "يثبت على الشاشة مع التمرير"]], "em vs rem: em follows the inherited size and compounds; rem follows the root size only": [["em", "Follows the inherited size and compounds"], ["rem", "Follows the root size only"]], "em مقابل rem: الـ em يتبع الحجم الموروث ويتضاعف، والـ rem يتبع حجم الـ root فقط": [["em", "يتبع الحجم الموروث ويتضاعف"], ["rem", "يتبع حجم الـ root فقط"]], "% vs vw and vh: relative to the parent; relative to the viewport": [["%", "Relative to the parent"], ["vw and vh", "Relative to the viewport"]], "% مقابل vw و vh: نسبة من الأب، ونسبة من الشاشة (viewport)": [["%", "نسبة من الأب"], ["vw and vh", "نسبة من الشاشة (viewport)"]], "cover vs contain: fills and may crop; shows the whole image and may leave space": [["cover", "Fills the element and may crop"], ["contain", "Shows the whole image, may leave space"]], "cover مقابل contain: يملأ العنصر وقد يقص، أو يعرض الصورة كاملة وقد يترك فراغاً": [["cover", "يملأ العنصر وقد يقص"], ["contain", "يعرض الصورة كاملة وقد يترك فراغاً"]], "var vs let vs const: function scope; block scope and reassignable; block scope and cannot be reassigned": [["var", "Function scope"], ["let", "Block scope, can be reassigned"], ["const", "Block scope, cannot be reassigned"]], "var مقابل let مقابل const: نطاق الدالة، ثم نطاق الـ block ويتغير، ثم نطاق الـ block ولا يتغير": [["var", "نطاق الدالة"], ["let", "نطاق الـ block ويتغير"], ["const", "نطاق الـ block ولا يتغير"]], "== vs ===: converts types first; compares without converting": [["==", "Converts types first"], ["===", "Compares without converting"]], "== مقابل ===: الأول يحوّل الأنواع قبل المقارنة، والثاني لا يحوّل": [["==", "يحوّل الأنواع قبل المقارنة"], ["===", "يقارن بدون تحويل"]], "null vs undefined: means no value; never assigned": [["null", "Means \"no value\""], ["undefined", "A value was never assigned"]], "null مقابل undefined: يعني لا توجد قيمة، والثاني لم تُسند له قيمة": [["null", "يعني لا توجد قيمة"], ["undefined", "لم تُسند له قيمة"]], "event.target vs event.currentTarget: the element clicked; the element with the listener": [["event.target", "The element actually clicked"], ["event.currentTarget", "The element with the listener"]], "event.target مقابل event.currentTarget: العنصر المضغوط، والعنصر المربوط به الـ listener": [["event.target", "العنصر المضغوط فعلاً"], ["event.currentTarget", "العنصر المربوط به الـ listener"]], "for...in vs for...of: object keys; list values": [["for...in", "Loops over object keys"], ["for...of", "Loops over list values"]], "for...in مقابل for...of: مفاتيح الكائن، وقيم القائمة": [["for...in", "يمر على مفاتيح الكائن"], ["for...of", "يمر على قيم القائمة"]], "Activity vs Fragment: a main entry point; a part of the UI inside an Activity": [["Activity", "A main entry point"], ["Fragment", "A part of the UI inside an Activity"]], "Activity مقابل Fragment: نقطة دخول رئيسية، وجزء من الواجهة داخل Activity": [["Activity", "نقطة دخول رئيسية"], ["Fragment", "جزء من الواجهة داخل Activity"]], "Android Studio vs Xcode: Kotlin or Java; Swift or Objective-C": [["Android Studio", "Kotlin or Java"], ["Xcode", "Swift or Objective-C"]], "Android Studio مقابل Xcode: Kotlin أو Java، ثم Swift أو Objective-C": [["Android Studio", "Kotlin أو Java"], ["Xcode", "Swift أو Objective-C"]], "Flutter vs React Native vs Xamarin: Google with Dart; Facebook with JavaScript; Microsoft with C#": [["Flutter", "Google, Dart"], ["React Native", "Facebook, JavaScript"], ["Xamarin", "Microsoft, C#"]], "Flutter مقابل React Native مقابل Xamarin: Google بلغة Dart، و Facebook بلغة JavaScript، و Microsoft بلغة C#": [["Flutter", "من Google بلغة Dart"], ["React Native", "من Facebook بلغة JavaScript"], ["Xamarin", "من Microsoft بلغة C#"]], "SharedPreferences or UserDefaults vs SQLite: small key-value data; complex data": [["SharedPreferences / UserDefaults", "Small key-value data"], ["SQLite", "Complex data"]], "SharedPreferences أو UserDefaults مقابل SQLite: بيانات صغيرة key-value، وبيانات معقدة": [["SharedPreferences / UserDefaults", "بيانات صغيرة key-value"], ["SQLite", "بيانات معقدة"]], "Stateless vs Stateful: no internal state; re-renders when its state changes": [["Stateless", "No internal state"], ["Stateful", "Re-renders when its state changes"]], "Stateless مقابل Stateful: بدون state داخلي، والثاني يعيد الرسم عند تغير الـ state": [["Stateless", "بدون state داخلي"], ["Stateful", "يعيد الرسم عند تغير الـ state"]], "Column vs Row: main axis vertical; main axis horizontal": [["Column", "Main axis is vertical"], ["Row", "Main axis is horizontal"]], "Column مقابل Row: المحور الرئيسي رأسي، ثم أفقي": [["Column", "المحور الرئيسي رأسي"], ["Row", "المحور الرئيسي أفقي"]], "final vs const: set once; fixed at compile time": [["final", "Set once"], ["const", "Fixed at compile time"]], "final مقابل const: تُسند مرة واحدة، والثانية ثابتة وقت الترجمة (compile)": [["final", "تُسند مرة واحدة"], ["const", "ثابتة وقت الترجمة (compile)"]], "start vs start(): passes the function to run later; runs it now": [["start", "Passes the function to run later"], ["start()", "Runs it now"]], "start مقابل start(): تمرير الدالة لتعمل لاحقاً، أو تشغيلها الآن": [["start", "تمرير الدالة لتعمل لاحقاً"], ["start()", "تشغيلها الآن"]], "UI vs UX: how it looks and works; how it feels and performs": [["UI", "How it looks and works"], ["UX", "How it feels and performs"]], "UI مقابل UX: الشكل وطريقة العمل، والإحساس والأداء": [["UI", "الشكل وطريقة العمل"], ["UX", "الإحساس والأداء"]], "Feedback vs affordance: shows what happened; suggests how to use it": [["Feedback", "Shows what happened"], ["Affordance", "Suggests how to use it"]], "Feedback مقابل Affordance: يبين ما حدث، والثاني يدل على طريقة الاستخدام": [["Feedback", "يبين ما حدث"], ["Affordance", "يدل على طريقة الاستخدام"]], "Material Design vs Human Interface Guidelines: Android; iOS": [["Material Design", "Android"], ["Human Interface Guidelines", "iOS"]], "Material Design مقابل Human Interface Guidelines: الأول لـ Android والثاني لـ iOS": [["Material Design", "لـ Android"], ["Human Interface Guidelines", "لـ iOS"]], "GPS vs cell tower triangulation: few metres, best outdoors; few hundred metres, works indoors": [["GPS", "Accurate to a few metres, best outdoors"], ["Cell tower triangulation", "Few hundred metres, works indoors"]], "GPS مقابل أبراج الاتصال: دقة أمتار وأفضل في الخارج، ثم مئات الأمتار وتعمل في الداخل": [["GPS", "دقة أمتار وأفضل في الخارج"], ["Cell tower triangulation", "مئات الأمتار وتعمل في الداخل"]], "getCurrentPosition vs getPositionStream: location once; continuous updates": [["getCurrentPosition", "Location once"], ["getPositionStream", "Continuous updates"]], "getCurrentPosition مقابل getPositionStream: الموقع مرة واحدة، أو تحديثات مستمرة": [["getCurrentPosition", "الموقع مرة واحدة"], ["getPositionStream", "تحديثات مستمرة"]], "AndroidManifest.xml vs Info.plist: permissions on Android; on iOS": [["AndroidManifest.xml", "Permissions on Android"], ["Info.plist", "Permissions on iOS"]], "AndroidManifest.xml مقابل Info.plist: صلاحيات Android، ثم iOS": [["AndroidManifest.xml", "صلاحيات Android"], ["Info.plist", "صلاحيات iOS"]], "Weak authentication vs man-in-the-middle: fix with OAuth or JWT; fix with certificate pinning": [["Weak authentication", "Fix: OAuth or JWT"], ["Man-in-the-middle", "Fix: certificate pinning"]], "ضعف التحقق مقابل Man-in-the-middle: الأول حله OAuth أو JWT، والثاني certificate pinning": [["Weak authentication", "الحل: OAuth أو JWT"], ["Man-in-the-middle", "الحل: certificate pinning"]], "JSON vs XML: lighter and preferred for APIs; verbose, good for documents and strict validation": [["JSON", "Lighter, preferred for APIs"], ["XML", "Verbose, good for documents and strict validation"]], "JSON مقابل XML: أخف ومفضل للـ APIs، والثاني أطول ويناسب المستندات والتحقق الصارم": [["JSON", "أخف ومفضل للـ APIs"], ["XML", "أطول ويناسب المستندات والتحقق الصارم"]], "Firestore vs Realtime Database: documents and collections; one JSON tree": [["Firestore", "Documents and collections"], ["Realtime Database", "One JSON tree"]], "Firestore مقابل Realtime Database: مستندات ومجموعات، أو شجرة JSON": [["Firestore", "مستندات ومجموعات"], ["Realtime Database", "شجرة JSON واحدة"]], "Cloud Storage vs Cloud Functions: images and videos; server code triggered by events": [["Cloud Storage", "Images and videos"], ["Cloud Functions", "Server code triggered by events"]], "Cloud Storage مقابل Cloud Functions: للصور والفيديو، والثاني كود سيرفر تشغله الأحداث": [["Cloud Storage", "للصور والفيديو"], ["Cloud Functions", "كود سيرفر تشغله الأحداث"]], "Flutter Tree vs Pubspec Assist: view the widget tree; add dependencies": [["Flutter Tree", "View the widget tree"], ["Pubspec Assist", "Add dependencies"]], "Flutter Tree مقابل Pubspec Assist: عرض شجرة الـ widgets، وإضافة dependencies": [["Flutter Tree", "عرض شجرة الـ widgets"], ["Pubspec Assist", "إضافة dependencies"]]};
+function norm(s){return s.replace(/[\u200e\u200f]/g,'').replace(/\s+/g,' ').trim();}
+function el(tag,text){var n=document.createElement(tag);n.textContent=text;return n;}
+function run(){
+  document.querySelectorAll('li:not(.cmp)').forEach(function(li){
+    var rows=MAP[norm(li.textContent)];if(!rows)return;
+    li.textContent='';li.classList.add('cmp');
+    rows.forEach(function(r){var d=document.createElement('div'),b=el('b','');b.appendChild(el('bdi',r[0]));d.appendChild(b);var s=el('span',r[1]);s.dir='auto';
+      if(document.documentElement.dir==='rtl')s.dir='rtl';d.appendChild(s);li.appendChild(d);});
+  });
+}
+new MutationObserver(run).observe(document.body,{childList:true,subtree:true});run();
+})();
+</script>
+<script>(function(){var CMP=[[[["Model", "Database and business logic", "قاعدة البيانات ومنطق العمل"], ["Controller", "Handles HTTP requests, connects Model and View", "يعالج HTTP requests ويربط Model بـ View"]], [["SOAP", "A protocol with strict rules", "بروتوكول بقواعد صارمة"], ["REST", "An architectural style using standard HTTP methods", "أسلوب معماري يستخدم HTTP methods"]], [["block", "Takes the full width", "يأخذ العرض كامل"], ["inline", "Only as wide as its content, ignores width and height", "بقدر محتواه ويتجاهل width و height"]], [["class (.abc)", "Can be on many elements", "لعدة عناصر"], ["id (#abc)", "Exactly one element per page", "لعنصر واحد فقط في الصفحة"]]], [[["p.abc", "One element with both", "عنصر واحد يجمع الاثنين"], ["p .abc", "A descendant", "عنصر داخلي (descendant)"], ["p, .abc", "A group", "مجموعة"]], [["padding", "Inside the border", "داخل الإطار"], ["margin", "Outside the border", "خارج الإطار"]], [["ID", "The most specific", "الأقوى"], ["class", "Comes after ID", "بعد الـ ID"], ["element name", "The weakest of the three", "الأضعف بين الثلاثة"]], [["Inherited", "font-family and color", "font-family و color"], ["Not inherited", "display", "display"]]], [[["relative", "Shifted from its own spot", "يتحرك من مكانه"], ["absolute", "Measured from a positioned parent", "يُقاس من أب له position"], ["fixed", "Stays on the viewport when scrolling", "يثبت على الشاشة مع التمرير"]], [["em", "Follows the inherited size and compounds", "يتبع الحجم الموروث ويتضاعف"], ["rem", "Follows the root size only", "يتبع حجم الـ root فقط"]], [["%", "Relative to the parent", "نسبة من الأب"], ["vw and vh", "Relative to the viewport", "نسبة من الشاشة (viewport)"]], [["cover", "Fills the element and may crop", "يملأ العنصر وقد يقص"], ["contain", "Shows the whole image, may leave space", "يعرض الصورة كاملة وقد يترك فراغاً"]]], [[["var", "Function scope", "نطاق الدالة"], ["let", "Block scope, can be reassigned", "نطاق الـ block ويتغير"], ["const", "Block scope, cannot be reassigned", "نطاق الـ block ولا يتغير"]], [["==", "Converts types first", "يحوّل الأنواع قبل المقارنة"], ["===", "Compares without converting", "يقارن بدون تحويل"]], [["null", "Means \"no value\"", "يعني لا توجد قيمة"], ["undefined", "A value was never assigned", "لم تُسند له قيمة"]], [["event.target", "The element actually clicked", "العنصر المضغوط فعلاً"], ["event.currentTarget", "The element with the listener", "العنصر المربوط به الـ listener"]], [["for...in", "Loops over object keys", "يمر على مفاتيح الكائن"], ["for...of", "Loops over list values", "يمر على قيم القائمة"]]], [[["Activity", "A main entry point", "نقطة دخول رئيسية"], ["Fragment", "A part of the UI inside an Activity", "جزء من الواجهة داخل Activity"]], [["Android Studio", "Kotlin or Java", "Kotlin أو Java"], ["Xcode", "Swift or Objective-C", "Swift أو Objective-C"]], [["Flutter", "Google, Dart", "من Google بلغة Dart"], ["React Native", "Facebook, JavaScript", "من Facebook بلغة JavaScript"], ["Xamarin", "Microsoft, C#", "من Microsoft بلغة C#"]], [["SharedPreferences / UserDefaults", "Small key-value data", "بيانات صغيرة key-value"], ["SQLite", "Complex data", "بيانات معقدة"]]], [[["Stateless", "No internal state", "بدون state داخلي"], ["Stateful", "Re-renders when its state changes", "يعيد الرسم عند تغير الـ state"]], [["Column", "Main axis is vertical", "المحور الرئيسي رأسي"], ["Row", "Main axis is horizontal", "المحور الرئيسي أفقي"]], [["final", "Set once", "تُسند مرة واحدة"], ["const", "Fixed at compile time", "ثابتة وقت الترجمة (compile)"]], [["start", "Passes the function to run later", "تمرير الدالة لتعمل لاحقاً"], ["start()", "Runs it now", "تشغيلها الآن"]]], [[["UI", "How it looks and works", "الشكل وطريقة العمل"], ["UX", "How it feels and performs", "الإحساس والأداء"]], [["Feedback", "Shows what happened", "يبين ما حدث"], ["Affordance", "Suggests how to use it", "يدل على طريقة الاستخدام"]], [["Material Design", "Android", "لـ Android"], ["Human Interface Guidelines", "iOS", "لـ iOS"]]], [[["GPS", "Accurate to a few metres, best outdoors", "دقة أمتار وأفضل في الخارج"], ["Cell tower triangulation", "Few hundred metres, works indoors", "مئات الأمتار وتعمل في الداخل"]], [["getCurrentPosition", "Location once", "الموقع مرة واحدة"], ["getPositionStream", "Continuous updates", "تحديثات مستمرة"]], [["AndroidManifest.xml", "Permissions on Android", "صلاحيات Android"], ["Info.plist", "Permissions on iOS", "صلاحيات iOS"]], [["Weak authentication", "Fix: OAuth or JWT", "الحل: OAuth أو JWT"], ["Man-in-the-middle", "Fix: certificate pinning", "الحل: certificate pinning"]]], [[["JSON", "Lighter, preferred for APIs", "أخف ومفضل للـ APIs"], ["XML", "Verbose, good for documents and strict validation", "أطول ويناسب المستندات والتحقق الصارم"]], [["Firestore", "Documents and collections", "مستندات ومجموعات"], ["Realtime Database", "One JSON tree", "شجرة JSON واحدة"]], [["Cloud Storage", "Images and videos", "للصور والفيديو"], ["Cloud Functions", "Server code triggered by events", "كود سيرفر تشغله الأحداث"]], [["Flutter Tree", "View the widget tree", "عرض شجرة الـ widgets"], ["Pubspec Assist", "Add dependencies", "إضافة dependencies"]]]];window.MIXSITE={id:'SE3104',data:function(ar){var cmp=function(k){return (CMP[k]||[]).map(function(p){return p.map(function(r){return [r[0],r[ar?2:1]];});});};
+var L=function(p){return p[ar?1:0]||p[0];};
+return CH.map(function(c,i){return {id:c.n,label:(ar?'الشابتر ':'Chapter ')+c.n,
+ q:c.q.concat(c.x).map(function(q){return {q:L(q.q),opts:q.opts.map(L),a:q.a,ex:q.ex[0]?L(q.ex):'',code:q.code,tf:q.type==='T'};}),
+ terms:c.terms.map(function(v){return [v.w,L(v.d)];}),cmp:cmp(i),
+ order:c.order.map(function(o){return {h:L(o.h),steps:o.steps.map(L)};}),
+ sort:c.sort.length?[c.sort.map(function(g){return {name:L(g.name),items:g.items.map(L)};})]:[]};});
+}};})();</script>
+<!-- mix: one game where every question can be a different kind, set up by the player -->
+<style>
+.mx-big{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:12px 0 20px;padding:14px 18px;border-radius:14px;background:var(--dh-s);color:var(--dh-on);cursor:pointer;position:relative;z-index:2}
+.mx-big b{font-size:1.1rem}.mx-big span{font-size:.9rem;opacity:.85}
+.mx{position:fixed;inset:0;z-index:9999;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.mx-in{max-width:720px;margin:0 auto;padding:14px 16px 0;min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:14px}
+.mx button{all:unset;box-sizing:border-box;cursor:pointer;min-height:48px;padding:10px 14px;border-radius:12px;text-align:center;font-weight:700;line-height:1.6;background:color-mix(in srgb,currentColor 8%,transparent);border:2px solid transparent;touch-action:manipulation;-webkit-tap-highlight-color:transparent;overflow-wrap:anywhere}
+.mx button:focus-visible{outline:2px solid var(--dh-a);outline-offset:2px}
+.mx button[aria-pressed=true]{background:color-mix(in srgb,var(--dh-s) 24%,transparent);border-color:var(--dh-a)}
+.mx button.go{background:var(--dh-s);color:var(--dh-on)}
+.mx button:disabled{cursor:default}
+.mx button.ok{border-color:#2ea05a;background:rgba(46,160,90,.22)}
+.mx button.no{border-color:#d9434f;background:rgba(217,67,79,.2)}
+.mx button.off{opacity:.35}
+.mx h2,.mx h3,.mx p{margin:0;line-height:1.6}
+.mx h2{font-size:1.35rem}.mx h3{font-size:1.15rem}
+.mx-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700}
+.mx-row{display:flex;flex-wrap:wrap;gap:8px}
+.mx-col{display:grid;gap:10px}
+.mx-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.mx-bar{height:8px;border-radius:9px;background:color-mix(in srgb,currentColor 12%,transparent);overflow:hidden}
+.mx-bar i{display:block;height:100%;background:var(--dh-s);transition:width .3s}
+.mx-tag{align-self:flex-start;font-size:.85rem;font-weight:700;padding:3px 12px;border-radius:99px;border:1px solid var(--dh-a);color:var(--dh-a)}
+.mx-card{padding:14px 16px;border-radius:14px;border:1px solid color-mix(in srgb,currentColor 16%,transparent);line-height:1.8}
+.mx pre{margin:0;padding:12px;border-radius:12px;overflow:auto;direction:ltr;text-align:left;background:color-mix(in srgb,currentColor 7%,transparent);white-space:pre-wrap}
+.mx-foot{position:sticky;bottom:0;margin-top:auto;padding:10px 0 max(14px,env(safe-area-inset-bottom));display:grid;gap:10px;background:inherit}
+html.mx-lock,html.mx-lock body{overflow:hidden}
+</style>
+<script>
+(function(){
+var d=document,SITE=window.MIXSITE,KEY='examprep:mix:'+SITE.id;
+var ar,box,cfg,game,timer;
+var t=function(en,a){return ar?a:en;};
+var KINDS={mc:['Multiple choice','اختيار من متعدد'],tf:['True or false','صح أو خطأ'],term:['Which term?','أي مصطلح؟'],match:['Match pairs','وصّل الأزواج'],cmp:['Do not mix up','لا تخلط'],order:['Put in order','رتّب الخطوات'],sort:['Sort it out','صنّف']};
+function el(tag,cls){var n=d.createElement(tag);if(cls)n.className=cls;for(var i=2;i<arguments.length;i++){var k=arguments[i];if(k==null||k===false)continue;if(Array.isArray(k))k.forEach(function(x){x&&n.append(x);});else n.append(k);}return n;}
+function auto(n){n.dir='auto';return n;}
+function btn(label,fn,cls){var b=el('button',cls||'',label);b.type='button';b.onclick=fn;return b;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,x=a[i];a[i]=a[j];a[j]=x;}return a;}
+function pick(a){return a[Math.random()*a.length|0];}
+function screen(){clearInterval(timer);var i=el('div','mx-in');i.style.background='inherit';box.replaceChildren(i);box.scrollTop=0;return i;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(cfg));}catch(e){}}
+function close(){clearInterval(timer);box.remove();box=null;d.documentElement.classList.remove('mx-lock');}
+
+function open(){
+  ar=d.documentElement.dir==='rtl';
+  var data=SITE.data(ar),ids=data.map(function(c){return c.id;});
+  try{cfg=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+  cfg=cfg||{};cfg.ch=(cfg.ch||ids).filter(function(x){return ids.indexOf(x)>=0;});if(!cfg.ch.length)cfg.ch=ids;
+  cfg.kinds=cfg.kinds||Object.keys(KINDS);cfg.n=cfg.n||10;cfg.mode=cfg.mode||'calm';
+  box=el('div','mx');box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.dir=ar?'rtl':'ltr';box.lang=ar?'ar':'en';
+  var cs=getComputedStyle(d.body),bg=cs.backgroundColor;
+  if(!bg||bg==='transparent'||bg==='rgba(0, 0, 0, 0)')bg=getComputedStyle(d.documentElement).backgroundColor;
+  box.style.cssText='background:'+(bg==='rgba(0, 0, 0, 0)'?'Canvas':bg)+';color:'+cs.color+';font-family:'+cs.fontFamily;
+  d.body.appendChild(box);d.documentElement.classList.add('mx-lock');
+  setup(data);
+}
+function available(data){
+  var sel=data.filter(function(c){return cfg.ch.indexOf(c.id)>=0;}),has=function(k){return sel.some(function(c){return c[k]&&c[k].length;});};
+  return Object.keys(KINDS).filter(function(k){return k==='mc'||k==='tf'?has('q'):k==='term'||k==='match'?has('terms'):has(k);});
+}
+function setup(data){
+  var s=screen(),avail=available(data);
+  var chips=function(list,on,toggle){return el('div','mx-row',list.map(function(x){var b=btn(x[1],function(){toggle(x[0]);save();setup(data);});b.setAttribute('aria-pressed',on(x[0]));return b;}));};
+  var flip=function(a,v){var i=a.indexOf(v);if(i<0)a.push(v);else if(a.length>1)a.splice(i,1);};
+  var active=cfg.kinds.filter(function(k){return avail.indexOf(k)>=0;});
+  s.append(el('div','mx-top',el('h2','',t('Mix game','لعبة ميكس')),btn(t('Close','إغلاق'),close)),
+    el('p','',t('Every question can be a different game. Pick what you want.','كل سؤال ممكن يكون لعبة مختلفة. اختر اللي تبيه.')),
+    el('h3','',t('Chapters','الشباتر')),
+    chips(data.map(function(c){return [c.id,c.label];}),function(v){return cfg.ch.indexOf(v)>=0;},function(v){if(cfg.ch.length===data.length)cfg.ch=[v];else flip(cfg.ch,v);}),
+    el('div','mx-row',btn(t('All chapters','كل الشباتر'),function(){cfg.ch=data.map(function(c){return c.id;});save();setup(data);})),
+    el('h3','',t('Game types','أنواع الألعاب')),
+    chips(avail.map(function(k){return [k,t(KINDS[k][0],KINDS[k][1])];}),function(v){return cfg.kinds.indexOf(v)>=0;},function(v){
+      var i=cfg.kinds.indexOf(v);if(i<0)cfg.kinds.push(v);else if(active.length>1)cfg.kinds.splice(i,1);}),
+    el('h3','',t('How many','عدد الأسئلة')),
+    chips([[10,'10'],[20,'20'],[30,'30']],function(v){return cfg.n===v;},function(v){cfg.n=v;}),
+    el('h3','',t('Challenge','التحدي')),
+    chips([['calm',t('Relaxed','بدون ضغط')],['lives',t('3 hearts','3 قلوب')],['time',t('20 seconds each','20 ثانية للسؤال')]],function(v){return cfg.mode===v;},function(v){cfg.mode=v;}),
+    el('div','mx-foot',btn(t('Start','ابدأ'),function(){start(data);},'go')));
+  if(!active.length)cfg.kinds=cfg.kinds.concat(avail[0]);
+}
+/* build a round: walk the chosen kinds in shuffled turns, never repeating an item */
+function start(data){
+  var sel=data.filter(function(c){return cfg.ch.indexOf(c.id)>=0;});
+  var all=function(k){return sel.reduce(function(a,c){return a.concat(c[k]||[]);},[]);};
+  var qs=shuffle(all('q')),terms=shuffle(all('terms')),pools={order:shuffle(all('order')),sort:shuffle(all('sort')),cmp:shuffle(all('cmp'))};
+  var allTerms=terms.slice(),matchAt=0,termAt=0;
+  var make={
+    mc:function(){var q=qs.shift();return q&&{k:'mc',q:q};},
+    tf:function(){var q=qs.shift();if(!q)return;if(q.tf)return {k:'mc',tag:'tf',q:q};
+      var right=Math.random()<.5,shown=right?q.opts[q.a]:pick(q.opts.filter(function(_,i){return i!==q.a;}));
+      return {k:'tf',q:q,shown:shown,right:right};},
+    term:function(){if(allTerms.length<4||termAt>=terms.length)return;var x=terms[termAt++];
+      return {k:'pick',tag:'term',text:x[1],answer:x[0],opts:shuffle([x[0]].concat(shuffle(allTerms.filter(function(y){return y[0]!==x[0];})).slice(0,3).map(function(y){return y[0];})))};},
+    match:function(){var set=[],seen={};while(set.length<4&&matchAt<terms.length){var x=terms[matchAt++];if(!seen[x[0]]){seen[x[0]]=1;set.push(x);}}
+      return set.length===4?{k:'match',set:set}:null;},
+    cmp:function(){var p=pools.cmp.shift();if(!p)return;var r=pick(p);return {k:'pick',tag:'cmp',text:r[1],answer:r[0],opts:p.map(function(x){return x[0];})};},
+    order:function(){var o=pools.order.shift();return o&&{k:'order',o:o};},
+    sort:function(){var s=pools.sort.shift();return s&&{k:'sort',s:s};}
+  };
+  var live=cfg.kinds.filter(function(k){return available(data).indexOf(k)>=0;}),list=[],turn=[];
+  while(list.length<cfg.n&&live.length){
+    if(!turn.length)turn=shuffle(live);
+    var k=turn.pop(),item=make[k]();
+    if(item){item.tag=item.tag||item.k;list.push(item);}else{live.splice(live.indexOf(k),1);turn=turn.filter(function(x){return x!==k;});}
+  }
+  run(data,list);
+}
+function run(data,list){game={data:data,list:list,i:0,score:0,hearts:3,wrong:[]};ask();}
+function ask(){
+  var g=game,it=g.list[g.i],s=screen(),done=false,left=20;
+  var clock=el('bdi','',cfg.mode==='time'?'⏱ '+left:cfg.mode==='lives'?'♥'.repeat(g.hearts):'✓ '+g.score);
+  var bar=el('i');bar.style.width=(g.i/g.list.length*100)+'%';
+  var body=el('div','mx-col'),foot=el('div','mx-foot');
+  s.append(el('div','mx-top',btn(t('Exit','خروج'),function(){setup(g.data);}),el('bdi','',(g.i+1)+' / '+g.list.length),clock),
+    el('div','mx-bar',bar),el('span','mx-tag',t(KINDS[it.tag][0],KINDS[it.tag][1])),body,foot);
+  function finish(ok,why){
+    if(done)return;done=true;clearInterval(timer);
+    if(ok)g.score++;else{g.wrong.push(it);if(cfg.mode==='lives')g.hearts--;}
+    if(cfg.mode==='lives')clock.textContent='♥'.repeat(Math.max(0,g.hearts))||'0';else if(cfg.mode==='calm')clock.textContent='✓ '+g.score;
+    body.querySelectorAll('button').forEach(function(b){b.disabled=true;});
+    var last=g.i===g.list.length-1||(cfg.mode==='lives'&&g.hearts<=0);
+    var next=btn(last?t('See result','النتيجة'):t('Next','التالي'),function(){if(last)result();else{g.i++;ask();}},'go');
+    var verdict=el('div','mx-card',el('b','',ok?t('✓ Correct','✓ صح'):t('✗ Wrong','✗ خطأ')),why?auto(el('p','',why)):null);
+    verdict.setAttribute('role','status');foot.append(verdict,next);next.focus({preventScroll:true});
+    setTimeout(function(){box&&box.scrollTo({top:box.scrollHeight,behavior:'smooth'});},60);
+  }
+  var head=function(x){body.append(auto(el('h3','',x)));};
+  function choices(opts,right,why){
+    var bs=opts.map(function(o){var b=auto(btn(o,function(){
+      var ok=o===right;b.classList.add(ok?'ok':'no');if(!ok)bs[opts.indexOf(right)].classList.add('ok');finish(ok,why);}));return b;});
+    body.append(el('div','mx-col',bs));
+    return function(){bs[opts.indexOf(right)].classList.add('ok');};
+  }
+  var reveal=function(){};
+  if(it.k==='mc'){head(it.q.q);if(it.q.code)body.append(el('pre','',it.q.code));reveal=choices(it.q.opts,it.q.opts[it.q.a],it.q.ex);}
+  else if(it.k==='tf'){head(it.q.q);if(it.q.code)body.append(el('pre','',it.q.code));
+    body.append(el('div','mx-card',el('p','',t('Proposed answer:','الإجابة المقترحة:')),auto(el('b','',it.shown))));
+    var yes=t('True','صح'),no=t('False','خطأ');
+    reveal=choices([yes,no],it.right?yes:no,(it.right?'':t('Correct answer: ','الإجابة الصحيحة: ')+it.q.opts[it.q.a]+'. ')+(it.q.ex||''));}
+  else if(it.k==='pick'){head(it.text);reveal=choices(it.opts,it.answer,'');}
+  else if(it.k==='match'){
+    head(t('Tap a term, then its meaning','اضغط المصطلح ثم معناه'));
+    var chosen=null,made=0,slips=0;
+    var terms=shuffle(it.set).map(function(x){var b=auto(btn(x[0],function(){if(chosen)chosen.b.setAttribute('aria-pressed',false);chosen={x:x,b:b};b.setAttribute('aria-pressed',true);}));return b;});
+    var means=shuffle(it.set).map(function(x){var b=auto(btn(x[1],function(){
+      if(!chosen)return;
+      if(chosen.x[1]===x[1]){[chosen.b,b].forEach(function(n){n.removeAttribute('aria-pressed');n.classList.remove('no');n.classList.add('ok');n.disabled=true;});chosen=null;if(++made===it.set.length)finish(!slips,slips?t('Matched, with a mistake','وصّلتها مع خطأ'):'');}
+      else{slips++;b.classList.add('no');setTimeout(function(){b.classList.remove('no');},500);}}));return b;});
+    body.append(el('div','mx-two',el('div','mx-col',terms),el('div','mx-col',means)));
+  }else if(it.k==='order'){
+    head(it.o.h);
+    var at=0,miss=0,picked=el('div','mx-col');
+    var steps=shuffle(it.o.steps.map(function(x,i){return [x,i];}));
+    var pool=el('div','mx-col',steps.map(function(x){var b=auto(btn(x[0],function(){
+      if(x[1]===at){at++;b.classList.add('ok');b.disabled=true;picked.append(b);if(at===it.o.steps.length)finish(!miss,'');}
+      else{miss++;b.classList.add('no');setTimeout(function(){b.classList.remove('no');},500);}}));return b;}));
+    body.append(el('p','',t('Tap the steps in order','اضغط الخطوات بالترتيب')),picked,pool);
+    reveal=function(){it.o.steps.forEach(function(x){picked.append(el('div','mx-card',x));});pool.remove();};
+  }else if(it.k==='sort'){
+    var items=[];it.s.forEach(function(group,gi){group.items.forEach(function(x){items.push([x,gi]);});});
+    items=shuffle(items).slice(0,6);var n=0,bad=0;
+    head(t('Which box?','في أي مجموعة؟'));
+    var card=el('div','mx-card'),word=auto(el('h2'));card.style.textAlign='center';card.append(word);word.textContent=items[0][0];
+    var boxes=it.s.map(function(group,gi){return btn(group.name,function(){
+      var b=boxes[gi],ok=items[n][1]===gi;if(!ok)bad++;b.classList.add(ok?'ok':'no');
+      setTimeout(function(){b.classList.remove('ok','no');},350);
+      if(++n===items.length)finish(!bad,bad?items.map(function(x){return x[0]+' ← '+it.s[x[1]].name;}).join('  •  '):'');else word.textContent=items[n][0];});});
+    body.append(card,el('div','mx-two',boxes));
+  }
+  if(cfg.mode==='time')timer=setInterval(function(){
+    left--;clock.textContent='⏱ '+left;if(left<=0){reveal();finish(false,t('Time is up','انتهى الوقت'));}},1000);
+}
+function result(){
+  var g=game,s=screen(),total=g.i+1,pct=Math.round(g.score/total*100);
+  var h=el('h2','',el('bdi','',g.score+' / '+total+'  ('+pct+'%)'));h.style.textAlign='center';
+  s.append(el('div','mx-top',el('span','',t('Result','النتيجة')),btn(t('Close','إغلاق'),close)),h,
+    el('p','',pct>=80?t('Great work','ممتاز'):pct>=50?t('Good, keep going','زين، كمّل'):t('Try once more','جرّب مرة ثانية')),
+    el('div','mx-foot',g.wrong.length?btn(t('Retry mistakes','أعد الأخطاء')+' ('+g.wrong.length+')',function(){run(g.data,shuffle(g.wrong));},'go'):null,
+      btn(t('New round','جولة جديدة'),function(){start(g.data);},g.wrong.length?'':'go'),btn(t('Change settings','غيّر الاختيارات'),function(){setup(g.data);})));
+}
+/* the page underneath must not react to keys while the game is open */
+window.addEventListener('keydown',function(e){if(!box)return;e.stopImmediatePropagation();if(e.key==='Escape')close();},true);
+/* entry point: inside the games list only. SE3102 has no games page, so it gets a Games row among its tool rows. */
+function add(){
+  var m=d.querySelector('main');if(!m)return;
+  var rtl=d.documentElement.dir==='rtl',old=m.querySelector('.mx-open');
+  var tools=SITE.id==='SE3102'&&m.querySelector('.tools');
+  var games=!tools&&Array.from(m.querySelectorAll('h1')).find(function(h){return /Pick a game|اختر لعبة|اختر اللعبة/.test(h.textContent);});
+  var where=tools||games;
+  if(!where){if(old)old.remove();return;}
+  if(old){if(old.dataset.rtl===String(rtl))return;old.remove();}
+  var b;
+  if(tools){
+    var like=tools.querySelector('.tool.sheet');if(!like)return;
+    b=like.cloneNode(true);b.classList.add('mx-open','mx-row3102');b.classList.remove('sheet');
+    b.querySelector('.tool-t b').textContent=rtl?'الألعاب':'Games';
+    b.querySelector('.tool-t span').textContent=rtl?'لعبة ميكس بأنواع على كيفك':'Mix game, types your way';
+    b.querySelector('.ic svg').innerHTML='<path d="M2 8a2 2 0 0 1 2 -2h16a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2z"/><path d="M6 12h4m-2 -2v4"/><path d="M15 11v.01M18 13v.01"/>';
+    tools.appendChild(b);
+  }else{
+    b=el('button','mx-open mx-big',el('b','',rtl?'لعبة ميكس':'Mix game'),el('span','',rtl?'اخلط الأنواع على كيفك':'Mix the types your way'));
+    b.type='button';games.after(b);
+  }
+  b.dataset.rtl=rtl;b.onclick=open;
+}
+new MutationObserver(add).observe(d.body,{childList:true,subtree:true});add();
+})();
+</script>
+<style>.bar.pin,.top.pin,header.pin{position:sticky;top:0;z-index:20;background:var(--bg)}@media (pointer:coarse){p.keys{display:none}}.gohome{flex:none;min-width:44px;padding-inline:10px!important;margin-inline-end:auto!important}.gohome svg{width:20px;height:20px;display:block;margin:auto}</style>
+<script>(function(){
+/* a visible main-menu button wherever Back goes somewhere else */
+var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H3l9-9 9 9h-2"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M10 21v-6h4v6"/></svg>';
+var SITE='SE3104';
+function deep(){if(SITE==='SE3102')return !!window.__deep;
+  if(SITE==='SE3104')return view.name==='game'||(view.name==='quiz'&&view.Q.meta.kind==='weak')||(view.name==='results'&&!!view.r.meta&&view.r.meta.kind==='weak');
+  return view.n==='game'||((view.n==='quiz'||view.n==='result')&&view.key==='weak');}
+function home(){if(SITE==='SE3102')window.__home();else if(SITE==='SE3104')go({name:'home'});else go({n:'home'});}
+function add(){var back=document.querySelector(SITE==='SE3102'?'.bar > button':SITE==='SE3104'?'main .top > button':'main header > button');
+  var old=document.querySelector('.gohome'),want=!!back&&deep();
+  if(old&&(!want||old.previousElementSibling!==back)){old.remove();old=null;}
+  if(!want||old)return;
+  var b=document.createElement('button');b.type='button';b.className=back.className.replace('gohome','')+' gohome';b.innerHTML=ICON;
+  var label=document.documentElement.dir==='rtl'?'القائمة الرئيسية':'Main menu';b.setAttribute('aria-label',label);b.title=label;
+  b.onclick=home;back.after(b);}
+new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add();
+})();</script>
+<style>.wsel{display:flex;gap:12px;align-items:flex-start;flex:1 1 auto;min-width:0;min-height:44px;cursor:pointer;text-align:start}.wsel input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--dh-s)}@media (max-width:520px){:has(>.gohome){gap:6px!important;flex-wrap:nowrap!important}:has(>.gohome)>.gohome~*{flex:none;gap:6px}:has(>.gohome) button{padding-inline:9px!important;font-size:13px!important;white-space:nowrap;min-width:44px}}</style>
+<script>window.POLSITE='SE3104';</script>
+<!-- usage and privacy, at the very end of the home page -->
+<style>.pol{margin:32px 0 8px;padding-top:12px;border-top:1px solid color-mix(in srgb,currentColor 16%,transparent);text-align:start;line-height:1.8;font-size:.92rem}
+.pol summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.pol h3{margin:14px 0 4px;font-size:1rem}.pol ul{margin:0;padding-inline-start:20px}.pol a{color:inherit;font-weight:700}</style>
+<script>(function(){
+var T={
+ar:{title:'سياسة الاستخدام والخصوصية',date:'آخر تحديث: 28 ديسمبر 2026',contact:'للتواصل أو الإبلاغ عن خطأ:',
+ use:['سياسة الاستخدام',['موقع طلابي للمذاكرة، وليس موقعًا رسميًا لجامعة أم القرى ولا لأي أستاذ.','المحتوى مبني على محاضرات المقرر وقد يحتوي أخطاء، والمرجع المعتمد هو مادة المقرر نفسها.','الاستخدام للمذاكرة الشخصية ومجاني، ولا يضمن نتيجة في الاختبار.','حقوق المواد الأصلية لأصحابها، وإذا كان لك حق في محتوى وتبي حذفه تواصل معي.']],
+ priv:['الخصوصية',['ما فيه تسجيل دخول، ولا نطلب اسمك أو رقمك الجامعي.','الموقع ما يستخدم كوكيز ولا أدوات تتبع أو إحصاءات.','تقدمك ونقاط ضعفك وإعداداتك وعدّاد الأذكار تنحفظ في متصفحك على جهازك فقط، وتنمسح إذا مسحت بيانات المتصفح.','ميزة الاستماع تستخدم أصوات جهازك أو متصفحك، وبعض المتصفحات قد ترسل النص لخدمة الصوت عندها.','الموقع مستضاف على GitHub Pages، وGitHub يسجل عنوان IP للزوار لأغراض الأمان.','الروابط الخارجية مثل X لها سياساتها الخاصة.']]},
+en:{title:'Terms of use and privacy',date:'Last updated: 28 December 2026',contact:'Contact me or report a mistake:',
+ use:['Terms of use',['A student study site. It is not an official site of Umm Al-Qura University or of any instructor.','Content is based on the course lectures and may contain mistakes. The official course material is the reference.','Free, for personal study. It does not guarantee an exam result.','Rights to the original material belong to their owners. If you own something here and want it removed, contact me.']],
+ priv:['Privacy',['No sign-in, and we never ask for your name or student number.','The site uses no cookies, trackers or analytics.','Your progress, weak spots, settings and dhikr counter are saved in your browser on your device only. Clearing browser data removes them.','Listen uses the voices of your device or browser. Some browsers may send the text to their own voice service.','The site is hosted on GitHub Pages, and GitHub logs visitor IP addresses for security.','External links such as X have their own policies.']]}};
+function el(t,x){var n=document.createElement(t);if(x)n.textContent=x;return n;}
+function list(box,s){box.append(el('h3',s[0]));var u=el('ul');s[1].forEach(function(i){u.append(el('li',i));});box.append(u);}
+var SITE=window.POLSITE;
+function host(){
+ if(SITE==='SE3102')return document.querySelector('.home');
+ if(SITE==='SE3104')return view.name==='home'?document.querySelector('main'):null;
+ if(SITE==='SE4705')return view.n==='home'?document.querySelector('main'):null;
+ return document.querySelector('main')||document.body;}
+function add(){
+ var h=host(),old=document.querySelector('.pol');if(!h){if(old)old.remove();return;}
+ var lang=document.documentElement.dir==='rtl'?'ar':'en';
+ if(old&&old.dataset.l===lang&&h.lastElementChild===old)return;
+ var open=old&&old.open;if(old)old.remove();
+ var s=T[lang],d=el('details');d.className='pol';d.dataset.l=lang;d.open=!!open;d.dir=lang==='ar'?'rtl':'ltr';
+ d.style.gridColumn='1 / -1';
+ d.append(el('summary',s.title));list(d,s.use);list(d,s.priv);
+ var p=el('p',s.contact+' '),a=el('a','@frezx99_');a.href='https://x.com/frezx99_';a.target='_blank';a.rel='noopener';a.dir='ltr';p.append(a);d.append(p,el('p',s.date));h.append(d);}
+new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add();
+})();</script>
 </body></html>
