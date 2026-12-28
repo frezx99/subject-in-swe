@@ -264,6 +264,76 @@ window.QMAP=function(states,current,go){
 <style>.stats>div{flex-shrink:0}.stats span{white-space:nowrap}</style><style>:root{--dh-s:#2b3a67;--dh-on:#ffd9c2;--dh-a:#2b3a67}:root[data-theme=dark]{--dh-s:#ffb894;--dh-on:#2a1508;--dh-a:#ffb894}</style><style>/* phone: Previous/Next pinned at the bottom, within thumb reach */
 @media not all and (min-width:700px) and (min-height:501px){main>.qnav{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:30;margin:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid color-mix(in srgb,currentColor 14%,transparent)}main:has(>.qnav){padding-bottom:calc(92px + env(safe-area-inset-bottom))}main:has(>.qnav) .fb{scroll-margin-bottom:96px}}
 </style>
+<style>
+dialog.pk{--pk-bg:var(--sf);--pk-tx:var(--tx);--pk-ac:var(--ac);--pk-on:var(--on);box-sizing:border-box;width:min(440px,100%);max-width:100%;max-height:92vh;max-height:92dvh;overflow:auto;margin:auto;border:0;border-radius:22px;padding:18px 18px calc(18px + env(safe-area-inset-bottom));background:var(--pk-bg);color:var(--pk-tx);font:inherit}
+dialog.pk::backdrop{background:rgba(0,0,0,.55)}
+@media (max-width:699px),(max-height:500px){dialog.pk{margin:auto auto 0;width:100%;border-radius:22px 22px 0 0}}
+.pk *{box-sizing:border-box}
+.pk h2{margin:0;font-size:20px;line-height:1.4}
+.pk p{margin:2px 0 0;font-size:14px;opacity:.75}
+.pk button{font:inherit;color:inherit;cursor:pointer;min-height:48px;border-radius:14px;border:1px solid color-mix(in srgb,currentColor 20%,transparent);background:transparent;touch-action:manipulation}
+.pk .pk-head{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.pk .pk-x{width:44px;min-height:44px;flex:none;font-size:22px;line-height:1}
+.pk .pk-num{display:grid;grid-template-columns:56px 1fr 56px;gap:10px;align-items:center;margin:16px 0 6px;direction:ltr}
+.pk .pk-num button{min-height:56px;font-size:26px}
+.pk input[type=number]{width:100%;min-width:0;text-align:center;font:inherit;font-size:40px;font-weight:700;color:inherit;background:transparent;border:0;-moz-appearance:textfield;font-variant-numeric:tabular-nums}
+.pk input::-webkit-inner-spin-button{-webkit-appearance:none}
+.pk input[type=range]{width:100%;height:44px;accent-color:var(--pk-ac);margin:0}
+.pk .pk-chips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+.pk .pk-chips button{flex:1 0 auto;min-width:52px;min-height:44px;padding:0 8px;white-space:nowrap}
+.pk .pk-chips button[aria-pressed=true]{border:2px solid var(--pk-ac);font-weight:700}
+.pk .pk-go{position:sticky;bottom:0;display:block;width:100%;background:var(--pk-ac);color:var(--pk-on);border-color:transparent;font-weight:700;min-height:52px}
+.pk .pk-res{display:block;width:100%;margin-top:14px;font-weight:700;border:2px solid var(--pk-ac)}
+</style>
+<script>
+/* PICK: ask how many questions before practising.
+   o = {total, usual, saved:null|{done,count}, start(n), resume()} */
+window.PICK=function(o){
+  var ar=(document.documentElement.lang||'').indexOf('ar')===0, t=function(e,a){return ar?a:e;};
+  var el=function(tag,cls,text){var x=document.createElement(tag);if(cls)x.className=cls;if(text!=null)x.textContent=text;return x;};
+  var btn=function(cls,text,fn){var b=el('button',cls,text);b.type='button';b.onclick=fn;return b;};
+  var max=o.total, n=o.usual;
+  try{n=+localStorage.getItem('pick-count')||o.usual;}catch(e){}
+  var d=el('dialog','pk');d.dir=ar?'rtl':'ltr';
+  var done=function(){window.removeEventListener('popstate',done);if(d.open)d.close();d.remove();};
+  var head=el('div','pk-head'),titles=el('div'),h=el('h2',null,t('How many questions?','كم سؤال تبي؟'));
+  h.id='pk-title';d.setAttribute('aria-labelledby','pk-title');
+  titles.append(h,el('p',null,t('From 1 to '+max,'من 1 إلى '+max)));
+  var x=btn('pk-x','×',done);x.setAttribute('aria-label',t('Close','إغلاق'));
+  head.append(titles,x);
+  var inp=el('input');inp.type='number';inp.min=1;inp.max=max;inp.inputMode='numeric';inp.setAttribute('aria-label',t('Number of questions','عدد الأسئلة'));
+  var range=el('input');range.type='range';range.min=1;range.max=max;range.setAttribute('aria-label',t('Number of questions','عدد الأسئلة'));range.dir='ltr';
+  var chips=el('div','pk-chips'),chipList=[];
+  var go=btn('pk-go','',function(){try{localStorage.setItem('pick-count',n);}catch(e){}done();o.start(n);});
+  function set(v,typing){
+    n=Math.max(1,Math.min(max,Math.round(v)||1));
+    if(!typing)inp.value=n;
+    range.value=n;
+    go.textContent=(o.saved?t('Start a new set of ','ابدأ من جديد بـ '):t('Start ','ابدأ '))+n+t(n===1?' question':' questions',' سؤال');
+    chipList.forEach(function(c){c.setAttribute('aria-pressed',c.value==n?'true':'false');});
+  }
+  [5,10,20,30,50].filter(function(v){return v<max;}).concat(max).forEach(function(v){
+    var c=btn('',v===max?t('All ','الكل ')+v:String(v),function(){set(v);});c.value=v;chipList.push(c);chips.append(c);});
+  var less=btn('','−',function(){set(n-1);}),more=btn('','+',function(){set(n+1);});
+  less.setAttribute('aria-label',t('One fewer','أقل بواحد'));more.setAttribute('aria-label',t('One more','زيادة واحد'));
+  var num=el('div','pk-num');num.append(less,inp,more);
+  inp.oninput=function(){if(inp.value!=='')set(+inp.value,true);};
+  inp.onblur=function(){inp.value=n;};
+  inp.onkeydown=function(e){e.stopPropagation();if(e.key==='Enter'){e.preventDefault();go.click();}};
+  range.oninput=function(){set(+range.value);};
+  d.append(head);
+  if(o.saved){
+    d.append(btn('pk-res',t('Continue where you stopped ','أكمل من حيث وقفت ')+'\u2066'+o.saved.done+' / '+o.saved.count+'\u2069',function(){done();o.resume();}));
+  }
+  d.append(num,range,chips,go);
+  d.addEventListener('close',done);
+  d.addEventListener('click',function(e){if(e.target===d){var r=d.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)done();}});
+  d.addEventListener('keydown',function(e){e.stopPropagation();});
+  window.addEventListener('popstate',done);
+  set(n);
+  document.body.append(d);d.showModal();(d.querySelector('.pk-res')||go).focus({preventScroll:true});
+};
+</script>
 </head>
 <body>
 <main id="app"></main>
@@ -1660,6 +1730,9 @@ const extra=n=>Object.keys(Q).filter(k=>Q[k].ch===n&&Q[k].extra);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function start(key,ids){S.saved[key]={ids,ans:{},i:0,pts:0,streak:0,top:0,done:false};save();go({n:'quiz',key})}
 function open(key,make){const s=S.saved[key];if(s&&!s.done&&s.ids.every(i=>Q[i]))go({n:'quiz',key});else start(key,make())}
+function practice(n){const key='ch-'+n,main=core(n),all=[...main,...extra(n)],s=S.saved[key],live=s&&!s.done&&s.ids.every(i=>Q[i]);
+ PICK({total:all.length,usual:main.length,saved:live?{done:Object.keys(s.ans).length,count:s.ids.length}:null,
+  resume:()=>go({n:'quiz',key}),start:k=>start(key,k===main.length?main:shuffle(k<main.length?main:all).slice(0,k))})}
 function go(v){const same=view.n===v.n;view=v;armed=false;render();scrollTo(0,0);if(!same&&v.n!=='quiz'&&v.n!=='game')RB.rise([...app.children].slice(1))}
 function title(key){if(key==='mock')return T('Mock exam','اختبار تجريبي');if(key==='all')return T('All questions','كل الأسئلة');if(key==='weak')return T('Weak spots','نقاط الضعف');return chName(+key.split('-')[1])}
 const horizon=p=>h('div',{class:'hz','aria-hidden':'true'},h('i',{style:'width:'+Math.round(p*100)+'%'}));
@@ -1707,7 +1780,7 @@ function home(){
   h('span',{class:'cap mut'},chName(c.n)),h('h2',null,P(c.title)),
   h('p',{class:'cap mut'},T(core(c.n).length+' questions and 10 extra. ',core(c.n).length+' سؤالاً و10 إضافية. ')+(S.best[c.n]!=null?T('Best ','الأفضل ')+S.best[c.n]+'%':T('Not tried yet','لم تجرب بعد'))),
   S.best[c.n]!=null&&horizon(S.best[c.n]/100),
-  h('div',{class:'three row'},btn([ic('study'),T('Study','ادرس')],()=>go({n:'study',ch:c.n,tab:0})),btn([ic('practice'),s&&!s.done?T('Resume','أكمل'):T('Practice','تدرّب')],()=>open('ch-'+c.n,()=>core(c.n)),'t'),btn([ic('games'),T('Games','ألعاب')],()=>go({n:'games',ch:c.n})))].filter(Boolean),'chcard')}))];
+  h('div',{class:'three row'},btn([ic('study'),T('Study','ادرس')],()=>go({n:'study',ch:c.n,tab:0})),btn([ic('practice'),s&&!s.done?T('Resume','أكمل'):T('Practice','تدرّب')],()=>practice(c.n),'t'),btn([ic('games'),T('Games','ألعاب')],()=>go({n:'games',ch:c.n})))].filter(Boolean),'chcard')}))];
 }
 const keyBox=c=>c.kp?h('section',{class:'kp'},h('h2',null,T('★ Key Points','★ النقاط الرئيسية (Key Points)')),h('p',{class:'cap'},T('Important for the exam','مهمة للاختبار')),h('ul',null,c.kp.map(k=>h('li',null,...lead(P(k)))))):null;
 function study(){
@@ -1718,7 +1791,7 @@ function study(){
  else body=h('ol',{class:'tipl'},c.tips.map(x=>h('li',null,P(x))));
  return [head({n:'home'}),h('h1',null,P(c.title)),h('p',{class:'mut',style:'margin-top:8px'},P(c.overview)),h('div',{class:'stack',style:'margin-top:16px'},
   RB.tabs('study'+c.n+S.lang,tabs,view.tab,i=>{view.tab=i;render()},P(c.title)),body),
-  h('div',{class:'cta'},btn(T("I'm ready · Practice "+core(c.n).length+' questions','أنا جاهز · تدرّب على '+core(c.n).length+' سؤالاً'),()=>open('ch-'+c.n,()=>core(c.n)),'p'))];
+  h('div',{class:'cta'},btn(T("I'm ready · Practice",'أنا جاهز · تدرّب'),()=>practice(c.n),'p'))];
 }
 /* per chapter: ordered steps, and two buckets */
 const X={
@@ -1828,7 +1901,7 @@ function answer(i){const s=S.saved[view.key],id=s.ids[s.i],q=Q[id];if(s.ans[id]!
 function move(d){const s=S.saved[view.key];s.i=Math.max(0,Math.min(s.ids.length-1,s.i+d));armed=false;save();render();scrollTo(0,0)}
 function next(){const s=S.saved[view.key];const n=s.ids.length;for(let k=1;k<=n;k++){const j=(s.i+k)%n;if(s.ans[s.ids[j]]==null)return move(j-s.i)}finish()}
 function finish(){const s=S.saved[view.key];s.done=true;const right=s.ids.filter(id=>s.ans[id]===Q[id].ans).length;s.pct=Math.round(right/s.ids.length*100);
- const m=view.key.match(/^(ch|full)-(\d)$/);if(m&&s.ids.some(id=>!Q[id].extra))S.best[m[2]]=Math.max(S.best[m[2]]||0,s.pct);save();go({n:'result',key:view.key,fresh:true})}
+ const m=view.key.match(/^(ch|full)-(\d)$/);if(m&&s.ids.some(id=>!Q[id].extra)&&(m[1]!=='ch'||s.ids.length>=core(+m[2]).length))S.best[m[2]]=Math.max(S.best[m[2]]||0,s.pct);save();go({n:'result',key:view.key,fresh:true})}
 function quiz(){
  const s=S.saved[view.key],id=s.ids[s.i],q=Q[id],a=s.ans[id],done=a!=null,right=done&&a===q.ans;
  const types={m:T('Multiple choice','اختيار من متعدد'),t:T('True or false','صح أو خطأ'),s:T('Scenario','موقف')};
