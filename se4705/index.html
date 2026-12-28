@@ -1778,7 +1778,7 @@ function home(){
  h('div',{class:'lines'},row('weak',T('Weak spots','نقاط الضعف'),weak.length?weak.length+' '+T('to review','للمراجعة'):T('Questions you miss collect here','الأسئلة الخاطئة تتجمع هنا'),()=>go({n:'weak'})),row('sheet',T('Revision sheet','ورقة المراجعة'),T('Search every key point','ابحث في كل النقاط'),()=>go({n:'sheet'})))),
  h('div',{class:'grid chs'},CH.map(c=>{const s=S.saved['ch-'+c.n];return RB.spot([
   h('span',{class:'cap mut'},chName(c.n)),h('h2',null,P(c.title)),
-  h('p',{class:'cap mut'},T(core(c.n).length+' questions and 10 extra. ',core(c.n).length+' سؤالاً و10 إضافية. ')+(S.best[c.n]!=null?T('Best ','الأفضل ')+S.best[c.n]+'%':T('Not tried yet','لم تجرب بعد'))),
+  h('p',{class:'cap mut'},T((core(c.n).length+extra(c.n).length)+' questions. ',(core(c.n).length+extra(c.n).length)+' سؤالاً. ')+(S.best[c.n]!=null?T('Best ','الأفضل ')+S.best[c.n]+'%':T('Not tried yet','لم تجرب بعد'))),
   S.best[c.n]!=null&&horizon(S.best[c.n]/100),
   h('div',{class:'three row'},btn([ic('study'),T('Study','ادرس')],()=>go({n:'study',ch:c.n,tab:0})),btn([ic('practice'),s&&!s.done?T('Resume','أكمل'):T('Practice','تدرّب')],()=>practice(c.n),'t'),btn([ic('games'),T('Games','ألعاب')],()=>go({n:'games',ch:c.n})))].filter(Boolean),'chcard')}))];
 }
@@ -1931,7 +1931,7 @@ function result(){
  if(view.fresh&&p>=80){view.fresh=false;RB.confetti()}
  return [head({n:'home'}),h('div',{class:'stack'},
   h('section',{class:'card center stack'},h('p',{class:'cap mut'},title(view.key)),svg,h('h1',null,grade),h('p',null,T('Correct ','الصحيحة ')+right+' / '+s.ids.length),h('p',{class:'cap mut'},T('Points ','النقاط ')+s.pts+T(' · Best streak ',' · أفضل متتالية ')+s.top)),
-  h('div',{class:'row fill'},n&&s.ids.every(i=>!Q[i].extra)?btn(T('10 more questions','10 أسئلة إضافية'),()=>start(view.key,extra(n)),'p'):null,
+  h('div',{class:'row fill'},
    btn(T('Try again','أعد المحاولة'),()=>start(view.key,view.key==='mock'?shuffle(s.ids):s.ids.slice())),
    missed.length?btn(T('Retry missed only','أعد الخاطئة فقط'),()=>start('weak',missed.slice())):null,
    n?btn(T('Study chapter','ادرس الشابتر'),()=>go({n:'study',ch:n,tab:0})):null,

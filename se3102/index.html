@@ -1672,7 +1672,7 @@ function home(){
           h("article",{"class":"box"},
             RB.ring(b!=null?b:null,b>=GOOD,34),
             h("div",{"class":"box-name"},h("span",null,"Chapter "+c.id),h("h3",null,c.title),
-              h("p",{"class":"box-state num"},h("span",null,plural(n,"question")),b!=null?h("b",null,"Best "+b+"%"):h("span",null,"Not practiced"))),
+              h("p",{"class":"box-state num"},h("span",null,plural(SETS["a"+c.id].length,"question")),b!=null?h("b",null,"Best "+b+"%"):h("span",null,"Not practiced"))),
             h("div",{"class":"box-ops"},
               button([icon("study",19),"Study"],"",function(){go("study",c.id)},{"aria-label":"Study chapter "+c.id}),
               button([icon("practice",19),r?"Continue "+answered(r)+"/"+r.items.length:"Practice"],"num",function(){practice(c)},{"aria-label":(r?"Continue practice, ":"Practice ")+"chapter "+c.id}),
@@ -1686,7 +1686,8 @@ function home(){
 }
 
 /* "+10 more questions" for a chapter, shown wherever the main set is offered */
-function moreBtn(c, cls, short){
+function moreBtn(){ return null; }
+function oldMoreBtn(c, cls, short){
   var id="x"+c.id, n=SETS[id].length, r=S.runs[id], b=S.best[id]; if(!n) return null;
   return button(short?(r?"Extra "+answered(r)+"/"+r.items.length:"+"+n+" more"):r?"Continue extra set "+answered(r)+"/"+r.items.length:"+"+n+" more question"+(n===1?"":"s"), cls+" num", function(){start(id)},
     {"aria-label":(r?"Continue extra set, ":"+"+n+" more questions, ")+"chapter "+c.id+(b!=null?", best "+b+" percent":"")});

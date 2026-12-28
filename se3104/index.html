@@ -1691,7 +1691,7 @@ home(){
  h('h2',{class:'chh'},t('Chapters','الفصول')),
  D('chaps',CH.map(c=>D('chap'+(b[c.n]!=null?' played':''),h('span',{class:'num'},c.n),
   D('chap-t',h('h3',{},L(c.title)),
-   D('meta small muted',h('span',{},'20 + 10 '+t('questions','سؤال')),h('span',{},b[c.n]!=null?t('Best ','الأفضل ')+b[c.n]+'%':t('Not played yet','لم تجرب بعد')))),
+   D('meta small muted',h('span',{},(c.q.length+c.x.length)+' '+t('questions','سؤال')),h('span',{},b[c.n]!=null?t('Best ','الأفضل ')+b[c.n]+'%':t('Not played yet','لم تجرب بعد')))),
   b[c.n]!=null&&bar(b[c.n]),
   D('acts',B([ic('study'),t('Study','ادرس')],()=>go({name:'study',ch:c.n,tab:0})),B([ic('practice'),sv['p'+c.n]?t('Resume','أكمل'):t('Practice','تدرّب')],()=>practice(c.n),'soft'),B([ic('games'),t('Games','ألعاب')],()=>go({name:'games',ch:c.n}))))))]},
 study(){
@@ -1759,8 +1759,7 @@ function resultsView(){
  const m=r.meta,ch=m.ch;
  return[D('card center',s,h('h1',{},grade),h('p',{},r.note||t(`${r.right} of ${r.total} correct`,`${r.right} من ${r.total} صحيحة`)),r.points!=null&&h('p',{class:'muted'},r.points+' '+t('points','نقطة')+(r.streak!=null?' · '+t('best streak ','أطول سلسلة ')+r.streak:'')),
   h('div',{class:'row',style:'justify-content:center'},
-   m.kind==='practice'&&B(t('+10 more questions','+10 أسئلة إضافية'),()=>startQuiz(CH[ch-1].x,{kind:'extra',ch}),'primary'),
-   B(t('Try again','أعد المحاولة'),()=>m.kind==='game'?startGame(m.mode,ch):startQuiz(r.list,m),m.kind==='practice'?'':'primary'),
+   B(t('Try again','أعد المحاولة'),()=>m.kind==='game'?startGame(m.mode,ch):startQuiz(r.list,m),'primary'),
    m.kind!=='game'&&r.miss.length>0&&B(t('Retry missed only','أعد الأخطاء فقط'),()=>startQuiz(r.miss.map(x=>x.src),{kind:'weak'})),
    m.kind==='game'&&B(t('Other games','ألعاب أخرى'),()=>go({name:'games',ch})),
    ch>0&&B(t('Study chapter','ذاكر الفصل'),()=>go({name:'study',ch,tab:0})))),
