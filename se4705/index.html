@@ -334,7 +334,7 @@ window.PICK=function(o){
   document.body.append(d);d.showModal();(d.querySelector('.pk-res')||go).focus({preventScroll:true});
 };
 </script>
-<link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../icon-180.png"><link rel="manifest" href="../manifest.webmanifest"><meta property="og:type" content="website"><meta property="og:title" content="SE4705 موضوعات مختارة في هندسة البرمجيات"><meta property="og:description" content="مراجعة SE4705: الشباتر 4 إلى 8 مع أسئلة تدريب واختبار تجريبي."><meta property="og:url" content="https://frezx99.github.io/subject-in-swe/se4705/"><meta property="og:image" content="https://frezx99.github.io/subject-in-swe/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="مراجعة SE4705: الشباتر 4 إلى 8 مع أسئلة تدريب واختبار تجريبي."><meta name="theme-color" content="#300a24"><style>:root{--pk-bg:var(--sf);--pk-tx:var(--tx);--pk-ac:var(--ac);--pk-on:var(--on);--pk-mark:var(--ac)}
+<meta name="description" content="مراجعة SE4705: الشباتر 4 إلى 8 مع أسئلة تدريب واختبار تجريبي."><meta name="theme-color" content="#300a24"><style>:root{--pk-bg:var(--sf);--pk-tx:var(--tx);--pk-ac:var(--ac);--pk-on:var(--on);--pk-mark:var(--ac)}
 /* pro layer: first screen, study card, report link */
 html body .dhikr{padding:10px 10px 8px;margin:8px 0 16px}
 html body .dhikr .dh-t{font-size:.9rem;margin-bottom:6px}
@@ -498,8 +498,9 @@ new MutationObserver(function(){
   requestAnimationFrame(function(){queued=false;document.querySelectorAll('.pixels[tabindex="0"],[aria-hidden=true] [tabindex="0"]').forEach(function(x){x.tabIndex=-1})});
 }).observe(d,{childList:true,subtree:true});
 
-if('serviceWorker' in navigator && /(\.github\.io|^localhost|^127\.0\.0\.1)$/.test(location.hostname))
-  addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){})});
+/* drop the offline copy that an earlier version saved */
+if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(function(l){l.forEach(function(r){if(/\/subject-in-swe\/$/.test(r.scope))r.unregister()})}).catch(function(){});
+if('caches' in window)caches.delete('swe-v1').catch(function(){});
 })();
 </script>
 </head>
