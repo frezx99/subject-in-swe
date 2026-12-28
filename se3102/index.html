@@ -682,8 +682,6 @@ html body .dhikr .dh-again{margin-top:6px;min-height:32px;font-size:.8rem}
 .pro-home svg{width:18px;height:18px}
 [dir=rtl] .pro-home svg{transform:scaleX(-1)}
 @media (max-width:600px){.hero .hero-t~.stats,.lead-row>.stats{display:none!important}}
-html body .meme{margin-top:40px}
-html body .pro-meme{display:flex;justify-content:center;max-width:none;margin:32px 0 0}
 /* comfort pass: phone and PC */
 html body .help .at{min-height:44px;display:inline-flex;align-items:center;padding-block:0}
 html body .qnav button:disabled{opacity:.45}
@@ -752,6 +750,18 @@ body:has(.cta)::before,body:has(.study .dock)::before{content:"";position:fixed;
 @keyframes pro-read{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 }
 @media (min-width:760px){.narrow .pro-nav{gap:16px}.narrow .pro-nav svg{display:none}.narrow>header{flex-wrap:nowrap}}
+/* Arabic under each English piece */
+html body .ar2{direction:rtl;text-align:right;unicode-bidi:isolate;color:color-mix(in srgb,var(--pk-tx) 80%,var(--bg));font-size:.96em;font-weight:400;line-height:1.85;letter-spacing:0;margin-top:6px}
+html body .ar2 b{font-weight:600}
+html body .ar2 :is(ol,ul){padding-inline:1.4em 0;margin:4px 0}
+html body :is(h2,h3)>.ar2{font-size:.78em;margin-top:2px}
+html body .bi2{margin:0 0 16px}
+html body .bi2>p{margin-bottom:0}
+html body li:has(>.ar2){margin-bottom:18px}
+html body li:has(>span>.ar2){margin-bottom:18px}
+html body .key>div:has(>.ar2)+div{margin-top:18px}
+/* on wide screens keep both languages in one reading column */
+@media (min-width:760px){html body .bi2,html body main li>.ar2,html body main li>span>.ar2,html body main .ar2{max-width:640px}html body main :is(h2,h3)>.ar2{max-width:min(640px,100%)}html body main li:has(.ar2){max-width:680px}html body main .key>div:has(>.ar2){max-width:660px}}
 </style><script>window.PRO_COURSE='se3102';
 /* pro layer shared by the three course pages */
 (function(){
@@ -1642,6 +1652,7 @@ function lead(s){
   s=tr(String(s==null?"":s)); var m=/^([^`\n;]{1,90}?):\s+(?=\S)/.exec(s);
   return m && m[1].indexOf(". ")<0 ? [h("b",null,m[1]+":")," "].concat(rich(s.slice(m[0].length))) : rich(s);
 }
+function bi(s,fn){ if(lang!=="en"||typeof s!=="string"||AR[s]==null||AR[s]===s||!/[\u0621-\u064a]/.test(AR[s])) return null; lang="ar"; try{ return h("div",{"class":"ar2",dir:"rtl",lang:"ar"},fn(s)); }finally{ lang="en"; } }
 function svgEl(tag, a){ var e=document.createElementNS("http://www.w3.org/2000/svg",tag); for(var k in a) e.setAttribute(k,a[k]); return e; }
 function icon(name, size, cls){ var s=RB.icon(RB.I[name],"i-"+name+(cls?" "+cls:"")); s.style.fontSize=(size||20)/1.25+"px"; return s; }
 function button(label, cls, fn, props){ var p=props||{}; p.type="button"; p["class"]=cls; p.on={click:fn}; return h("button",p,label); }
@@ -1962,10 +1973,10 @@ function study(){
   topbar();
   function notes(){
     var list=(c.sections||[]).map(function(s){
-    return h("section",{"class":"note"},h("h2",null,rich(s.h)),h("div",null,
-      s.p?h("p",null,rich(s.p)):null,
+    return h("section",{"class":"note"},h("h2",null,rich(s.h),bi(s.h,rich)),h("div",null,
+      s.p?h("div",{"class":"bi2"},h("p",null,rich(s.p)),bi(s.p,rich)):null,
       /^Model-View-Controller/.test(s.h)?mvcFig():null,
-      h("ul",{"class":"points"},(s.points||[]).map(function(p){return h("li",null,lead(p))})),DG(c.id+"|"+s.h,lang==="ar",SPECS)));
+      h("ul",{"class":"points"},(s.points||[]).map(function(p){return h("li",null,lead(p),bi(p,lead))})),DG(c.id+"|"+s.h,lang==="ar",SPECS)));
     });
     var toc=list.length>5 ? h("details",{"class":"toc"},h("summary",null,h("span",null,"In this chapter"),icon("down",18)),
       h("ol",null,c.sections.map(function(s,i){ return h("li",null,button(s.h,"",function(){
@@ -1975,7 +1986,7 @@ function study(){
   function terms(){
     var all=(c.terms||[]).map(function(t){
       var cap=function(){return h("b",null,rich(t[0]))};
-      var b=RB.term({front:[cap()],back:[cap(),h("span",null,rich(t[1]))],label:tr(t[0]),answer:tr(t[1]),on:false,onFlip:function(v){ b.on=v; sync(); }}); b.on=false;
+      var b=RB.term({front:[cap()],back:[cap(),h("span",null,rich(t[1])),bi(t[1],rich)],label:tr(t[0]),answer:tr(t[1]),on:false,onFlip:function(v){ b.on=v; sync(); }}); b.on=false;
       return b;
     });
     function set(b,v){ b.on=v; b.update({on:v,ver:(b.ver=(b.ver||0)+1)}); }
@@ -1984,7 +1995,7 @@ function study(){
     function sync(){ tog.textContent = tr(open()<all.length?"Reveal all":"Hide all"); }
     return [h("div",{"class":"row"},h("p",{"class":"muted"},"Say the definition, then tap to check."),tog),h("div",{"class":"flips"},all)];
   }
-  function tips(){ return h("ol",{"class":"tips"},(c.tips||[]).map(function(t){return h("li",null,h("span",null,rich(t)))})); }
+  function tips(){ return h("ol",{"class":"tips"},(c.tips||[]).map(function(t){return h("li",null,h("span",null,rich(t),bi(t,rich)))})); }
   var defs=[["Notes",notes],["Key terms",terms],["Exam tips",tips]];
   var panel=h("div",{"class":"panel",id:"panel",role:"region",tabindex:"0"}), top;
   var tabsEl=null;
@@ -2000,7 +2011,7 @@ function study(){
   return h("div",{"class":"study"},
     h("p",{"class":"kicker"},"Chapter "+c.id),
     h("h1",{"class":"page-h"},c.title),
-    h("p",{"class":"overview"},rich(c.overview)),
+    h("p",{"class":"overview"},rich(c.overview)),bi(c.overview,rich),
     top, strip, panel,
     h("div",{"class":"dock"},button(r?"Continue practice at "+at(r):"I'm ready · Practice","btn main",function(){practice(c)}),moreBtn(c,"btn",true)));
 }

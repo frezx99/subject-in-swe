@@ -384,8 +384,6 @@ html body .dhikr .dh-again{margin-top:6px;min-height:32px;font-size:.8rem}
 .pro-home svg{width:18px;height:18px}
 [dir=rtl] .pro-home svg{transform:scaleX(-1)}
 @media (max-width:600px){.hero .hero-t~.stats,.lead-row>.stats{display:none!important}}
-html body .meme{margin-top:40px}
-html body .pro-meme{display:flex;justify-content:center;max-width:none;margin:32px 0 0}
 /* comfort pass: phone and PC */
 html body .help .at{min-height:44px;display:inline-flex;align-items:center;padding-block:0}
 html body .qnav button:disabled{opacity:.45}
@@ -454,6 +452,18 @@ body:has(.cta)::before,body:has(.study .dock)::before{content:"";position:fixed;
 @keyframes pro-read{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 }
 @media (min-width:760px){.narrow .pro-nav{gap:16px}.narrow .pro-nav svg{display:none}.narrow>header{flex-wrap:nowrap}}
+/* Arabic under each English piece */
+html body .ar2{direction:rtl;text-align:right;unicode-bidi:isolate;color:color-mix(in srgb,var(--pk-tx) 80%,var(--bg));font-size:.96em;font-weight:400;line-height:1.85;letter-spacing:0;margin-top:6px}
+html body .ar2 b{font-weight:600}
+html body .ar2 :is(ol,ul){padding-inline:1.4em 0;margin:4px 0}
+html body :is(h2,h3)>.ar2{font-size:.78em;margin-top:2px}
+html body .bi2{margin:0 0 16px}
+html body .bi2>p{margin-bottom:0}
+html body li:has(>.ar2){margin-bottom:18px}
+html body li:has(>span>.ar2){margin-bottom:18px}
+html body .key>div:has(>.ar2)+div{margin-top:18px}
+/* on wide screens keep both languages in one reading column */
+@media (min-width:760px){html body .bi2,html body main li>.ar2,html body main li>span>.ar2,html body main .ar2{max-width:640px}html body main :is(h2,h3)>.ar2{max-width:min(640px,100%)}html body main li:has(.ar2){max-width:680px}html body main .key>div:has(>.ar2){max-width:660px}}
 </style><script>window.PRO_COURSE='se3104';
 /* pro layer shared by the three course pages */
 (function(){
@@ -1809,9 +1819,10 @@ function rich(text){
  return[m&&h('b',{class:'lead'},m[1]+':'),items(tag,parts,tag==='ol')]}
 function blocks(items){const out=[];let ul=null,pre=null,key=null;for(const i of items){
  if(i.k==='c'){ul=key=null;if(!pre){pre=h('pre',{});out.push(pre)}pre.append((pre.textContent?'\n':'')+i.v);continue}
- pre=null;if(i.k==='-'){key=null;if(!ul){ul=h('ul',{});out.push(ul)}ul.append(h('li',{dir:'auto'},rich(L(i.v))));continue}
- ul=null;if(i.k==='!'){if(!key){key=D('key',h('b',{class:'tagline'},t('Important','مهم')));out.push(key)}key.append(h('div',{dir:'auto'},rich(L(i.v))));continue}
- key=null;out.push(h('p',{dir:'auto'},L(i.v)))}return out}
+ pre=null;if(i.k==='-'){key=null;if(!ul){ul=h('ul',{});out.push(ul)}ul.append(h('li',{dir:'auto'},rich(L(i.v)),BI(i.v,rich)));continue}
+ ul=null;if(i.k==='!'){if(!key){key=D('key',h('b',{class:'tagline'},t('Important','مهم')));out.push(key)}key.append(h('div',{dir:'auto'},rich(L(i.v)),BI(i.v,rich)));continue}
+ key=null;out.push(h('div',{class:'bi2'},h('p',{dir:'auto'},L(i.v)),BI(i.v)))}return out}
+const BI=(v,fn)=>{if(lang!=='en'||!v[1]||!/[\u0621-\u064a]/.test(v[1]))return null;lang='ar';try{return h('div',{class:'ar2',dir:'rtl',lang:'ar'},(fn||(x=>x))(L(v)))}finally{lang='en'}};
 const VIEWS={
 sheet(){
  const rows=[],row=(el,...txt)=>{el.dataset.r='';rows.push([el,txt.join(' ').toLowerCase()]);return el};
@@ -1843,10 +1854,10 @@ home(){
  const sel=h('select',{'aria-label':t('Exam type','نوع الاختبار')},h('option',{value:'mock'},t('Final exam: 30 mixed questions','الاختبار النهائي: 30 سؤالاً مختلطاً')),h('option',{value:'all'},t('All questions','كل الأسئلة')+' ('+ALL.length+')'),CH.map(c=>h('option',{value:c.n},t('All of chapter ','كل أسئلة الشابتر ')+c.n)));
  const link=(icon,title,sub,fn)=>B([ic(icon),h('span',{class:'lt'},h('b',{},title),h('span',{class:'muted'},sub)),ic('fwd','flip-x go')],fn,'line');
  const img=h('img',{src:MEME,alt:'تم القبض عليه بتهمة: شايل هم المذاكرة وما يذاكر',width:374,height:298});
- return(a=>[a[0],a[3],a[4],a[1],a[2],a[5]])([D('hero',
+ return(a=>[a[0],a[3],a[4],a[1],a[2]])([D('hero',
   D('hero-t',h('h1',{},t('Web and Mobile Engineering','هندسة تطبيقات الويب والجوال')),
    h('p',{class:'muted'},t('Final exam revision, limited to the slides on your exam list.','مراجعة الاختبار النهائي حسب السلايدات المقررة فقط.'))),
-  D('salute',h('p',{class:'slogan',dir:'rtl',lang:'ar'},'مع أبو غزيز أنت في الأمان'),
+  D('salute',RB.glare(img),h('p',{class:'slogan',dir:'rtl',lang:'ar'},'مع أبو غزيز أنت في الأمان'),
    h('a',{class:'help',href:'https://x.com/frezx99_',target:'_blank',rel:'noopener'},
     h('b',{dir:'rtl',lang:'ar'},'إذا واجهت مشكلة تواصل معي'),
     h('span',{class:'at',dir:'ltr'},ic('x'),'@frezx99_'))),
@@ -1863,15 +1874,14 @@ home(){
   D('chap-t',h('h3',{},L(c.title)),
    D('meta small muted',h('span',{},(c.q.length+c.x.length)+' '+t('questions','سؤال')),h('span',{},b[c.n]!=null?t('Best ','الأفضل ')+b[c.n]+'%':t('Not played yet','لم تجرب بعد')))),
   b[c.n]!=null&&bar(b[c.n]),
-  D('acts',B([ic('study'),t('Study','ادرس')],()=>go({name:'study',ch:c.n,tab:0})),B([ic('practice'),sv['p'+c.n]?t('Resume','أكمل'):t('Practice','تدرّب')],()=>practice(c.n),'soft'),B([ic('games'),t('Games','ألعاب')],()=>go({name:'games',ch:c.n})))))),
- D('salute pro-meme',RB.glare(img))])},
+  D('acts',B([ic('study'),t('Study','ادرس')],()=>go({name:'study',ch:c.n,tab:0})),B([ic('practice'),sv['p'+c.n]?t('Resume','أكمل'):t('Practice','تدرّب')],()=>practice(c.n),'soft'),B([ic('games'),t('Games','ألعاب')],()=>go({name:'games',ch:c.n}))))))])},
 study(){
  const c=CH[view.ch-1],tab=view.tab;
  const tabs=RB.tabs('study'+c.n+lang,[t('Notes','الشرح'),t('Key terms','المصطلحات'),t('Exam tips','نصائح الاختبار')],tab,i=>{view.tab=i;render()},L(c.title));
- const body=tab===0?c.sec.map(s=>D('card sec',h('h3',{},L(s.h)),blocks(s.items),DG(c.n+'|'+s.h[0],lang==='ar',SPECS)))
-  :tab===1?D('grid',c.terms.map(x=>{const w=()=>h('b',{},h('bdi',{},x.w)),hint=t('Tap to reveal','اضغط للكشف');return RB.term({front:[w(),h('span',{class:'small muted'},hint)],back:[w(),h('span',{},L(x.d))],label:x.w,answer:L(x.d),hint})}))
-  :h('ol',{class:'tipl'},c.tips.map(x=>h('li',{dir:'auto'},L(x))));
- return[h('h1',{},c.n+'. '+L(c.title)),h('p',{class:'muted'},L(c.overview)),tabs,D('grid-1',h('div',{style:'display:grid;gap:12px;margin-top:12px'},body)),
+ const body=tab===0?c.sec.map(s=>D('card sec',h('h3',{},L(s.h),BI(s.h)),blocks(s.items),DG(c.n+'|'+s.h[0],lang==='ar',SPECS)))
+  :tab===1?D('grid',c.terms.map(x=>{const w=()=>h('b',{},h('bdi',{},x.w)),hint=t('Tap to reveal','اضغط للكشف');return RB.term({front:[w(),h('span',{class:'small muted'},hint)],back:[w(),h('span',{},L(x.d)),BI(x.d)].filter(Boolean),label:x.w,answer:L(x.d),hint})}))
+  :h('ol',{class:'tipl'},c.tips.map(x=>h('li',{dir:'auto'},L(x),BI(x))));
+ return[h('h1',{},c.n+'. '+L(c.title)),h('p',{class:'muted'},L(c.overview)),BI(c.overview),tabs,D('grid-1',h('div',{style:'display:grid;gap:12px;margin-top:12px'},body)),
   B(t("I'm ready · Practice",'جاهز · تدرّب'),()=>practice(c.n),'primary cta')]},
 games(){
  const sel=h('select',{'aria-label':t('Chapter','الشابتر'),onchange:e=>{view.ch=+e.target.value;render()}},h('option',{value:0},t('All chapters','كل الشباتر')),CH.map(c=>h('option',{value:c.n},c.n+'. '+L(c.title))));sel.value=view.ch;
