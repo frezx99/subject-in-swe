@@ -18,6 +18,8 @@
 | `se3102/index.html` | موقع تصميم ومعمارية البرمجيات: شرح الشباتر وأسئلة التدريب |
 | `se3104/index.html` | موقع هندسة تطبيقات الجوال والويب: شرح وأسئلة وألعاب |
 | `se4705/index.html` | موقع موضوعات مختارة: شرح وأسئلة واختبار وألعاب |
+| `sw.js` | يخلي الموقع يفتح بدون نت بعد أول زيارة |
+| `manifest.webmanifest` و `icon*` و `og.png` | أيقونة الموقع وصورة الرابط عند المشاركة |
 | `THIRD-PARTY-NOTICES.md` | رخص المكتبات والخطوط المستخدمة) |
 | `.nojekyll` | ملف فاضي يقول لـ GitHub Pages: انشر الملفات كما هي |
 | `README.md` | هذا الملف |
@@ -49,6 +51,8 @@ Exam revision websites for three Software Engineering courses.
 | `se3102/index.html` | Software Design and Architecture: chapter notes and practice questions |
 | `se3104/index.html` | Mobile and Web Application Engineering: notes, practice questions and quiz games |
 | `se4705/index.html` | Selected Topics in Software Engineering: notes, practice questions, mixed final exam and quiz games |
+| `sw.js` | Lets the site open offline after the first visit |
+| `manifest.webmanifest`, `icon*`, `og.png` | Site icon and the preview image for shared links |
 | `THIRD-PARTY-NOTICES.md` | Licenses of the libraries and fonts used (keep this file) |
 | `.nojekyll` | Empty file that tells GitHub Pages to publish the files as they are |
 | `README.md` | This file |

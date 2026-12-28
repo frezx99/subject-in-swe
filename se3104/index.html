@@ -327,7 +327,7 @@ window.PICK=function(o){
   var el=function(tag,cls,text){var x=document.createElement(tag);if(cls)x.className=cls;if(text!=null)x.textContent=text;return x;};
   var btn=function(cls,text,fn){var b=el('button',cls,text);b.type='button';b.onclick=fn;return b;};
   var max=o.total, n=o.usual;
-  try{n=+localStorage.getItem('pick-count')||o.usual;}catch(e){}
+  try{n=+localStorage.getItem('pick-count')||Math.min(10,o.usual);}catch(e){}
   var d=el('dialog','pk');d.dir=ar?'rtl':'ltr';
   var done=function(){window.removeEventListener('popstate',done);if(d.open)d.close();d.remove();};
   var head=el('div','pk-head'),titles=el('div'),h=el('h2',null,t('How many questions?','كم سؤال تبي؟'));
@@ -367,6 +367,174 @@ window.PICK=function(o){
   set(n);
   document.body.append(d);d.showModal();(d.querySelector('.pk-res')||go).focus({preventScroll:true});
 };
+</script>
+<link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../icon-180.png"><link rel="manifest" href="../manifest.webmanifest"><meta property="og:type" content="website"><meta property="og:title" content="SE3104 هندسة تطبيقات الويب والجوال"><meta property="og:description" content="مراجعة SE3104: شرح الفصول وأسئلة تدريب واختبار تجريبي بالعربي والإنجليزي."><meta property="og:url" content="https://frezx99.github.io/subject-in-swe/se3104/"><meta property="og:image" content="https://frezx99.github.io/subject-in-swe/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="مراجعة SE3104: شرح الفصول وأسئلة تدريب واختبار تجريبي بالعربي والإنجليزي."><meta name="theme-color" content="#300a24"><style>:root{--pk-bg:var(--surface);--pk-tx:var(--ink);--pk-ac:var(--accent);--pk-on:var(--on);--pk-mark:var(--accent)}
+/* pro layer: first screen, study card, report link */
+html body .dhikr{padding:10px 10px 8px;margin:8px 0 16px}
+html body .dhikr .dh-t{font-size:.9rem;margin-bottom:6px}
+html body .dhikr .dh-hint{display:none}
+html body .dhikr ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+html body .dhikr button.dh-r{flex-direction:column;justify-content:center;gap:4px;height:100%;min-height:64px;padding:6px 4px;text-align:center;border-radius:12px}
+html body .dhikr button.dh-r span{flex:0 1 auto;font-size:.82rem;line-height:1.45;text-align:center}
+html body .dhikr button.dh-r b{margin:0;font-size:.75rem}
+html body .dhikr:has(.dh-r:not(.done)) .dh-e{display:none}
+html body .dhikr .dh-e{margin-top:8px;font-size:.9rem}
+html body .dhikr .dh-again{margin-top:6px;min-height:32px;font-size:.8rem}
+.pro-home{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding-inline-end:8px;color:inherit;text-decoration:none;font-weight:700}
+.pro-home svg{width:18px;height:18px}
+[dir=rtl] .pro-home svg{transform:scaleX(-1)}
+@media (max-width:600px){.hero .hero-t~.stats,.lead-row>.stats{display:none!important}}
+html body .meme{margin-top:40px}
+html body .pro-meme{display:flex;justify-content:center;max-width:none;margin:32px 0 0}
+/* comfort pass: phone and PC */
+html body .help .at{min-height:44px;display:inline-flex;align-items:center;padding-block:0}
+html body .qnav button:disabled{opacity:.45}
+html body .dg .ss{font-size:12.5px}
+/* study pages: practice stays in reach, as in SE3102 */
+html body .cta{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6}
+html body button.cta,html body .cta button{box-shadow:0 0 0 12px var(--bg)}
+/* the scrolled header keeps its buttons where they were */
+html body .tabs .mini>:first-child{margin-inline-end:auto}
+@media (max-width:600px){html body .dhikr button.dh-r b{font-size:.8rem}}
+@media (min-width:700px){
+html body .dhikr:not(:has(.dh-e:empty)){display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px 16px}
+html body .dhikr .dh-t{margin:0;flex:none}
+html body .dhikr ul{flex:1 1 420px;margin:0}
+html body .dhikr .dh-e{flex-basis:100%;margin:0}
+html body .dhikr button.dh-r{flex-direction:row;gap:12px;min-height:46px}
+html body .dhikr button.dh-r b{font-size:.82rem}
+html body .dhikr .dh-heart{left:50%;top:50%}
+html body .hero:has(>.hero-c){justify-content:start;padding-inline:0}
+html body .hero>.hero-c{padding-inline:0}
+html body .key,html body main>p.muted,html body main ol li,html body main ul li,html body .key div{max-width:78ch}
+html body .key{max-width:none}
+html body .pol li,html body .pol p,html body dialog li{max-width:78ch}
+}
+@media (max-width:600px){
+html body .hero{margin-block:8px 10px;gap:8px;padding-block:6px 0}
+html body .hero-c{padding-block:0}
+html body .hero-t p,html body .lead-row p{margin-bottom:0}
+html body .home .sticker{zoom:.8}
+html body .dhikr{margin:4px 0 12px}
+html body .help{padding-block:0}
+}
+@media (max-width:859px){html body .lead-row{margin-bottom:18px}}
+
+/* four-place navigation */
+.pro-nav button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;color:color-mix(in srgb,var(--pk-tx) 72%,var(--bg));font-size:.92rem;font-weight:600;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.pro-nav svg{width:20px;height:20px;flex:none}
+.pro-nav button[aria-current]{color:var(--pk-mark)}
+.pro-nav button:focus-visible{outline:2px solid var(--pk-mark);outline-offset:-3px;border-radius:12px}
+main .exam,ol.tree,.chh,.chs{scroll-margin-top:16px}
+@media (max-width:759px){
+.pro-nav{position:fixed;inset:auto 0 0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);padding:4px 8px calc(4px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid color-mix(in srgb,currentColor 14%,transparent)}
+.pro-nav button{flex-direction:column;gap:2px;min-height:54px;font-size:.78rem}
+.pro-nav svg{width:23px;height:23px}
+body:has(.pro-nav){padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+}
+/* SE3102: chapters come right after the title, tools after the exam */
+@media (max-width:1019px){
+html body .home:has(>.intro){display:flex;flex-direction:column}
+html body .home>.intro{display:contents}
+html body .intro>*{position:relative}
+html body .home .intro>.stats{display:none}
+html body .home>.main-col{order:1;margin-top:14px}
+html body .home .intro>.tools{order:2;margin-top:20px}
+html body .home>.foot{order:3}
+html body .home>.pol,html body .intro>.pol{order:4}
+}
+@media (min-width:760px){.pro-nav{display:flex;gap:clamp(12px,2.4vw,30px);margin-inline:auto}}
+/* leaving a quiz early is possible but never the obvious tap */
+html body .pro-fin{display:flex;justify-content:center;margin:20px 0 4px}
+html body .pro-fin button{flex:none;width:auto;min-height:44px;padding:0 18px;background:none;border:0;box-shadow:none;color:color-mix(in srgb,var(--pk-tx) 78%,var(--bg));font-size:.88rem;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+/* how far through the notes */
+@supports (animation-timeline:scroll()){
+body:has(.cta)::before,body:has(.study .dock)::before{content:"";position:fixed;z-index:50;top:0;inset-inline:0;height:3px;background:var(--pk-mark);transform-origin:0 50%;animation:pro-read linear both;animation-timeline:scroll(root)}
+[dir=rtl] body::before{transform-origin:100% 50%}
+@keyframes pro-read{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+@media (min-width:760px){.narrow .pro-nav{gap:16px}.narrow .pro-nav svg{display:none}.narrow>header{flex-wrap:nowrap}}
+</style><script>window.PRO_COURSE='se3104';
+/* pro layer shared by the three course pages */
+(function(){
+var C=window.PRO_COURSE, d=document.documentElement;
+var get=function(k){try{return localStorage.getItem(k)}catch(e){return null}}, set=function(k,v){try{localStorage.setItem(k,v)}catch(e){}};
+
+/* one language and theme for all courses: write them into this app's own keys before it boots */
+var ADAPT={
+  se3102:function(k,v){set('examprep:'+k,v)},
+  se3104:function(k,v){set('se3104_'+k,JSON.stringify(v))},
+  se4705:function(k,v){var s={};try{s=JSON.parse(get('se4705-v1')||'{}')||{}}catch(e){}s[k]=v;set('se4705-v1',JSON.stringify(s))}
+}[C];
+/* what this course itself has saved, null if the student never chose */
+function stored(k){
+  try{
+    if(C==='se3102')return get('examprep:'+k);
+    if(C==='se3104')return JSON.parse(get('se3104_'+k));
+    return JSON.parse(get('se4705-v1'))[k]||null;
+  }catch(e){return null}
+}
+/* first visit after this update: adopt the choice the student already made here */
+if(!get('swe:lang')){var own=stored('lang');if(own==='ar'||(own==='en'&&C!=='se4705'))set('swe:lang',own);}
+if(!get('swe:theme')&&C!=='se4705'){var ot=stored('theme');if(ot==='dark'||ot==='light')set('swe:theme',ot);}
+var shLang=get('swe:lang'), shTheme=get('swe:theme');
+if(shLang==='ar'||shLang==='en')ADAPT('lang',shLang);
+if(shTheme==='dark'||shTheme==='light'){ADAPT('theme',shTheme);if(d.hasAttribute('data-theme'))d.setAttribute('data-theme',shTheme);}
+var last={lang:null,theme:null};
+new MutationObserver(function(){
+  var l=d.lang==='ar'?'ar':'en', t=d.getAttribute('data-theme');
+  if(last.lang&&last.lang!==l&&stored('lang')===l)set('swe:lang',l);
+  if(last.theme&&t&&last.theme!==t&&stored('theme')===t)set('swe:theme',t);
+  last.lang=l; if(t)last.theme=t;
+}).observe(d,{attributes:true,attributeFilter:['lang','data-theme']});
+document.addEventListener('DOMContentLoaded',function(){last.lang=d.lang==='ar'?'ar':'en';last.theme=d.getAttribute('data-theme')||last.theme;});
+var isAr=function(){return (d.lang||'').indexOf('ar')===0};
+var el=function(tag,cls,text){var x=document.createElement(tag);if(cls)x.className=cls;if(text!=null)x.textContent=text;return x};
+window.PRO={
+  home:function(label){
+    var a=el('a','pro-home');a.href='../';a.setAttribute('aria-label',isAr()?'كل المواد':'All courses');
+    a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+    var s=el('bdi',null,label);s.dir='ltr';a.append(s);return a;
+  },
+  /* four places, always in the same spot: bottom bar on phones, in the header on PC */
+  nav:function(page,go){
+    var old=document.querySelector('.pro-nav');if(old)old.remove();
+    var here={home:'chapters',games:'games',sheet:'sheet',weak:'sheet'}[page];if(!here)return;
+    var head=document.querySelector(C==='se3102'?'#bar':C==='se3104'?'main .top':'main header');if(!head)return;
+    var ar=isAr(), n=el('nav','pro-nav');n.setAttribute('aria-label',ar?'التنقل':'Sections');
+    var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var jump=function(sel){go.home();requestAnimationFrame(function(){requestAnimationFrame(function(){
+      var x=document.querySelector(sel);if(x)x.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});})})};
+    var list=[
+      ['chapters',ar?'الشباتر':'Chapters','<path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/>',function(){jump('ol.tree,.chh,.chs')}],
+      ['exam',ar?'الاختبار':'Exam','<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',function(){jump('.exam')}],
+      ['games',ar?'الألعاب':'Games','<line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5"/>',go.games],
+      ['sheet',ar?'المراجعة':'Review','<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>',go.sheet]];
+    list.forEach(function(x){
+      var b=el('button');b.type='button';b.dataset.p=x[0];b.onclick=x[3];
+      b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+x[2]+'</svg>';
+      b.append(el('span',null,x[1]));n.append(b);
+    });
+    var home=head.firstElementChild;if(home)home.after(n);else head.append(n);
+    mark(here);
+  }
+};
+function mark(p){document.querySelectorAll('.pro-nav button').forEach(function(b){if(b.dataset.p===p)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
+addEventListener('scroll',function(){
+  var e=document.querySelector('.pro-nav')&&document.querySelector('ol.tree,.chaps,.chs')&&document.querySelector('main .exam');if(!e)return;
+  var r=e.getBoundingClientRect();mark(r.top<innerHeight*.45&&r.bottom>60?'exam':'chapters');
+},{passive:true});
+
+/* decorative animations must not take keyboard focus */
+var queued=false;
+new MutationObserver(function(){
+  if(queued)return;queued=true;
+  requestAnimationFrame(function(){queued=false;document.querySelectorAll('.pixels[tabindex="0"],[aria-hidden=true] [tabindex="0"]').forEach(function(x){x.tabIndex=-1})});
+}).observe(d,{childList:true,subtree:true});
+
+if('serviceWorker' in navigator && /(\.github\.io|^localhost|^127\.0\.0\.1)$/.test(location.hostname))
+  addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){})});
+})();
 </script>
 </head><body><main class="wrap" id="app"></main>
 <noscript>This study app needs JavaScript.</noscript>
@@ -1063,7 +1231,7 @@ S¦You want a button to run start when pressed, not immediately. What do you pas
 M¦Which widget is usually the app root?¦أي widget يكون عادة جذر التطبيق؟¦MaterialApp;;Row;;Text;;Slider¦Most widgets require it.¦أغلب الـ widgets تحتاجه.
 M¦Which type is the base of all values?¦ما النوع الأساس لكل القيم؟¦Object;;num;;String;;Widget¦All values are Objects.¦كل القيم Object.
 M¦Where do you set up iOS emulators?¦أين تجهز محاكيات iOS؟¦Xcode;;CodePen;;pubspec.yaml;;Firebase¦Xcode provides the simulators.¦Xcode يوفر المحاكيات.
-M¦Which pair are identifiers vs keywords?¦أي وصف صحيح لـ identifiers؟¦Names defined by developers~أسماء يعرفها المطور;;Words built into Dart~كلمات مبنية في اللغة;;Only numbers~أرقام فقط;;Comments~تعليقات¦Keywords are built in.¦Keywords مبنية في اللغة.
+M¦Which correctly describes identifiers?¦أي وصف صحيح لـ identifiers؟¦Names defined by developers~أسماء يعرفها المطور;;Words built into Dart~كلمات مبنية في اللغة;;Only numbers~أرقام فقط;;Comments~تعليقات¦Keywords are built in.¦Keywords مبنية في اللغة.
 M¦By default a Row takes what size?¦ما حجم Row الافتراضي؟¦All available width, content height~كل العرض وارتفاع المحتوى;;All height, content width~كل الارتفاع وعرض المحتوى;;Whole screen~الشاشة كاملة;;Zero~صفر¦Column is the opposite.¦Column عكسه.
 T¦Named arguments require writing the parameter name.¦المعاملات named تتطلب كتابة الاسم.¦1¦e.g. add(num1: 1, num2: 5).¦مثل add(num1: 1, num2: 5).
 T¦Input validation can check for empty fields.¦التحقق من الإدخال يفحص الحقول الفارغة.¦1¦Also correct formats.¦وأيضاً الصيغ.
@@ -1594,6 +1762,7 @@ function go(v){const same=view.name===v.name;clearInterval(timer);timer=null;key
 function render(){
  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.documentElement.dataset.theme=theme;
  keys=null;$.replaceChildren(top_(),...[VIEWS[view.name]()].flat(3).filter(Boolean));
+ PRO.nav(view.name,{home:()=>{if(view.name!=='home')go({name:'home'})},games:()=>go({name:'games',ch:0}),sheet:()=>go({name:'sheet'})});
 }
 function keepPlace(fn){
   function list(){ return Array.prototype.filter.call(document.querySelectorAll("h1,h2,h3,p,li"),function(e){ return e.getClientRects().length && !e.closest("header,.top,.tabs,.dock,.sticky") && getComputedStyle(e).position!=="sticky"; }); }
@@ -1606,7 +1775,7 @@ function keepPlace(fn){
 }
 const themeLabel=()=>[ic(theme==='dark'?'sun':'moon'),theme==='dark'?t('Light','فاتح'):t('Dark','داكن')];
 function top_(){const wk=(view.name==='quiz'&&view.Q.meta.kind==='weak')||(view.name==='results'&&view.r.meta&&view.r.meta.kind==='weak');
- return D(['study','weak'].includes(view.name)?'top pin':'top',view.name==='home'?h('span',{class:'code',dir:'ltr'},RB.flap('SE3104')):B([ic('back','flip-x'),wk?t('Weak spots','نقاط الضعف'):view.name==='weak'?t('Main menu','القائمة الرئيسية'):view.name==='game'?t('Back to games','رجوع للألعاب'):t('Back to chapters','رجوع للفصول')],()=>go(wk?{name:'weak'}:view.name==='game'?{name:'games',ch:view.ch}:{name:'home'})),
+ return D(['study','weak'].includes(view.name)?'top pin':'top',view.name==='home'?(a=>(a.lastChild.replaceChildren(RB.flap('SE3104')),a.classList.add('code'),a))(PRO.home('SE3104')):B([ic('back','flip-x'),wk?t('Weak spots','نقاط الضعف'):view.name==='weak'?t('Main menu','القائمة الرئيسية'):view.name==='game'?t('Back to games','رجوع للألعاب'):t('Back to chapters','رجوع للشباتر')],()=>go(wk?{name:'weak'}:view.name==='game'?{name:'games',ch:view.ch}:{name:'home'})),
  D('row',B(lang==='ar'?'English':'العربية',()=>{lang=lang==='ar'?'en':'ar';store.set('lang',lang);keepPlace(()=>view.name==='game'&&view.restart?view.restart():render())}),
  B(themeLabel(),()=>{theme=theme==='dark'?'light':'dark';store.set('theme',theme);document.documentElement.dataset.theme=theme;$.querySelector('.top .row>button:last-child').replaceChildren(...themeLabel());if(view.name==='games'||view.name==='home')keepPlace(render)})))}
 
@@ -1666,21 +1835,21 @@ weak(){
    D('row',B(t('Practice these','تدرّب عليها')+' ('+ids.length+')',()=>startQuiz(shuffle(ids.map(i=>byId[i])),{kind:'weak'}),'primary'),
     B(sel.size===ids.length?t('Clear selection','إلغاء التحديد'):t('Select all','تحديد الكل'),()=>{if(sel.size===ids.length)sel.clear();else ids.forEach(i=>sel.add(i));render()}),delSel),
    h('div',{style:'display:grid;gap:12px;margin-top:12px'},ids.map(id=>{const q=byId[id];const box=h('input',{type:'checkbox','aria-label':t('Select question','حدد السؤال'),onchange:e=>{e.target.checked?sel.add(id):sel.delete(id);count()}});box.checked=sel.has(id);
-    return D('card',D('row between',h('label',{class:'row'},box,h('span',{class:'small muted'},t('Chapter ','الفصل ')+q.c+' · '+typeName(q.type))),B(t('Delete','حذف'),()=>drop([id]))),
+    return D('card',D('row between',h('label',{class:'row'},box,h('span',{class:'small muted'},t('Chapter ','الشابتر ')+q.c+' · '+typeName(q.type))),B(t('Delete','حذف'),()=>drop([id]))),
      h('p',{class:'q',dir:'auto'},L(q.q)),q.code&&h('pre',{},q.code),h('p',{class:'small'},t('Correct: ','الصحيح: '),h('bdi',{},L(q.opts[q.a]))),h('p',{class:'small muted',dir:'auto'},L(q.ex)))}))]]},
 home(){
  const b=best(),done=Object.values(b),avg=done.length?Math.round(done.reduce((a,x)=>a+x,0)/done.length):0,w=Object.keys(weak()).filter(i=>byId[i]),sv=saves(),saved=sv.exam||sv.other;
- const sel=h('select',{'aria-label':t('Exam type','نوع الاختبار')},h('option',{value:'mock'},t('Final exam: 30 mixed questions','الاختبار النهائي: 30 سؤالاً مختلطاً')),h('option',{value:'all'},t('All questions','كل الأسئلة')+' ('+ALL.length+')'),CH.map(c=>h('option',{value:c.n},t('All of chapter ','كل أسئلة الفصل ')+c.n)));
+ const sel=h('select',{'aria-label':t('Exam type','نوع الاختبار')},h('option',{value:'mock'},t('Final exam: 30 mixed questions','الاختبار النهائي: 30 سؤالاً مختلطاً')),h('option',{value:'all'},t('All questions','كل الأسئلة')+' ('+ALL.length+')'),CH.map(c=>h('option',{value:c.n},t('All of chapter ','كل أسئلة الشابتر ')+c.n)));
  const link=(icon,title,sub,fn)=>B([ic(icon),h('span',{class:'lt'},h('b',{},title),h('span',{class:'muted'},sub)),ic('fwd','flip-x go')],fn,'line');
  const img=h('img',{src:MEME,alt:'تم القبض عليه بتهمة: شايل هم المذاكرة وما يذاكر',width:374,height:298});
- return[D('hero',
+ return(a=>[a[0],a[3],a[4],a[1],a[2],a[5]])([D('hero',
   D('hero-t',h('h1',{},t('Web and Mobile Engineering','هندسة تطبيقات الويب والجوال')),
    h('p',{class:'muted'},t('Final exam revision, limited to the slides on your exam list.','مراجعة الاختبار النهائي حسب السلايدات المقررة فقط.'))),
-  D('salute',RB.glare(img),h('p',{class:'slogan',dir:'rtl',lang:'ar'},'مع أبو غزيز أنت في الأمان'),
+  D('salute',h('p',{class:'slogan',dir:'rtl',lang:'ar'},'مع أبو غزيز أنت في الأمان'),
    h('a',{class:'help',href:'https://x.com/frezx99_',target:'_blank',rel:'noopener'},
     h('b',{dir:'rtl',lang:'ar'},'إذا واجهت مشكلة تواصل معي'),
     h('span',{class:'at',dir:'ltr'},ic('x'),'@frezx99_'))),
-  D('stats',[[CH.length,'',t('chapters','فصول')],[ALL.length,'',t('questions','سؤال')],[avg,'%',t('average best','متوسط أفضل نتيجة')]].map(x=>h('div',{},h('b',{},RB.count(null,x[0],x[1])),h('span',{class:'muted small'},x[2]))))),
+  D('stats',[[CH.length,'',t('chapters','شباتر')],[ALL.length,'',t('questions','سؤال')],[avg,'%',t('average best','متوسط أفضل نتيجة')]].map(x=>h('div',{},h('b',{},RB.count(null,x[0],x[1])),h('span',{class:'muted small'},x[2]))))),
  D('duo',
   D('exam',h('h2',{},t('Exam','الاختبار')),sel,D('row',B(t('Start exam','ابدأ الاختبار'),()=>{const v=sel.value;const list=v==='mock'?mockList():v==='all'?shuffle(ALL):shuffle([...CH[v-1].q,...CH[v-1].x]);startQuiz(list,{kind:'exam'})},'ink'),
    saved&&B(t('Resume quiz','أكمل الاختبار')+' '+frac(saved.ans.filter(x=>x!==null).length,saved.ids.length),()=>resume(saved),'on'))),
@@ -1688,12 +1857,13 @@ home(){
  D('lines',
   link('weak',t('Weak spots','نقاط الضعف'),w.length?w.length+' '+t('to review','للمراجعة'):t('Questions you miss collect here','الأسئلة التي تخطئ فيها تتجمع هنا'),()=>go({name:'weak'})),
   link('sheet',t('Revision sheet','ورقة المراجعة'),t('Search every key point','ابحث في كل النقاط المهمة'),()=>go({name:'sheet'}))),
- h('h2',{class:'chh'},t('Chapters','الفصول')),
+ h('h2',{class:'chh'},t('Chapters','الشباتر')),
  D('chaps',CH.map(c=>D('chap'+(b[c.n]!=null?' played':''),h('span',{class:'num'},c.n),
   D('chap-t',h('h3',{},L(c.title)),
    D('meta small muted',h('span',{},(c.q.length+c.x.length)+' '+t('questions','سؤال')),h('span',{},b[c.n]!=null?t('Best ','الأفضل ')+b[c.n]+'%':t('Not played yet','لم تجرب بعد')))),
   b[c.n]!=null&&bar(b[c.n]),
-  D('acts',B([ic('study'),t('Study','ادرس')],()=>go({name:'study',ch:c.n,tab:0})),B([ic('practice'),sv['p'+c.n]?t('Resume','أكمل'):t('Practice','تدرّب')],()=>practice(c.n),'soft'),B([ic('games'),t('Games','ألعاب')],()=>go({name:'games',ch:c.n}))))))]},
+  D('acts',B([ic('study'),t('Study','ادرس')],()=>go({name:'study',ch:c.n,tab:0})),B([ic('practice'),sv['p'+c.n]?t('Resume','أكمل'):t('Practice','تدرّب')],()=>practice(c.n),'soft'),B([ic('games'),t('Games','ألعاب')],()=>go({name:'games',ch:c.n})))))),
+ D('salute pro-meme',RB.glare(img))])},
 study(){
  const c=CH[view.ch-1],tab=view.tab;
  const tabs=RB.tabs('study'+c.n+lang,[t('Notes','الشرح'),t('Key terms','المصطلحات'),t('Exam tips','نصائح الاختبار')],tab,i=>{view.tab=i;render()},L(c.title));
@@ -1703,7 +1873,7 @@ study(){
  return[h('h1',{},c.n+'. '+L(c.title)),h('p',{class:'muted'},L(c.overview)),tabs,D('grid-1',h('div',{style:'display:grid;gap:12px;margin-top:12px'},body)),
   B(t("I'm ready · Practice",'جاهز · تدرّب'),()=>practice(c.n),'primary cta')]},
 games(){
- const sel=h('select',{'aria-label':t('Chapter','الفصل'),onchange:e=>{view.ch=+e.target.value;render()}},h('option',{value:0},t('All chapters','كل الفصول')),CH.map(c=>h('option',{value:c.n},c.n+'. '+L(c.title))));sel.value=view.ch;
+ const sel=h('select',{'aria-label':t('Chapter','الشابتر'),onchange:e=>{view.ch=+e.target.value;render()}},h('option',{value:0},t('All chapters','كل الشباتر')),CH.map(c=>h('option',{value:c.n},c.n+'. '+L(c.title))));sel.value=view.ch;
  return[h('h1',{},t('Pick a game','اختر لعبة')),sel,h('div',{class:'modes',style:'margin-top:16px'},MODES.map((m,i)=>B([D('screen',RB.pixels(i),ic(m[0])),h('b',{},t(m[1],m[2])),h('span',{class:'small muted'},t(m[3],m[4]))],()=>startGame(m[0],view.ch),'mode cab')))]},
 quiz:quizView,results:resultsView,game:()=>view.node
 };
@@ -1738,11 +1908,11 @@ function quizView(){
  return[D('row between',h('span',{class:'pill'},t('Question ','سؤال ')+frac(Q.i+1,n)),D('row',h('span',{class:'pill'},RB.count('qpts',Q.points),' ',t('points','نقطة')),Q.streak>1&&h('span',{class:'pill'},t('Streak ','متتالية ')+Q.streak))),
   h('div',{style:'margin:8px 0 4px'},bar(answered/n*100)),
   D('qnav',B(t('Previous','السابق'),()=>move(-1),'',{disabled:Q.i===0}),B(answered===n?t('See results','عرض النتيجة'):t('Next','التالي'),next,'primary',{disabled:a===null&&answered===n-1})),
-  D('card',h('span',{class:'small muted'},typeName(q.type)+' · '+t('Chapter ','الفصل ')+q.c),h('p',{class:'q',dir:'auto'},L(q.q)),q.code&&h('pre',{},q.code),
+  D('card',h('span',{class:'small muted'},typeName(q.type)+' · '+t('Chapter ','الشابتر ')+q.c),h('p',{class:'q',dir:'auto'},L(q.q)),q.code&&h('pre',{},q.code),
    q.opts.map((o,k)=>h('button',{type:'button',class:'opt'+(a!==null&&k===q.a?' ok':a===k?' no':''),disabled:a!==null,onclick:()=>pick(k)},h('b',{},q.type==='T'?'TF'[k]:'ABCD'[k]),h('span',{dir:'auto'},L(o)),a!==null&&k===q.a?RB.mark(true,24):a===k&&RB.mark(false,24))),
    a!==null&&D('fb '+(a===q.a?'ok':'no'),verdict(a===q.a),a!==q.a&&h('p',{},t('Right answer: ','الإجابة الصحيحة: '),h('bdi',{},L(q.opts[q.a]))),h('p',{dir:'auto'},L(q.ex)))),
-  answered<n&&h('div',{class:'row',style:'margin-top:12px;justify-content:center'},fin),
-  QMAP(Q.list.map((x,j)=>Q.ans[j]==null?null:Q.ans[j]===x.a),Q.i,j=>{Q.i=j;save(Q);render();scrollTo(0,0)})]}
+  QMAP(Q.list.map((x,j)=>Q.ans[j]==null?null:Q.ans[j]===x.a),Q.i,j=>{Q.i=j;save(Q);render();scrollTo(0,0)}),
+  answered>0&&answered<n&&h('div',{class:'pro-fin'},fin)]}
 const L2=x=>x;
 const typeName=x=>x==='T'?t('True or false','صح أو خطأ'):x==='S'?t('Scenario / spot the mistake','موقف / اكتشف الخطأ'):t('Multiple choice','اختيار من متعدد');
 
@@ -1756,13 +1926,13 @@ function resultsView(){
  setTimeout(()=>arc.setAttribute('stroke-dashoffset',C*(1-pct/100)),30);
  if(pct>=80&&!view.fired){view.fired=true;RB.confetti()}
  const grade=pct>=85?t('Exam ready','جاهز للاختبار'):pct>=70?t('Almost there','قربت'):pct>=50?t('Keep going','واصل'):t('Time to study','وقت المذاكرة');
- const m=r.meta,ch=m.ch;
+ const m=r.meta,ch=m.ch,nx=m.kind==='practice'&&CH[ch],on=nx&&pct>=60,nxb=()=>B(t('Next: chapter ','الشابتر التالي: ')+nx.n,()=>go({name:'study',ch:nx.n,tab:0}),on?'primary':'');
  return[D('card center',s,h('h1',{},grade),h('p',{},r.note||t(`${r.right} of ${r.total} correct`,`${r.right} من ${r.total} صحيحة`)),r.points!=null&&h('p',{class:'muted'},r.points+' '+t('points','نقطة')+(r.streak!=null?' · '+t('best streak ','أطول سلسلة ')+r.streak:'')),
   h('div',{class:'row',style:'justify-content:center'},
-   B(t('Try again','أعد المحاولة'),()=>m.kind==='game'?startGame(m.mode,ch):startQuiz(r.list,m),'primary'),
+   nx&&on&&nxb(),B(t('Try again','أعد المحاولة'),()=>m.kind==='game'?startGame(m.mode,ch):startQuiz(r.list,m),on?'':'primary'),nx&&!on&&nxb(),
    m.kind!=='game'&&r.miss.length>0&&B(t('Retry missed only','أعد الأخطاء فقط'),()=>startQuiz(r.miss.map(x=>x.src),{kind:'weak'})),
    m.kind==='game'&&B(t('Other games','ألعاب أخرى'),()=>go({name:'games',ch})),
-   ch>0&&B(t('Study chapter','ذاكر الفصل'),()=>go({name:'study',ch,tab:0})))),
+   ch>0&&B(t('Study chapter','ذاكر الشابتر'),()=>go({name:'study',ch,tab:0})))),
   r.miss.length>0&&h('h2',{},t('Missed','الأخطاء')+' ('+r.miss.length+')'),
   h('div',{style:'display:grid;gap:12px'},r.miss.map(x=>D('card',h('p',{dir:'auto'},h('b',{},L(x.q))),x.src&&x.src.code&&h('pre',{},x.src.code),(x.mine||m.kind!=='game')&&h('p',{class:'small'},t('Your answer: ','إجابتك: '),h('bdi',{},x.mine?L(x.mine):t('not answered','بلا إجابة'))),h('p',{class:'small'},t('Correct: ','الصحيح: '),h('bdi',{},L(x.right))),x.ex&&h('p',{class:'small muted'},L(x.ex)))))]}
 
@@ -1847,7 +2017,7 @@ sort(S,cs){const list=[];cs.forEach(c=>{const items=c.sort.flatMap((g,gi)=>g.ite
  const show=()=>{if(i>=items.length)return S.end(items.length);const it=items[i];let locked=false;const fb=D('');
   const btns=it.c.sort.map((g,gi)=>B(L(g.name),()=>{if(locked)return;locked=true;const ok=gi===it.gi;S.hit(ok,{q:it.v,mine:g.name,right:it.c.sort[it.gi].name});btns[it.gi].classList.add('ok-b');if(!ok)btns[gi].classList.add('no-b');
    const nx=B(t('Next','التالي'),()=>{i++;show()},'primary gnext');fb.append(D('fb '+(ok?'ok':'no'),verdict(ok),!ok&&h('p',{},t('Right answer: ','الإجابة الصحيحة: '),h('bdi',{},L(it.c.sort[it.gi].name))),nx));nx.focus()}));
-  S.stage.replaceChildren(h('p',{class:'pill'},frac(i+1,items.length)+' · '+t('Chapter ','الفصل ')+it.c.n),D('card center',h('p',{class:'q',dir:'auto'},L(it.v))),h('div',{class:'cols',style:'margin-top:12px'},btns),fb)};show()},
+  S.stage.replaceChildren(h('p',{class:'pill'},frac(i+1,items.length)+' · '+t('Chapter ','الشابتر ')+it.c.n),D('card center',h('p',{class:'q',dir:'auto'},L(it.v))),h('div',{class:'cols',style:'margin-top:12px'},btns),fb)};show()},
 order(S,cs){const sets=shuffle(cs.flatMap(c=>c.order)).slice(0,4);let i=0;
  const show=()=>{if(i>=sets.length)return S.end(S.total);const set=sets[i];let pos=0;const missed=new Set();
   const slots=set.steps.map((_,k)=>D('slot',(k+1)+'. '));const fb=D('');
