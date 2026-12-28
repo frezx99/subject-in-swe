@@ -593,7 +593,10 @@ window.QMAP=function(states,current,go){
   return box;
 };
 </script>
-<style>.sticker img{transition:transform .25s ease}@media (hover:hover){.sticker img:hover{transform:scale(1.06)}}</style><style>:root{--dh-s:#c8e64c;--dh-on:#1c1f1a;--dh-a:#5a6e0c}:root[data-theme=dark]{--dh-s:#d4f25a;--dh-on:#1c1f1a;--dh-a:#d4f25a}</style></head>
+<style>.sticker img{transition:transform .25s ease}@media (hover:hover){.sticker img:hover{transform:scale(1.06)}}</style><style>:root{--dh-s:#c8e64c;--dh-on:#1c1f1a;--dh-a:#5a6e0c}:root[data-theme=dark]{--dh-s:#d4f25a;--dh-on:#1c1f1a;--dh-a:#d4f25a}</style><style>/* phone: Previous/Next pinned at the bottom, within thumb reach */
+@media not all and (min-width:700px) and (min-height:501px){.quiz>.dock.qnav:not([hidden]){position:fixed;top:auto;bottom:0;left:0;right:0;z-index:30;margin:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid color-mix(in srgb,currentColor 14%,transparent)}.quiz:has(>.dock.qnav){padding-bottom:calc(92px + env(safe-area-inset-bottom))}.quiz .fb{scroll-margin-bottom:96px}}
+</style>
+</head>
 <body>
 <div class="wrap">
   <header class="bar" id="bar"></header>
