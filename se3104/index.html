@@ -441,9 +441,6 @@ html body .home>.foot{order:3}
 html body .home>.pol,html body .intro>.pol{order:4}
 }
 @media (min-width:760px){.pro-nav{display:flex;gap:clamp(12px,2.4vw,30px);margin-inline:auto}}
-/* leaving a quiz early is possible but never the obvious tap */
-html body .pro-fin{display:flex;justify-content:center;margin:20px 0 4px}
-html body .pro-fin button{flex:none;width:auto;min-height:44px;padding:0 18px;background:none;border:0;box-shadow:none;color:color-mix(in srgb,var(--pk-tx) 78%,var(--bg));font-size:.88rem;font-weight:500;text-decoration:underline;text-underline-offset:4px}
 /* how far through the notes */
 @supports (animation-timeline:scroll()){
 body:has(.cta)::before,body:has(.study .dock)::before{content:"";position:fixed;z-index:50;top:0;inset-inline:0;height:3px;background:var(--pk-mark);transform-origin:0 50%;animation:pro-read linear both;animation-timeline:scroll(root)}
@@ -482,14 +479,6 @@ html body li.cmp:has(>div:nth-child(3)) .ar2{margin:0;padding-block:0 12px}
 html body li.cmp:has(>div:nth-child(3)) span:last-child{grid-row:1/3;align-self:center}
 /* dhikr reset stays small */
 html body .dhikr button.dh-again{min-height:32px;padding:4px 10px;margin-top:4px;background:none;font-size:.8rem;font-weight:500;opacity:.8;text-decoration:underline;text-underline-offset:4px}
-/* quick 5 */
-.pro-quick{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;width:100%;min-height:56px;margin:10px 0 6px;padding:10px 18px;border-radius:14px;background:var(--pk-ac);color:var(--pk-on);-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .12s}
-.pro-quick b{font-size:1.08rem;font-weight:700}.pro-quick span{font-size:.86rem}
-.pro-quick:active{transform:scale(.98)}
-.pro-quick:focus-visible{outline:3px solid var(--pk-mark);outline-offset:3px}
-html body .acts .pro-quick,html body .row .pro-quick{justify-content:center;margin:0;flex:1 1 100%}
-@media (min-width:760px){html body main>.pro-quick{max-width:520px}}
-@media (prefers-reduced-motion:reduce){.pro-quick{transition:none}}
 /* pinned practice bar on phones: nothing shows through under it */
 @media (max-width:759px){
 html body button.cta,html body .cta:not(button),html body .study .dock:not([hidden]){position:fixed;z-index:30;bottom:calc(10px + env(safe-area-inset-bottom));inset-inline:16px;width:auto;margin:0;padding-block:0;background:none}
@@ -500,6 +489,17 @@ body:has(.cta),body:has(.study .dock){padding-bottom:calc(84px + env(safe-area-i
 /* both names keep one height, and each language starts on the same line */
 html body li.cmp:has(>div:nth-child(2):last-child){grid-template-rows:auto auto auto;gap:0 1px}
 html body li.cmp:has(>div:nth-child(2):last-child)>div{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}
+
+/* Finish sits at the end of the counter row */
+html body .pro-end{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;margin-inline-start:auto;min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--pk-mark) 60%,transparent);color:var(--pk-tx);font-size:.95rem;font-weight:600;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html body .pro-end:active{background:color-mix(in srgb,var(--pk-mark) 18%,transparent)}
+html body .pro-end:focus-visible{outline:3px solid var(--pk-mark);outline-offset:2px}
+html body :has(>.pro-end){align-items:center}
+html body .pro-ask{text-align:start}
+html body .pro-ask h2{font-size:1.25rem;margin:0 0 6px}
+html body .pro-ask p{margin:0 0 18px;font-size:1rem;line-height:1.7;opacity:.85}
+html body .pro-ask .pro-no{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;min-height:52px;line-height:52px;margin-top:8px;text-align:center;font-weight:600;border-radius:14px;border:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+html body .pro-ask .pro-no:focus-visible{outline:3px solid var(--pk-mark);outline-offset:2px}
 </style><script>window.PRO_COURSE='se3104';
 /* pro layer shared by the three course pages */
 (function(){
@@ -565,26 +565,26 @@ window.PRO={
     mark(here);
   }
 };
-/* Quick 5: five questions, moves on by itself after a right answer, waits on a wrong one */
-var quick=false, armedAt=null;
-PRO.quick=function(on){quick=on};
-PRO.isQuick=function(){return quick};
-PRO.quickBtn=function(fn,again){
-  var ar=isAr(), b=el('button','pro-quick');b.type='button';b.onclick=function(){quick=true;fn()};
-  b.append(el('b',null,again?(ar?'5 غيرها':'5 more'):(ar?'5 أسئلة على السريع':'Quick 5')));
-  if(!again)b.append(el('span',null,ar?'أقل من دقيقتين، وينتقل لحاله':'Under two minutes, moves on by itself'));
+/* leave a quiz early: says how many are answered, then opens the result */
+PRO.end=function(cls,done,total,finish){
+  var ar=isAr(), b=el('button',(cls?cls+' ':'')+'pro-end',ar?'إنهاء':'Finish');b.type='button';
+  b.setAttribute('aria-label',ar?'إنهاء وعرض النتيجة':'Finish and see the result');
+  b.onclick=function(){
+    var g=el('dialog','pk pro-ask');g.dir=ar?'rtl':'ltr';
+    var h=el('h2',null,ar?'تنهي وتشوف نتيجتك؟':'Finish and see your result?');h.id='pro-ask-t';g.setAttribute('aria-labelledby',h.id);
+    var left=total-done, p=el('p',null,ar?'جاوبت '+done+' من '+total+'. الباقي ينحسب غلط.':'You answered '+done+' of '+total+'. The rest count as wrong.');
+    var close=function(){removeEventListener('popstate',close);if(g.open)g.close();g.remove()};
+    var yes=el('button','pk-go',ar?'عرض النتيجة':'See result'), no=el('button','pro-no',ar?'كمّل الأسئلة':'Keep going');
+    yes.type=no.type='button';yes.onclick=function(){close();finish()};no.onclick=close;
+    g.append(h,p,yes,no);
+    g.addEventListener('keydown',function(e){e.stopPropagation()});
+    g.addEventListener('click',function(e){if(e.target===g)close()});
+    g.addEventListener('close',function(){g.remove()});
+    addEventListener('popstate',close);
+    document.body.append(g);g.showModal();
+  };
   return b;
 };
-new MutationObserver(function(){
-  if(!quick)return;
-  var ok=document.querySelector('main .fb.ok');
-  if(!ok||ok===armedAt)return;armedAt=ok;
-  setTimeout(function(){
-    if(!quick||!ok.isConnected||document.querySelector('dialog[open]'))return;
-    var bar=document.querySelector('main .qnav'), next=bar&&bar.querySelectorAll('button')[1];
-    if(next&&!next.disabled)next.click();
-  },1300);
-}).observe(d,{childList:true,subtree:true});
 function mark(p){document.querySelectorAll('.pro-nav button').forEach(function(b){if(b.dataset.p===p)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
 addEventListener('scroll',function(){
   var e=document.querySelector('.pro-nav')&&document.querySelector('ol.tree,.chaps,.chs')&&document.querySelector('main .exam');if(!e)return;
@@ -1910,7 +1910,7 @@ home(){
  const sel=h('select',{'aria-label':t('Exam type','نوع الاختبار')},h('option',{value:'mock'},t('Final exam: 30 mixed questions','الاختبار النهائي: 30 سؤالاً مختلطاً')),h('option',{value:'all'},t('All questions','كل الأسئلة')+' ('+ALL.length+')'),CH.map(c=>h('option',{value:c.n},t('All of chapter ','كل أسئلة الشابتر ')+c.n)));
  const link=(icon,title,sub,fn)=>B([ic(icon),h('span',{class:'lt'},h('b',{},title),h('span',{class:'muted'},sub)),ic('fwd','flip-x go')],fn,'line');
  const img=h('img',{src:MEME,alt:'تم القبض عليه بتهمة: شايل هم المذاكرة وما يذاكر',width:374,height:298});
- PRO.quick(false);return(a=>[a[0],PRO.quickBtn(quick5),a[3],a[4],a[1],a[2]])([D('hero',
+ return(a=>[a[0],a[3],a[4],a[1],a[2]])([D('hero',
   D('hero-t',h('h1',{},t('Web and Mobile Engineering','هندسة تطبيقات الويب والجوال')),
    h('p',{class:'muted'},t('Final exam revision, limited to the slides on your exam list.','مراجعة الاختبار النهائي حسب السلايدات المقررة فقط.'))),
   D('salute',RB.glare(img),h('p',{class:'slogan',dir:'rtl',lang:'ar'},'مع أبو غزيز أنت في الأمان'),
@@ -1952,8 +1952,7 @@ function practice(n){const s=saves()['p'+n],c=CH[n-1],open=s&&s.ans.some(x=>x!==
   resume:()=>resume(s),start:k=>startQuiz(k===c.q.length?c.q:shuffle(k<c.q.length?c.q:[...c.q,...c.x]).slice(0,k),meta)})}
 function startQuiz(list,meta){const Q={list,meta,i:0,ans:list.map(()=>null),streak:0,bestStreak:0,points:0};save(Q);go({name:'quiz',Q})}
 /* one saved quiz per chapter, one exam, one other: starting one never wipes the rest */
-const quick5=()=>startQuiz(shuffle(ALL).slice(0,5),{kind:'quick'});
-const slot=m=>m.kind==='quick'?'quick':m.kind==='practice'?'p'+m.ch:m.kind==='exam'?'exam':'other';
+const slot=m=>m.kind==='practice'?'p'+m.ch:m.kind==='exam'?'exam':'other';
 function saves(){let s=store.get('quiz',null);if(!s)return{};if(s.ids)s={[slot(s.meta)]:s};for(const k in s)if(!s[k]||!s[k].ids.every(i=>byId[i]))delete s[k];return s}
 const drop=m=>{const s=saves();delete s[slot(m)];store.set('quiz',s)};
 const frac=(a,b)=>'\u2066'+a+' / '+b+'\u2069';
@@ -1973,14 +1972,13 @@ function quizView(){
  keys=e=>{const k=e.key.toLowerCase();let i='1234'.indexOf(k);if(i<0)i='abcd'.indexOf(k);if(q.type==='T'){if(k==='t')i=0;if(k==='f')i=1}
   if(k.length===1&&i>=0)pick(i);else if(k==='enter'&&a!==null&&e.target.tagName!=='BUTTON')next();else if(k==='arrowright')move(rtl?-1:1);else if(k==='arrowleft')move(rtl?1:-1)};
  const fin=B(t('Finish now','إنهاء الآن'),()=>{if(arm)return finish();arm=true;fin.textContent=t('Tap again to finish','اضغط مرة ثانية للإنهاء')});arm=false;
- return[D('row between',h('span',{class:'pill'},t('Question ','سؤال ')+frac(Q.i+1,n)),D('row',h('span',{class:'pill'},RB.count('qpts',Q.points),' ',t('points','نقطة')),Q.streak>1&&h('span',{class:'pill'},t('Streak ','متتالية ')+Q.streak))),
+ return[D('row between',h('span',{class:'pill'},t('Question ','سؤال ')+frac(Q.i+1,n)),D('row',h('span',{class:'pill'},RB.count('qpts',Q.points),' ',t('points','نقطة')),Q.streak>1&&h('span',{class:'pill'},t('Streak ','متتالية ')+Q.streak),answered<n&&PRO.end('',answered,n,finish))),
   h('div',{style:'margin:8px 0 4px'},bar(answered/n*100)),
   D('qnav',B(t('Previous','السابق'),()=>move(-1),'',{disabled:Q.i===0}),B(answered===n?t('See results','عرض النتيجة'):t('Next','التالي'),next,'primary',{disabled:a===null&&answered===n-1})),
   D('card',h('span',{class:'small muted'},typeName(q.type)+' · '+t('Chapter ','الشابتر ')+q.c),h('p',{class:'q',dir:'auto'},L(q.q)),q.code&&h('pre',{},q.code),
    q.opts.map((o,k)=>h('button',{type:'button',class:'opt'+(a!==null&&k===q.a?' ok':a===k?' no':''),disabled:a!==null,onclick:()=>pick(k)},h('b',{},q.type==='T'?'TF'[k]:'ABCD'[k]),h('span',{dir:'auto'},L(o)),a!==null&&k===q.a?RB.mark(true,24):a===k&&RB.mark(false,24))),
    a!==null&&D('fb '+(a===q.a?'ok':'no'),verdict(a===q.a),a!==q.a&&h('p',{},t('Right answer: ','الإجابة الصحيحة: '),h('bdi',{},L(q.opts[q.a]))),h('p',{dir:'auto'},L(q.ex)))),
-  QMAP(Q.list.map((x,j)=>Q.ans[j]==null?null:Q.ans[j]===x.a),Q.i,j=>{Q.i=j;save(Q);render();scrollTo(0,0)}),
-  answered>0&&answered<n&&h('div',{class:'pro-fin'},fin)]}
+  QMAP(Q.list.map((x,j)=>Q.ans[j]==null?null:Q.ans[j]===x.a),Q.i,j=>{Q.i=j;save(Q);render();scrollTo(0,0)})]}
 const L2=x=>x;
 const typeName=x=>x==='T'?t('True or false','صح أو خطأ'):x==='S'?t('Scenario / spot the mistake','موقف / اكتشف الخطأ'):t('Multiple choice','اختيار من متعدد');
 
@@ -1997,8 +1995,8 @@ function resultsView(){
  const m=r.meta,ch=m.ch,nx=m.kind==='practice'&&CH[ch],on=nx&&pct>=60,nxb=()=>B(t('Next: chapter ','الشابتر التالي: ')+nx.n,()=>go({name:'study',ch:nx.n,tab:0}),on?'primary':'');
  return[D('card center',s,h('h1',{},grade),h('p',{},r.note||t(`${r.right} of ${r.total} correct`,`${r.right} من ${r.total} صحيحة`)),r.points!=null&&h('p',{class:'muted'},r.points+' '+t('points','نقطة')+(r.streak!=null?' · '+t('best streak ','أطول سلسلة ')+r.streak:'')),
   h('div',{class:'row',style:'justify-content:center'},
-   m.kind==='quick'&&PRO.quickBtn(quick5,true),nx&&on&&nxb(),m.kind!=='quick'&&B(t('Try again','أعد المحاولة'),()=>m.kind==='game'?startGame(m.mode,ch):startQuiz(r.list,m),on?'':'primary'),nx&&!on&&nxb(),
-   m.kind!=='game'&&r.miss.length>0&&B(t('Retry missed only','أعد الأخطاء فقط'),()=>(PRO.quick(false),startQuiz(r.miss.map(x=>x.src),{kind:'weak'}))),
+   nx&&on&&nxb(),B(t('Try again','أعد المحاولة'),()=>m.kind==='game'?startGame(m.mode,ch):startQuiz(r.list,m),on?'':'primary'),nx&&!on&&nxb(),
+   m.kind!=='game'&&r.miss.length>0&&B(t('Retry missed only','أعد الأخطاء فقط'),()=>startQuiz(r.miss.map(x=>x.src),{kind:'weak'})),
    m.kind==='game'&&B(t('Other games','ألعاب أخرى'),()=>go({name:'games',ch})),
    ch>0&&B(t('Study chapter','ذاكر الشابتر'),()=>go({name:'study',ch,tab:0})))),
   r.miss.length>0&&h('h2',{},t('Missed','الأخطاء')+' ('+r.miss.length+')'),
