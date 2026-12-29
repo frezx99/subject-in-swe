@@ -3019,5 +3019,6 @@ w.onopen=()=>{fresh=false};w.onmessage=e=>window.showOnline(e.data);
 w.onclose=()=>{if(ws!==w)return;ws=null;box.hidden=true;timer=setTimeout(open,15000)}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)return open();clearTimeout(timer);if(ws){const w=ws;ws=null;w.close()}});
 open()})();</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "929dfeb85dad42938f2da3d2c1ff8221"}'></script>
 </body>
 </html>
