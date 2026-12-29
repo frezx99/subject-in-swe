@@ -848,6 +848,22 @@ html[lang=ar]:root:root #lesson :is(ol.wh,.tw) .fx{text-align:right}html[lang=ar
 @media(min-width:1100px) and (min-height:600px){html[lang=en]:root:root nav.tabs a{font-size:17.5px;line-height:1.32;min-height:52px;padding-block:3px}html[lang=en]:root:root nav.tabs a .lg>.ar{font-size:16px;line-height:1.4}}
 :root:root #home details a{display:inline-flex;align-items:center;min-height:44px;padding-inline:4px}
 @media(min-width:760px){:root:root #home details :is(p,li){max-width:none;padding-inline-end:max(0px,calc(100% - 26em))}html[lang=en]:root:root #home details :is(p,li){padding-inline-end:max(0px,calc(100% - 24em))}}
+
+/* how many questions: ready numbers, and a field for any other number (React Aria NumberField: minus, field, plus) */
+.cp{margin:0 0 22px;max-width:460px}.cp .mx-pick{margin:8px 0 0}
+:root:root .cp .many{margin:0}
+:root:root .nf-l{display:block;margin:18px 0 8px;color:var(--mute);font-size:19px;line-height:1.6}
+.nf{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:stretch;border-radius:var(--rb);background:var(--sf);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 45%,transparent)}
+.nf.on,.nf:focus-within{box-shadow:inset 0 0 0 2.5px var(--ac)}
+:root:root .nf input{width:100%;min-width:0;height:60px;margin:0;padding:0 6px;border:0;border-radius:0!important;background:none;color:var(--ink);font:700 26px/1 EBG,Georgia,serif;text-align:center;font-variant-numeric:lining-nums tabular-nums;direction:ltr;box-shadow:none;outline:0}
+:root:root .nf button{min-width:0;min-height:60px;padding:0;border:0!important;border-radius:var(--rb)!important;background:none!important;color:var(--act)!important;display:grid;place-items:center}
+:root:root .nf button:disabled{opacity:.35}:root:root .nf svg{width:26px;height:26px}
+:root:root .nf-m{margin:8px 0 0;color:var(--act);min-height:0}.nf-m:empty{display:none}
+:root:root .again{margin:14px 0 0;min-height:52px}
+:root:root .mx .cp h3{margin-top:0}:root:root .mx .cp{margin-top:26px}
+.pager button *{pointer-events:none}
+@media(min-width:1100px) and (min-height:600px){:root:root .qbar.pager.one button,:root:root .qbar.pager.one button:last-child{flex:0 1 460px;margin-inline:0 auto}}
+:root:root #view .cp{margin-top:22px}:root:root button.wk{width:100%;max-width:460px;min-height:60px;margin-bottom:14px}button.wk *{pointer-events:none}
 </style></head><body>
 <!-- React Bits (c) David Haz, MIT + Commons Clause. Preact (MIT), Motion (MIT), canvas-confetti (ISC), GSAP (standard license), Tabler icons (MIT), Phosphor Icons (MIT), React Bits ChapterRail. Icons: Pixel free icons by Streamline (https://streamlinehq.com), CC BY 4.0, recoloured -->
 <header><div class="wrap">
@@ -1583,19 +1599,45 @@ build();
 function load(k,d){try{return JSON.parse(get(k))||d}catch(e){return d}}
 var weak=load('weak2',{}),best=load('best3',{}),run=load('run3',null),held=load('runs',{});
 var CC=CH[0];
-var SETS={all:['كل أسئلة الشابتر','All chapter questions','30 سؤال','30 questions'],core:['تدريب الشابتر','Chapter practice','20 سؤال','20 questions'],extra:['10 أسئلة إضافية','10 more questions','لما تبي تزيد','When you want more'],exam:['اختبار تجريبي','Mock exam','30 سؤال من كل الشباتر','30 questions from all chapters'],weak:['نقاط الضعف','Weak spots','',''],pick:['اختبر نفسك: أي طريقة؟','Pick the method','',''],retry:['إعادة الأخطاء','Missed only','','']};
-var cnt=+get('cnt')||30;if([10,20,30].indexOf(cnt)<0)cnt=30;
+var SETS={all:['كل أسئلة الشابتر','All chapter questions','30 سؤال','30 questions'],core:['تدريب الشابتر','Chapter practice','20 سؤال','20 questions'],extra:['10 أسئلة إضافية','10 more questions','لما تبي تزيد','When you want more'],exam:['اختبار تجريبي','Mock exam','من كل الشباتر، وأنت تختار كم سؤال','From all chapters, you choose how many'],weak:['نقاط الضعف','Weak spots','',''],pick:['اختبر نفسك: أي طريقة؟','Pick the method','',''],retry:['إعادة الأخطاء','Missed only','','']};
+/* how many questions: ready numbers, or any number typed. Chapter, mock exam, pick-the-method and weak spots each keep their own */
+var cnts=load('cnts',{});if(!cnts.all&&+get('cnt'))cnts.all=+get('cnt');
+var DEF={all:30,exam:30,pick:1e3,weak:1e3},READY={all:[10,20,30],exam:[10,20,30,50],pick:[10,20,30],weak:[5,10,20]};
+function pool(k){return k==='all'?30:k==='exam'?30*CH.length:k==='pick'?QS.length-CH[0].pb:Object.keys(weak).filter(function(i){return QS[i]}).length}
+function count(k){var m=pool(k),n=Math.floor(+cnts[k])||DEF[k];return Math.max(1,Math.min(m,n))}
+function setCount(k,n){cnts[k]=n>=pool(k)&&(k==='pick'||k==='weak')?1e3:n;put('cnts',JSON.stringify(cnts))}
+function qn(n){var r=n%100;return t(n===1?'سؤال واحد':n===2?'سؤالين':M(n)+(r>2&&r<11?' أسئلة':' سؤال'),M(n)+(n===1?' question':' questions'))}
+function qnAr(n){var r=n%100;return n===1?'سؤال واحد':n===2?'سؤالين':'<bdi>'+n+'</bdi>'+(r>2&&r<11?' أسئلة':' سؤال')}
+/* behaviour of React Aria's NumberField: minus, field, plus; the value snaps into range when the field is left; Arabic digits are accepted */
+function countPick(o){var box=el('div','cp'),g=el('div','mx-pick'),v=o.value,list=o.ready.filter(function(n){return n<o.max});list.push(o.max);if(list.length>4)list.splice(3,list.length-4);
+if(o.ready.indexOf(o.max)<0&&o.ready.length>3)list=o.ready.filter(function(n){return n<=o.max});
+g.style.gridTemplateColumns='repeat('+list.length+',minmax(0,1fr))';g.setAttribute('role','group');g.setAttribute('aria-label','كم سؤال؟ How many questions?');
+var f=el('div','nf'),i=el('input'),id='nf'+(countPick.n=(countPick.n||0)+1),msg=el('p','nf-m'),lab=el('label','nf-l',t('أو اكتب الرقم اللي تبيه، من <bdi>1</bdi> إلى <bdi>'+o.max+'</bdi>','Or type any number from 1 to '+o.max));
+i.id=id;lab.htmlFor=id;i.type='text';i.inputMode='numeric';i.autocomplete='off';i.maxLength=4;i.enterKeyHint='done';msg.setAttribute('aria-live','polite');
+function paint(typing){list.forEach(function(n,k){g.children[k].setAttribute('aria-pressed',n===v)});f.classList.toggle('on',list.indexOf(v)<0);if(!typing)i.value=v;dn.disabled=v<=1;up.disabled=v>=o.max}
+function set(n,typing){n=Math.max(1,Math.min(o.max,n));msg.innerHTML='';if(n!==v){v=n;o.set(v)}paint(typing)}
+function read(){return parseInt(i.value.replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(c){return c.charCodeAt(0)-1776}).replace(/\D/g,''),10)}
+function over(){msg.innerHTML=t('أكثر شي '+qnAr(o.max),'The most is '+o.max)}
+function step(d,ar,en,ic){var b=btn(ic,function(){set(v+d)},'nf-b');b.setAttribute('aria-label',ar+' '+en);return b}
+var dn=step(-1,'أقل','One less',ICONS.less),up=step(1,'أكثر','One more',ICONS.more);
+i.oninput=function(){var n=read();if(n>=1)set(n,true);if(n>o.max)over()};
+i.onfocus=function(){i.select()};
+i.onblur=function(){var n=read(),big=n>o.max;set(n>=1?n:v);if(big)over()};
+i.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();i.blur()}else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();set(v+(e.key==='ArrowUp'?1:-1))}};
+list.forEach(function(n){g.appendChild(btn('<bdi>'+n+'</bdi>',function(){set(n)}))});f.append(dn,i,up);
+box.append(el(o.h?'h3':'p',o.h?'':'many',t('كم سؤال تبي؟','How many questions?')),g,lab,f,msg);paint();return box}
+window.COUNTPICK=countPick;
 function kc(k){var m=/^(all|pick)-(\d+)/.exec(k);return m?+m[2]:0}
 function setOf(k){return SETS[k.split('-')[0]]}
 function chOf(n){return CH.filter(function(c){return c.ch===n})[0]}
 function range(a,b){var r=[];for(var i=a;i<b;i++)r.push(i);return r}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,x=a[i];a[i]=a[j];a[j]=x}return a}
 function idsFor(k){var p=k.split('-'),c=p[1]&&chOf(+p[1]);
-if(p[0]==='pick')return c?range(c.pb,c.pb+c.pick.length):shuffle(range(CH[0].pb,QS.length));
-if(p[0]==='all'){var full=range(c.base,c.base+30);return cnt<30?shuffle(full).slice(0,cnt).sort(function(a,b){return a-b}):full}
+if(p[0]==='pick')return c?range(c.pb,c.pb+c.pick.length):shuffle(range(CH[0].pb,QS.length)).slice(0,count('pick'));
+if(p[0]==='all'){var full=range(c.base,c.base+30),cnt=count('all');return cnt<30?shuffle(full).slice(0,cnt).sort(function(a,b){return a-b}):full}
 if(p[0]==='core')return range(c.base,c.base+20);if(p[0]==='extra')return range(c.base+20,c.base+30);
-if(k==='exam'){var all=[];CH.forEach(function(c){all=all.concat(shuffle(range(c.base,c.base+30)).slice(0,30/CH.length))});return shuffle(all)}
-return Object.keys(weak).map(Number).filter(function(i){return QS[i]})}
+if(k==='exam'){var all=[],n=count('exam'),each=Math.floor(n/CH.length),plus=shuffle(range(0,CH.length)).slice(0,n%CH.length);CH.forEach(function(c,i){all=all.concat(shuffle(range(c.base,c.base+30)).slice(0,each+(plus.indexOf(i)<0?0:1)))});return shuffle(all)}
+return Object.keys(weak).map(Number).filter(function(i){return QS[i]}).slice(0,count('weak'))}
 function el(tag,cls,html){var n=document.createElement(tag);if(cls)n.className=cls;if(html!=null)n.innerHTML=html;return n}
 function btn(html,fn,cls){var b=el('button',cls,html);b.type='button';b.onclick=fn;return b}
 function note(h,c){return '<div class="nt '+(c||'')+'" dir="rtl" lang="ar">'+h+'</div>'}
@@ -1604,6 +1646,8 @@ function ask(q){return q.w?'':'<details class="en ask"><summary dir="rtl" lang="
 function why(q){return t(q.e[0],q.e[1])+also(q.e[0])}
 function bi(ar,en){return '<span class="bi">'+t(ar,en)+'</span>'}
 var ICONS={"when": "<svg width=\"1em\" height=\"1em\" aria-hidden=\"true\" viewBox=\"0 0 32 32\"><path fill=\"currentColor\" d=\"M22.85 15.24h-1.52v-1.52h-1.52v-1.53h-1.53v-1.52h-1.52V9.14h-1.52V7.62h-1.53V6.1h-1.52v18.28h1.52v-1.52h1.53v-1.52h1.52v-1.53h1.52v-1.52h6.1v-1.53h-1.53Zm-7.61 3.05h-1.53v-6.1h1.53Zm15.23-6.1H32v7.62h-1.53Zm-1.52 7.62h1.52v3.05h-1.52Zm0-10.67h1.52v3.05h-1.52Zm-1.52 13.72h1.52v3.05h-1.52Zm0-16.76h1.52v3.04h-1.52ZM25.9 25.91h1.53v1.52H25.9Zm0-21.34h1.53V6.1H25.9Zm-3.05 22.86h3.05v1.52h-3.05Zm0-24.38h3.05v1.52h-3.05Zm-3.04 25.9h3.04v1.53h-3.04Zm0-27.42h3.04v1.52h-3.04Zm-7.62 28.95h7.62V32h-7.62Zm0-30.48h7.62v1.53h-7.62ZM9.14 28.95h3.05v1.53H9.14Zm0-27.42h3.05v1.52H9.14Zm-3.05 25.9h3.05v1.52H6.09Zm0-24.38h3.05v1.52H6.09ZM4.57 25.91h1.52v1.52H4.57Zm0-21.34h1.52V6.1H4.57ZM3.04 22.86h1.53v3.05H3.04Zm0-16.76h1.53v3.04H3.04ZM1.52 19.81h1.52v3.05H1.52Zm0-10.67h1.52v3.05H1.52ZM0 12.19h1.52v7.62H0Z\"/></svg>", "exam": "<svg width=\"1em\" height=\"1em\" aria-hidden=\"true\" viewBox=\"0 0 32 32\"><path fill=\"currentColor\" d=\"M30.47 7.61h-1.52v3.05H25.9v1.53h-3.05v1.52h3.05v4.57h-1.52v1.53h1.52v3.04h1.52V12.19h1.53V25.9h-1.53V32H32v-6.1h-1.53zM25.9 6.09h3.05v1.52H25.9Z\"/><path fill=\"currentColor\" d=\"M24.38 22.85h1.52v1.53h-1.52ZM19.8 9.14h6.1v1.52h-6.1Zm3.05-4.57h3.05v1.52h-3.05Zm-1.52 19.81h3.05v1.52h-3.05Zm0-4.57h3.05v1.52h-3.05Zm-1.53-6.1h3.05v1.52H19.8Zm0-10.67h3.05v1.53H19.8ZM9.14 25.9h12.19v1.52H9.14Zm0-4.57h12.19v1.52H9.14Zm7.62-6.1h3.04v1.53h-3.04Zm-3.05-7.62h6.09v1.53h-6.09Zm3.05-6.09h3.04v1.52h-3.04ZM13.71 0h3.05v1.52h-3.05Zm0 16.76h3.05v1.52h-3.05ZM10.66 1.52h3.05v1.52h-3.05Zm0 13.71h3.05v1.53h-3.05ZM7.61 3.04h3.05v1.53H7.61ZM6.09 24.38h3.05v1.52H6.09Zm0-4.57h3.05v1.52H6.09Zm1.52-6.1h3.05v1.52H7.61ZM4.57 4.57h3.04v1.52H4.57Zm0 18.28h1.52v1.53H4.57Zm1.52-3.04v-1.53H4.57v-4.57h3.04v-1.52H4.57v-1.53H1.52v1.53h1.52v10.66h1.53v-3.04zM1.52 6.09h3.05v1.52H1.52ZM0 7.61h1.52v3.05H0Z\"/></svg>", "weak": "<svg width=\"1em\" height=\"1em\" aria-hidden=\"true\" viewBox=\"0 0 32 32\"><path fill=\"currentColor\" d=\"M30.47 12.19H32v7.62h-1.53Zm-1.52-9.14V0h-1.52v1.52H25.9v1.53h-1.52v4.57h4.57V6.1h1.52V4.57H32V3.05zm0 16.76h1.52v3.05h-1.52Zm0-10.67h1.52v3.05h-1.52Zm-1.52 13.72h1.52v3.05h-1.52Zm-1.53 3.05h1.53v1.52H25.9Zm-3.04 1.52h3.04v1.52h-3.04Zm0-19.81h1.52v1.52h-1.52Zm-1.53 1.52h1.53v1.53h-1.53Zm-1.52 19.81h3.05v1.53h-3.05Zm0-15.23h1.52v4.57h-1.52Zm0-3.05h1.52v1.52h-1.52Zm0-9.15h3.05v1.53h-3.05Zm-1.53 16.77h1.53v1.52h-1.53Zm0-6.1h1.53v1.53h-1.53Zm-6.09 18.29h7.62V32h-7.62Zm4.57-16.76h1.52v1.52h-1.52Zm-3.05 6.09h4.57v1.52h-4.57Zm1.53-4.57h1.52v1.52h-1.52Zm-1.53-4.57h4.57v1.52h-4.57ZM12.19 0h7.62v1.52h-7.62Zm0 18.29h1.52v1.52h-1.52Zm0-6.1h1.52v1.53h-1.52ZM9.14 28.95h3.05v1.53H9.14Zm1.52-15.23h1.53v4.57h-1.53ZM9.14 1.52h3.05v1.53H9.14ZM6.09 27.43h3.05v1.52H6.09Zm0-24.38h3.05v1.52H6.09Z\"/><path fill=\"currentColor\" d=\"M7.62 12.19h1.52V9.14h3.05V7.62h9.14V6.1h-1.52V4.57h-7.62V6.1H9.14v1.52H7.62v1.52H6.09v3.05H4.57v7.62h1.52v3.05h1.53v1.52h1.52v1.53h3.05v1.52h7.62v-1.52h3.05v-1.53h1.52v-1.52h1.52v-3.05h1.53v-7.62H25.9v-1.52h-1.52v9.14h-1.52v3.05h-1.53v1.52h-9.14v-1.52H9.14v-3.05H7.62zM4.57 25.91h1.52v1.52H4.57Zm0-21.34h1.52V6.1H4.57ZM3.05 22.86h1.52v3.05H3.05Zm0-16.76h1.52v3.04H3.05ZM1.52 19.81h1.53v3.05H1.52Zm0-10.67h1.53v3.05H1.52ZM0 12.19h1.52v7.62H0Z\"/></svg>", "sheet": "<svg width=\"1em\" height=\"1em\" aria-hidden=\"true\" viewBox=\"0 0 32 32\"><path fill=\"currentColor\" d=\"M28.95 8.38h1.53v18.29h-1.53Zm-3.04 18.29h3.04v1.52h-3.04Zm-3.05-1.53h3.05v1.53h-3.05Zm-4.57-1.52h4.57v1.52h-4.57ZM19.81 16h4.57v1.52h-4.57Zm0-4.57h4.57v1.52h-4.57Zm0-4.57h4.57v1.52h-4.57Zm-1.52-3.05h7.62v1.52h-7.62Zm0 9.14h1.52v1.53h-1.52Zm0-4.57h1.52v1.53h-1.52Zm-1.53-3.05h1.53v1.53h-1.53Zm-3.04 19.81h4.57v1.53h-4.57Zm0-19.81h1.52v1.53h-1.52ZM9.14 23.62h4.58v1.52H9.14Zm3.05-10.67h1.53v1.53h-1.53Zm0-4.57h1.53v1.53h-1.53ZM7.62 16h4.57v1.52H7.62Zm0-4.57h4.57v1.52H7.62Zm0-4.57h4.57v1.52H7.62ZM6.1 3.81h7.62v1.52H6.1Zm0 21.33h3.04v1.53H6.1Z\"/><path fill=\"currentColor\" d=\"M13.72 20.57v-1.52H9.14v1.52H6.1V5.33H4.57v1.53H3.05v1.52h1.52v15.24h4.57V22.1h4.58v1.52h4.57V22.1h4.57v1.52h4.57V8.38h1.52V6.86h-1.52V5.33h-1.52v15.24h-3.05v-1.52h-4.57v1.52h-1.53V6.86h-1.52v13.71zm-10.67 6.1H6.1v1.52H3.05ZM1.52 8.38h1.53v18.29H1.52Z\"/></svg>", "game": "<svg width=\"1em\" height=\"1em\" aria-hidden=\"true\" viewBox=\"0 0 32 32\"><path fill=\"currentColor\" d=\"M17.525 31.24v-1.52h3.04v-1.53h3.05v-1.52h3.05v-1.53h1.52v-1.52h1.53V8.38h-1.53V6.86h-1.52v1.52h-3.05v1.53h-3.05v1.52h-3.04v1.52h-3.05v1.53H16v15.24h-1.52v1.52Zm6.09-18.29h3.05v1.53h-3.05Zm-4.57 9.15H22.1v3.04h-3.05Zm4.57-16.76h3.05v1.52h-3.05Zm-3.05-1.53h3.05v1.53h-3.05Zm-3.04-1.52h3.04v1.52h-3.04Zm-3.05 4.57h3.05v3.05h-3.05Zm0-6.1h3.05v1.53h-3.05Zm-3.05 27.43h3.05v1.53h-3.05Z\"/><path fill=\"currentColor\" d=\"M11.425 11.43h3.05v1.52h-3.05Zm0-9.14h3.05v1.52h-3.05Zm0 19.81h3.05v3.04h-3.05Zm0-6.1h3.05v3.05h-3.05Zm-3.05 10.67h3.05v1.52h-3.05Zm0-16.76h3.05v1.52h-3.05Zm0-6.1h3.05v1.53h-3.05Zm-3.04 21.33h3.04v1.53h-3.04Zm0-16.76h3.04v1.53h-3.04Zm0-3.04h3.04v1.52h-3.04Zm0 13.71h3.04v3.05h-3.04Zm0-6.1h3.04V16h-3.04Zm-1.53 10.67h1.53v1.52h-1.53Zm0-16.76h1.53v1.52h-1.53Zm-1.52 1.52h1.52v15.24h-1.52Z\"/></svg>", "all": "<svg width=\"1em\" height=\"1em\" aria-hidden=\"true\" viewBox=\"0 0 32 32\"><path fill=\"currentColor\" d=\"M29.72 23.62h1.52v3.05h-1.52Zm0-9.15h1.52v3.05h-1.52Zm0-9.14h1.52v3.05h-1.52ZM11.43 26.67h18.29v1.52H11.43Zm0-9.15h18.29v1.53H11.43Zm0-9.14h18.29V9.9H11.43Zm0 13.71h18.29v1.53H11.43Zm0-9.14h18.29v1.52H11.43Zm0-9.14h18.29v1.52H11.43ZM9.91 23.62h1.52v3.05H9.91Zm0-9.15h1.52v3.05H9.91Zm0-9.14h1.52v3.05H9.91ZM.76 26.67h1.53v1.52h3.05v-1.52h1.52v-3.05H5.34v-1.53H2.29v1.53H.76zm0-9.15h1.53v1.53h3.05v-1.53h1.52v-3.05H5.34v-1.52H2.29v1.52H.76zM2.29 5.33H.76v3.05h1.53V9.9h3.05V8.38h1.52V5.33H5.34V3.81H2.29z\"/></svg>", "search": "<svg width=\"1em\" height=\"1em\" aria-hidden=\"true\" viewBox=\"0 0 32 32\"><path fill=\"currentColor\" d=\"M24.38 19.81h-1.53v3.05h-3.04v1.52h-3.05v1.52h4.57v1.53h1.52v1.52h1.53v1.53h1.52V32h1.53v-1.52h1.52v-1.53h1.52v-1.52H32V25.9h-1.53v-1.52h-1.52v-1.52h-1.52v-1.53H25.9v-4.57h-1.52zm1.52-9.14h1.53v6.09H25.9Zm-1.52-3.05h1.52v3.05h-1.52Zm-1.53-3.05h1.53v3.05h-1.53Zm-1.52 7.62h1.52v3.05h-1.52Zm-1.52-3.05h1.52v3.05h-1.52Zm0-6.09h3.04v1.52h-3.04Zm-3.05 4.57h3.05v1.52h-3.05Zm0-6.1h3.05v1.53h-3.05ZM13.71 6.1h3.05v1.52h-3.05Zm-3.05 19.8h6.1v1.53h-6.1Zm0-25.9h6.1v1.52h-6.1ZM7.62 24.38h3.04v1.52H7.62Zm0-22.86h3.04v1.53H7.62ZM4.57 22.86h3.05v1.52H4.57Zm0-19.81h3.05v1.52H4.57ZM3.05 19.81h1.52v3.05H3.05Zm0-15.24h1.52v3.05H3.05ZM1.52 16.76h1.53v3.05H1.52Zm0-9.14h1.53v3.05H1.52ZM0 10.67h1.52v6.09H0Z\"/></svg>", "back": "<svg width=\"1em\" height=\"1em\" aria-hidden=\"true\" viewBox=\"0 0 32 32\"><path fill=\"currentColor\" d=\"M30.48 9.14h-1.53V6.09h-1.52V4.57H25.9V3.05h-3.04V1.52h-3.05V0h-7.62v1.52H9.14v1.53H6.09v1.52H4.57v1.52H3.05v3.05H1.52v3.05H0v7.62h1.52v3.05h1.53v3.04h1.52v1.53h1.52v1.52h3.05v1.53h3.05V32h7.62v-1.52h3.05v-1.53h3.04v-1.52h1.53V25.9h1.52v-3.04h1.53v-3.05H32v-7.62h-1.52ZM25.9 21.33h-1.52v1.53h-1.52v1.52h-4.57v-1.52h1.52v-1.53h1.52v-1.52h-1.52v-1.52h-6.1v3.04h-1.52v-1.52h-1.52v-1.52H9.14v-1.53H7.62v-1.52H6.09v-1.53h1.53v-1.52h1.52v-1.52h1.53V9.14h1.52V7.62h1.52v3.05h9.15v1.52h1.52v1.52h1.52Z\"/></svg>", "moon": "<svg width=\"1em\" height=\"1em\" aria-hidden=\"true\" viewBox=\"0 0 32 32\"><path fill=\"currentColor\" d=\"M29.71 11.43h-1.52v1.52h-1.52v1.53h1.52V16h1.52v-1.52h1.53v-1.53h-1.53zM28.19 22.1h1.52v1.52h-1.52ZM26.67.76v1.53h-1.53v1.52h1.53v1.52h1.52V3.81h1.52V2.29h-1.52V.76zm-1.53 7.62h1.53v1.53h-1.53Zm0 18.29h-1.52v1.52h-1.53v1.53h1.53v1.52h1.52v-1.52h1.53v-1.53h-1.53zm-1.52-7.62h1.52v1.52h-1.52Zm-1.53 3.05h-9.14v1.52h7.62v1.52h1.52zM12.95 8.38v1.53h9.14V6.86h-1.52v1.52zm4.57 16.76h3.05v1.53h-3.05Zm1.53-6.09v-1.52h1.52V16h-1.52v-1.52h-1.53V16H16v1.53h1.52v1.52zM17.52 5.33h3.05v1.53h-3.05ZM9.9 26.67h7.62v1.52H9.9Zm1.53-6.1h1.52v1.53h-1.52Zm0-10.66h1.52v1.52h-1.52ZM9.9 3.81h7.62v1.52H9.9Zm0 7.62h1.53v9.14H9.9ZM6.86 25.14H9.9v1.53H6.86Zm0-19.81H9.9v1.53H6.86ZM5.33 23.62h1.53v1.52H5.33Zm0-16.76h1.53v1.52H5.33ZM3.81 20.57h1.52v3.05H3.81Zm0-12.19h1.52v3.05H3.81ZM2.29 29.72h1.52v1.52H2.29Zm0-18.29h1.52v9.14H2.29ZM.76 3.81h1.53v1.52H.76Z\"/></svg>", "sun": "<svg width=\"1em\" height=\"1em\" aria-hidden=\"true\" viewBox=\"0 0 32 32\"><path fill=\"currentColor\" d=\"M30.47 19.055H32v6.09h-1.53Zm-1.52-7.62H32v1.52h-3.05Zm0 13.71h1.52v1.53h-1.52Zm0-7.62h1.52v1.53h-1.52Zm0-13.71h1.52v1.52h-1.52Zm-1.52 22.86h1.52v1.52h-1.52Zm0-10.67h1.52v1.52h-1.52Zm0-10.67h1.52v1.53h-1.52ZM3.05 28.195h24.38v1.52H3.05Zm18.28-12.19h1.52v1.52h-1.52Zm0-13.72h1.52v3.05h-1.52Zm-1.52 15.24h1.52v1.53h-1.52Zm-4.57-12.19h1.52v1.53h-1.52Zm-1.53-1.52h1.53v1.52h-1.53Zm0 6.09h4.57v1.53h3.05v1.52h1.52v3.05h4.58v-6.1H25.9v-1.52h-1.52v-1.52h-4.57v1.52h-7.62v1.52h-1.53v1.53h3.05zm-3.05 9.15h1.53v1.52h-1.53Zm-1.52-1.53h1.52v1.53H9.14Zm0-6.09h1.52v1.52H9.14Zm0 6.09v-4.57H7.62v3.05H3.05v1.52zm-7.62 9.15h1.53v1.52H1.52Zm0-9.15h1.53v1.53H1.52ZM0 19.055h1.52v7.62H0Z\"/></svg>"};
+/* minus and plus: Tabler Icons (MIT) */
+ICONS.less='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12l14 0"/></svg>';ICONS.more='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5l0 14M5 12l14 0"/></svg>';
 
 function tool(cls,icon,title,sub,fn,off){var b=btn('',fn,'tool '+cls);b.disabled=!!off;
 b.appendChild(el('span','ic'+(ICONS[icon]?'':' num'),ICONS[icon]||'<b>'+icon+'</b>'));
@@ -1612,7 +1656,7 @@ b.appendChild(el('span','tool-t','<b class="bi">'+title+'</b><span>'+sub+'</span
 function runOf(k){var r=run&&run.kind===k?run:held[k];return r&&!r.done&&r.ids&&r.ids.every(function(i){return QS[i]})?r:null}
 function hold(){if(run&&!run.done&&answered()&&!/^(weak|retry)$/.test(run.kind))held[run.kind]=run;put('runs',JSON.stringify(held))}
 function setTool(k,icon,cls){var s=setOf(k),r=runOf(k);
-return tool(cls||'',icon,t(s[0],s[1]),r?t('كمّل من سؤال ','Resume at question ')+M(r.at+1):t(s[2],s[3])+(best[k]!=null?' · '+t('أفضل ','best ')+M(best[k]+'%'):''),function(){start(k,false)})}
+if(r&&/^all/.test(k)&&r.ids.length<30)s=[SETS.core[0],SETS.core[1],s[2],s[3]];return tool(cls||'',icon,t(s[0],s[1]),r&&answered(r)?t('كمّل من سؤال ','Resume at question ')+M((r.at+1)+' / '+r.ids.length):t(s[2],s[3])+(best[k]!=null?' · '+t('أفضل ','best ')+M(best[k]+'%'):''),function(){if(k==='exam'||k==='pick')open_(k);else start(k,false)})}
 
 /* screens */
 function home(){var v=Object.keys(best).map(function(k){return best[k]}),w=Object.keys(weak).length;
@@ -1628,15 +1672,27 @@ $('tools').innerHTML='';$('tools').append(tool('main when','when',t('متى أس
  tool('', 'weak',t('نقاط الضعف','Weak spots'),w?M(w)+t(' سؤال للمراجعة',' to review'):t('الأسئلة اللي تغلط فيها تتجمع هنا','Questions you miss collect here'),function(){open_('weak')},!w),
  tool('sheet','sheet',t('ورقة المراجعة','Revision sheet'),t('ابحث في كل النقاط المهمة','Search every key point'),function(){open_('sheet')}));
 $('chaps').innerHTML='';CH.forEach(function(c){var p=best['all-'+c.ch],d=studied(c.ch),all=parts(c),b=btn('<b>'+c.ch+'</b><span>'+bi(c.title[0],c.title[1])+'<small>'+(d?t('ذاكرت '+M(d)+' من '+M(all),M(d)+' of '+M(all)+' parts studied'):'<bdi>'+c.sections[0].no+' – '+c.sections[c.sections.length-1].no+'</bdi>')+' · '+(p!=null?t('أفضل ','best ')+M(p+'%'):t(M(30)+' سؤال',M(30)+' questions'))+'</small></span>',function(){openChapter(c.ch)},'chap');b.style.setProperty('--best',(p||0)/100);$('chaps').appendChild(b)})}
-function starts(){var n=CC.ch,nc=CH[CH.indexOf(CC)+1];$('starts').innerHTML='';var T=setTool('all-'+n,'all','main'),live=runOf('all-'+n);live=live&&answered(live);if(!live&&cnt<30)T.querySelector('.tool-t>b').innerHTML=t(SETS.core[0],SETS.core[1]);if(!live)T.querySelector('.tool-t>span').innerHTML=t(M(cnt)+' سؤال',M(cnt)+' questions')+(best['all-'+n]!=null?' · '+t('أفضل ','best ')+M(best['all-'+n]+'%'):'');
-if(!live){var g=el('div','mx-pick three');g.setAttribute('role','group');g.setAttribute('aria-label','كم سؤال؟ How many questions?');[10,20,30].forEach(function(k){var b=btn('<bdi>'+k+'</bdi>',function(){cnt=k;put('cnt',k);starts()});b.setAttribute('aria-pressed',k===cnt);g.appendChild(b)});$('starts').append(el('p','many',t('كم سؤال تبي؟','How many questions?')),g)}
-$('starts').append(T);
-if(nc)$('starts').append(btn(bi('روح للشابتر '+M(nc.ch),'Go to Chapter '+nc.ch),function(){openChapter(nc.ch)},'quiet nextch'))}
+function again(k,fn){return btn(bi('ابدأ من جديد بعدد ثاني','Start over with another number'),function(){delete held[k];if(run&&run.kind===k)run=null;put('runs',JSON.stringify(held));put('run3',JSON.stringify(run));fn()},'quiet again')}
+function starts(){var n=CC.ch,k='all-'+n,nc=CH[CH.indexOf(CC)+1],S=$('starts');S.innerHTML='';var T=setTool(k,'all','main'),live=runOf(k);live=live&&answered(live);
+function label(){var c=count('all');T.querySelector('.tool-t>b').innerHTML=t(SETS[c<30?'core':'all'][0],SETS[c<30?'core':'all'][1]);T.querySelector('.tool-t>span').innerHTML=qn(c)+(best[k]!=null?' · '+t('أفضل ','best ')+M(best[k]+'%'):'')}
+if(!live){label();S.append(countPick({value:count('all'),max:30,ready:READY.all,set:function(v){setCount('all',v);label();if(secs.length)spy()}}))}
+S.append(T);if(live)S.append(again(k,function(){starts();spy()}));
+if(nc)S.append(btn(bi('روح للشابتر '+M(nc.ch),'Go to Chapter '+nc.ch),function(){openChapter(nc.ch)},'quiet nextch'))}
+/* mock exam and pick-the-method: choose how many, then start */
+function setupView(k){var V=$('view'),s=SETS[k],r=runOf(k),live=r&&answered(r);V.innerHTML='';V.appendChild(el('h2','bi',t(s[0],s[1])));
+V.appendChild(el('p','lead',k==='exam'?t('أسئلة مخلوطة من كل الشباتر، بالتساوي.','Mixed questions, shared evenly between the chapters.'):t('تختار الطريقة المناسبة لكل سؤال، بدون ما تحل.','Choose the right method for each question, without solving it.')));
+if(best[k]!=null)V.appendChild(el('p','many',t('أفضل نتيجة ','Best ')+M(best[k]+'%')));
+var bar=el('div','pager qbar one'),row=el('div'),go=btn('',function(){start(k,false)},'primary');
+function label(){go.innerHTML=live?bi('كمّل من سؤال '+M(r.at+1),'Resume at question '+(r.at+1)):bi('ابدأ '+qnAr(count(k)),'Start '+count(k))}label();
+if(live)V.appendChild(again(k,function(){setupView(k)}));else V.appendChild(countPick({value:count(k),max:pool(k),ready:READY[k],set:function(v){setCount(k,v);label()}}));
+row.append(go);bar.append(row);V.append(bar)}
 /* which parts of a chapter are done: pressing Next, or reading to the end */
 var done=load('done1',{});
 function parts(c){return c.sections.length+3+(c.ch===5?3:0)}
-function studied(n){var d=Object.keys(done[n]||{}).length;return best['all-'+n]!=null?d+1:d}
-function isDone(id){return id==='quiz'?best['all-'+CC.ch]!=null:!!(done[CC.ch]||{})[id]}
+function studied(n){var o=done[n]||{},d=Object.keys(o).length;return best['all-'+n]!=null&&!o.quiz?d+1:d}
+function isDone(id){return !!(done[CC.ch]||{})[id]||(id==='quiz'&&best['all-'+CC.ch]!=null)}
+/* a best score needs at least 10 questions, so one lucky answer is not 100% */
+function counts(r){return !/^(all-|exam$|pick$)/.test(r.kind)||r.ids.length>=10}
 function finishPart(){var id=secs[at]&&secs[at].id;if(!id||id==='quiz'||isDone(id))return;(done[CC.ch]=done[CC.ch]||{})[id]=1;put('done1',JSON.stringify(done));if(!$('lesson').hidden)where()}
 
 /* two or three questions under each section */
@@ -1675,7 +1731,7 @@ n.innerHTML='<h2 class="bi">'+t('متى أستخدم أي قانون؟','Which r
 +'<ol class="wh'+(c.when.o?'':' plain')+'">'+c.when.r.map(function(r){return '<li><div class="fx">'+r[0]+'</div>'+note('<b>إذا شفت:</b> '+r[1])+use(r[2])+note(r[3])+'</li>'}).join('')+'</ol>'
 +'<h3 class="bi">'+t('يتشابهون، بس','They look alike, but')+'</h3>'+c.twins.map(function(w){return '<div class="tw"><div><div class="fx">'+w[0]+'</div>'+use(w[1])+'</div><div><div class="fx">'+w[2]+'</div>'+use(w[3])+'</div>'+note('<b>كيف تفرق؟</b>'+w[4])+'</div>'}).join('');
 n.appendChild(el('h3','bi',t('جرّب بنفسك','Try it')));var g=el('div','tools');g.append(pickTool(c.ch));n.appendChild(g);return n}
-function pickTool(n){var k=n?'pick-'+n:'pick',q=idsFor(k).length,b=setTool(k,'weak','main'),r=run&&run.kind===k&&!run.done;if(!r)b.querySelector('.tool-t>span').innerHTML=t(M(q)+' سؤال، تختار الطريقة بدون ما تحل',M(q)+' questions, choose without solving')+(best[k]!=null?' · '+t('أفضل ','best ')+M(best[k]+'%'):'');return b}
+function pickTool(n){var k=n?'pick-'+n:'pick',q=idsFor(k).length,b=setTool(k,'weak','main'),r=runOf(k);if(!r)b.querySelector('.tool-t>span').innerHTML=n?t(qnAr(q)+'، تختار الطريقة بدون ما تحل',M(q)+' questions, choose without solving'):t('تختار الطريقة بدون ما تحل','Choose the method without solving')+(best[k]!=null?' · '+t('أفضل ','best ')+M(best[k]+'%'):'');return b}
 function whenView(){var V=$('view');V.innerHTML='';V.appendChild(el('h2','bi',t('متى أستخدم أي قانون؟','Which rule, and when?')));V.insertAdjacentHTML('beforeend',note('اختر الشابتر وتطلع لك علامة كل طريقة، والأسئلة اللي تتشابه وكيف تفرق بينها.','big'));
 var g=el('div','tools');CH.forEach(function(c){g.append(tool('',c.ch,t(c.title[0],c.title[1]),t('كيف تفرق بين طرقه','How to tell its methods apart'),function(){openChapter(c.ch,'when')}))});V.appendChild(g);V.appendChild(el('h3','bi',t('كل الشباتر مع بعض','All chapters together')));var h=el('div','tools');h.append(pickTool(0));V.appendChild(h)}
 function openChapter(n,id){if(screen==='home')pos.home=window.scrollY;drawChapter(n,id);pos['l'+n]=0;mark('lesson');show('lesson');window.scrollTo(0,0)}
@@ -1697,6 +1753,7 @@ function goBack(){var to=(screen==='quiz'||screen==='results')?from:'home',d=at_
 function render(x){var s=x.s;from=x.from||'home';
 if(s==='lesson'){if(CC.ch!==x.ch||!secs.length){var l=load('last',{});drawChapter(x.ch,l.ch===x.ch?l.s:'')}show('lesson');place(key())}
 else if((s==='quiz'||s==='results')&&run){s=run.done?'results':'quiz';show(s);(s==='quiz'?quizView:resultView)()}
+else if(s==='exam'||s==='pick'){show(s);setupView(s)}
 else if(s==='weak'||s==='sheet'||s==='when'){show(s);(s==='weak'?weakView:s==='when'?whenView:sheetView)()}
 else{show('home');place('home')}
 at_=x}
@@ -1709,10 +1766,10 @@ function show(s){if(screen==='home'||screen==='lesson')pos[key()]=window.scrollY
 var k=run?kc(run.kind):0,n=s==='lesson'?CC.ch:(s==='quiz'||s==='results')?k:0;
 document.querySelector('header .t').innerHTML=n?t('الشابتر '+M(n),'Chapter '+n):t('تفاضل وتكامل ٢','Calculus 2');$('home').hidden=s!=='home';$('lesson').hidden=s!=='lesson';$('view').hidden=s==='home'||s==='lesson';
 $('back').hidden=s==='home';$('tabs').hidden=$('where').hidden=$('pager').hidden=s!=='lesson';$('go').hidden=s!=='home';document.documentElement.classList.remove('menu');if(s==='home')home();if(s==='lesson')starts();window.scrollTo(0,0);if(s==='lesson')spy();if(s==='home'||s==='results')RB.rise($(s==='home'?'home':s==='lesson'?'lesson':'view').children)}
-function open_(s){mark(s);show(s);(s==='weak'?weakView:s==='when'?whenView:s==='sheet'?sheetView:s==='quiz'?quizView:resultView)()}
+function open_(s){mark(s);show(s);if(s==='exam'||s==='pick')return setupView(s);(s==='weak'?weakView:s==='when'?whenView:s==='sheet'?sheetView:s==='quiz'?quizView:resultView)()}
 var from='home';
-function start(k,fresh){if(screen==='home'||screen==='lesson')from=screen;
-var old=fresh?null:runOf(k);if(!old){var ids=idsFor(k);if(!ids.length)return}if(old!==run||!old){hold();run=old||{kind:k,ids:ids,ans:{},at:0,points:0,streak:0,top:0,done:false}}delete held[k];put('runs',JSON.stringify(held));put('run3',JSON.stringify(run));open_('quiz')}
+function start(k,fresh){if(screen!=='quiz'&&screen!=='results')from=screen==='lesson'?'lesson':'home';
+var old=fresh?null:runOf(k);if(old&&!answered(old))old=null;if(!old){var ids=idsFor(k);if(!ids.length)return}if(old!==run||!old){hold();run=old||{kind:k,ids:ids,ans:{},at:0,points:0,streak:0,top:0,done:false}}delete held[k];put('runs',JSON.stringify(held));put('run3',JSON.stringify(run));open_('quiz')}
 
 var armed=false;
 function answered(r){return Object.keys((r||run).ans).length}
@@ -1743,7 +1800,8 @@ function next(){armed=false;var n=run.ids.length,i=run.at;
 if(i+1<n)run.at++;else{for(var j=0;j<n;j++)if(run.ans[j]==null&&j!==i){run.at=j;quizView();window.scrollTo(0,0);return}finish();return}
 put('run3',JSON.stringify(run));quizView();window.scrollTo(0,0)}
 function finish(){armed=false;run.done=true;var pct=Math.round(right()/run.ids.length*100);
-if(run.kind!=='weak'&&run.kind!=='retry'){best[run.kind]=Math.max(pct,best[run.kind]||0);put('best3',JSON.stringify(best))}
+if(/^all-/.test(run.kind)){var dc=kc(run.kind);(done[dc]=done[dc]||{}).quiz=1;put('done1',JSON.stringify(done))}
+if(run.kind!=='weak'&&run.kind!=='retry'&&counts(run)){best[run.kind]=Math.max(pct,best[run.kind]||0);put('best3',JSON.stringify(best))}
 put('run3',JSON.stringify(run));open_('results');if(pct>=80)setTimeout(function(){RB.confetti()},300)}
 function resultView(){var V=$('view'),n=run.ids.length,r=right(),pct=Math.round(r/n*100);V.innerHTML='';
 V.appendChild(el('h2','bi',t('النتيجة','Result')));
@@ -1751,6 +1809,7 @@ var s=el('div','score');s.appendChild(RB.ring(pct,pct>=80,200));s.appendChild(el
 V.appendChild(el('h3','',pct>=80?t('جاهز للاختبار','Exam ready'):pct>=60?t('قربت','Almost there'):pct>=40?t('كمّل','Keep going'):t('يبغى لها مذاكرة','Time to study')));
 V.appendChild(el('p','',t('صح ','Correct ')+M(r+' / '+n)+' · '+t('النقاط ','Points ')+M(run.points)+' · '+t('أطول متتالية ','Best streak ')+M(run.top)));
 var miss=run.ids.map(function(id,i){return{id:id,p:run.ans[i]}}).filter(function(m){return m.p!==QS[m.id].a}),wrong=miss.filter(function(m){return m.p!=null}),none=miss.filter(function(m){return m.p==null});
+if(!counts(run))V.appendChild(el('p','many',t('أفضل نتيجة تنحسب من '+M(10)+' أسئلة وفوق.','Best scores count from 10 questions up.')));
 if(none.length)V.appendChild(el('p','',t('جاوبت '+M(n-none.length)+' من '+M(n),'You answered '+(n-none.length)+' of '+n)));
 var bar=el('div','acts'),two=el('div','acts2'),kind=run.kind,ids=miss.map(function(m){return m.id});
 var again=btn(bi('من جديد','Try again'),function(){start(kind==='retry'?'all-'+CC.ch:kind,true)},miss.length?'quiet':'primary');
@@ -1763,7 +1822,8 @@ if(none.length){var d=el('details','un','<summary>'+bi('أسئلة ما جاوب
 function weakView(){var V=$('view'),ids=Object.keys(weak).map(Number);V.innerHTML='';
 V.appendChild(el('h2','bi',t('نقاط الضعف','Weak spots')));
 V.appendChild(el('p','',t('كل سؤال يطلع من القائمة بعد ما تجاوبه صح مرتين.','A question leaves this list after two correct answers.')));
-var b=btn(bi('تدرّب عليها','Practice these'),function(){start('weak',true)},'primary');b.disabled=!ids.length;V.appendChild(b);
+var b=btn('',function(){start('weak',true)},'primary wk');function label(){b.innerHTML=ids.length?bi('تدرّب على '+qnAr(count('weak')),'Practice '+count('weak')):bi('تدرّب عليها','Practice these')}label();
+if(ids.length>5)V.appendChild(countPick({value:count('weak'),max:pool('weak'),ready:READY.weak,set:function(v){setCount('weak',v);label()}}));b.disabled=!ids.length;V.appendChild(b);
 ids.forEach(function(id){var q=QS[id];V.appendChild(el('div','item','<p>'+t(q.q[0],q.q[1])+'</p><small>'+t('باقي ','Left: ')+M(weak[id])+'</small>'))})}
 function sheetView(){var V=$('view');V.innerHTML='';
 V.appendChild(el('h2','bi',t('ورقة المراجعة','Revision sheet')));
@@ -1796,7 +1856,7 @@ var at=at||0;function spy(){if(!secs.length)return;
 [].forEach.call($('tabs').children,function(a,i){var on=i===at,n=$('tabs');a.setAttribute('aria-current',on);if(on)n.scrollLeft+=a.getBoundingClientRect().left-n.getBoundingClientRect().left-n.clientWidth/2+a.offsetWidth/2});
 where();var last=at===secs.length-1,n=secs[at+1],k='all-'+CC.ch,r=runOf(k),p=n&&n.dataset.tab.split('|');
 $('prev').hidden=at===0;$('next').hidden=false;$('next').className='primary'+(last?'':' nx');$('prev').className='pv';
-$('next').innerHTML=last?(r&&answered(r)?bi('كمّل من سؤال '+M(r.at+1),'Resume at question '+(r.at+1)):bi('ابدأ الأسئلة','Start')):bi('التالي: '+(p[0]===p[1]?'<bdi>'+p[0]+'</bdi>':p[0]),'Next: '+p[1]);
+$('next').innerHTML=last?(r&&answered(r)?bi('كمّل من سؤال '+M(r.at+1),'Resume at question '+(r.at+1)):bi('ابدأ '+qnAr(count('all')),'Start '+count('all'))):bi('التالي: '+(p[0]===p[1]?'<bdi>'+p[0]+'</bdi>':p[0]),'Next: '+p[1]);
 put('last',JSON.stringify({ch:CC.ch,s:secs[at].id}))}
 $('prev').onclick=function(){to(secs[Math.max(0,at-1)])};$('next').onclick=function(){if(at===secs.length-1)start('all-'+CC.ch,false);else{finishPart();to(secs[at+1])}};
 $('back').onclick=goBack;
@@ -1817,7 +1877,7 @@ q:QS.filter(function(q){return q.ch===c.ch&&!q.w}).map(function(q){return{q:stri
 terms:c.terms.map(function(x){return[x[0],strip(x[ar?2:3]).replace(new RegExp(x[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),'…')]}),cmp:c.pairs.map(function(p){var v=[strip(p[L]),strip(p[2+L])].map(function(x){var i=x.indexOf(':');return[x.slice(0,i).trim(),x.slice(i+1).trim()]});v.forEach(function(x){v.forEach(function(y){x[1]=x[1].split(y[0]).join('…')})});return v})}})}};
 
 $('back').insertAdjacentHTML('afterbegin',ICONS.back);$('theme').innerHTML='<span class="moon">'+ICONS.moon+'</span><span class="sun">'+ICONS.sun+'</span>';
-window.PHGAME=ICONS.game;window.MTHICONS=ICONS;window.MTHHOME=function(){home();if(screen==='lesson')starts();if(screen==='when')whenView();if(screen==='sheet')sheetView()};
+window.PHGAME=ICONS.game;window.MTHICONS=ICONS;window.MTHHOME=function(){home();if(screen==='lesson')starts();if(screen==='when')whenView();if(screen==='sheet')sheetView();if(screen==='exam'||screen==='pick')setupView(screen)};
 try{history.scrollRestoration='manual';at_=history.state&&history.state.s?history.state:at_}catch(e){}
 if(at_.s==='home'||at_.s==='game'){show('home');at_={s:'home',d:0};op('replaceState',at_)}else render(at_);
 })();
@@ -1944,7 +2004,8 @@ function setup(data){
   var s=screen(),avail=available(data);
   var chips=function(list,on,toggle,cls){return el('div','mx-row mx-chips '+cls,list.map(function(x){var b=btn(x[1],function(){toggle(x[0]);save();setup(data);});b.setAttribute('aria-pressed',on(x[0]));return b;}));};
   var flip=function(a,v){var i=a.indexOf(v);if(i<0)a.push(v);else if(a.length>1)a.splice(i,1);};
-  var active=cfg.kinds.filter(function(k){return avail.indexOf(k)>=0;});
+  var active=cfg.kinds.filter(function(k){return avail.indexOf(k)>=0;}),room=Math.max(1,Math.min(100,build(data,1e4).length));
+  if(cfg.n>room)cfg.n=room;
   s.append(el('div','mx-top',el('h2','',t('Mix game','لعبة ميكس')),btn(t('Close','إغلاق'),close)),
     el('p','',t('Every question can be a different game. Pick what you want.','كل سؤال ممكن يكون لعبة مختلفة. اختر اللي تبيه.')),
     el('h3','',t('Chapters','الشباتر')),
@@ -1953,15 +2014,15 @@ function setup(data){
     el('h3','',t('Game types','أنواع الألعاب')),
     chips(avail.map(function(k){return [k,t(KINDS[k][0],KINDS[k][1])];}),function(v){return cfg.kinds.indexOf(v)>=0;},function(v){
       var i=cfg.kinds.indexOf(v);if(i<0)cfg.kinds.push(v);else if(active.length>1)cfg.kinds.splice(i,1);},'mx-list'),
-    el('h3','',t('How many','عدد الأسئلة')),
-    chips([[10,'10'],[20,'20'],[30,'30']],function(v){return cfg.n===v;},function(v){cfg.n=v;},'mx-one'),
+    COUNTPICK({h:1,value:cfg.n,max:room,ready:[10,20,30,50],set:function(v){cfg.n=v;save();}}),
     el('h3','',t('Challenge','التحدي')),
     chips([['calm',t('Relaxed','بدون ضغط')],['lives',t('3 hearts','3 قلوب')]],function(v){return cfg.mode===v;},function(v){cfg.mode=v;},'mx-one'),
     el('div','mx-foot',btn(t('Start','ابدأ'),function(){start(data);},'go')));
   if(!active.length)cfg.kinds=cfg.kinds.concat(avail[0]);
 }
 /* build a round: walk the chosen kinds in shuffled turns, never repeating an item */
-function start(data){
+function start(data){run(data,build(data,cfg.n));}
+function build(data,N){
   var sel=data.filter(function(c){return cfg.ch.indexOf(c.id)>=0;});
   var all=function(k){return sel.reduce(function(a,c){return a.concat(c[k]||[]);},[]);};
   var qs=shuffle(all('q')),terms=shuffle(all('terms')),pools={order:shuffle(all('order')),sort:shuffle(all('sort')),cmp:shuffle(all('cmp'))};
@@ -1980,12 +2041,12 @@ function start(data){
     sort:function(){var s=pools.sort.shift();return s&&{k:'sort',s:s};}
   };
   var live=cfg.kinds.filter(function(k){return available(data).indexOf(k)>=0;}),list=[],turn=[];
-  while(list.length<cfg.n&&live.length){
+  while(list.length<N&&live.length){
     if(!turn.length)turn=shuffle(live);
     var k=turn.pop(),item=make[k]();
     if(item){item.tag=item.tag||item.k;list.push(item);}else{live.splice(live.indexOf(k),1);turn=turn.filter(function(x){return x!==k;});}
   }
-  run(data,list);
+  return list;
 }
 function run(data,list){game={data:data,list:list,i:0,score:0,hearts:3,wrong:[]};ask();}
 function ask(){
