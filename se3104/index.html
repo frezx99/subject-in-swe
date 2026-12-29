@@ -401,7 +401,6 @@ html body .dhikr ul{flex:1 1 420px;margin:0}
 html body .dhikr .dh-e{flex-basis:100%;margin:0}
 html body .dhikr button.dh-r{flex-direction:row;gap:12px;min-height:46px}
 html body .dhikr button.dh-r b{font-size:.82rem}
-html body .dhikr .dh-heart{left:50%;top:50%}
 html body .hero:has(>.hero-c){justify-content:start;padding-inline:0}
 html body .hero>.hero-c{padding-inline:0}
 html body .key,html body main>p.muted,html body main ol li,html body main ul li,html body .key div{max-width:78ch}
@@ -464,6 +463,43 @@ html body li:has(>span>.ar2){margin-bottom:18px}
 html body .key>div:has(>.ar2)+div{margin-top:18px}
 /* on wide screens keep both languages in one reading column */
 @media (min-width:760px){html body .bi2,html body main li>.ar2,html body main li>span>.ar2,html body main .ar2{max-width:640px}html body main :is(h2,h3)>.ar2{max-width:min(640px,100%)}html body main li:has(.ar2){max-width:680px}html body main .key>div:has(>.ar2){max-width:660px}}
+
+/* Do not mix up: one card per pair, sides facing each other */
+html body ul:has(>li.cmp){gap:18px}
+html body main li.cmp{position:relative;grid-template-columns:repeat(2,minmax(0,1fr));max-width:680px;margin:0!important;border-radius:16px}
+html body li.cmp>div{padding:0 0 14px}
+html body li.cmp b{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;margin:0 0 12px;padding:8px 18px;border:0;border-radius:0;font-size:1.02rem;line-height:1.35;background:color-mix(in srgb,var(--pk-mark) 20%,var(--pk-bg));color:var(--pk-tx)}
+html body li.cmp>div:nth-child(even) b{background:color-mix(in srgb,var(--pk-tx) 13%,var(--pk-bg))}
+html body li.cmp span{padding-inline:12px;font-size:1rem;line-height:1.6}
+html body li.cmp .ar2{max-width:none;margin:8px 0 0;padding-inline:12px;font-size:.95rem;line-height:1.75}
+html body li.cmp:has(>div:nth-child(2):last-child)::after{content:"vs";position:absolute;top:13px;left:50%;translate:-50% 0;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--pk-tx);color:var(--pk-bg);font-size:.75rem;font-weight:700;line-height:1}
+/* three or more: a list, name first then meaning */
+html body main li.cmp:has(>div:nth-child(3)){grid-template-columns:1fr}
+html body li.cmp:has(>div:nth-child(3))>div{display:grid;grid-template-columns:minmax(96px,34%) minmax(0,1fr);padding:0;align-items:stretch}
+html body li.cmp:has(>div:nth-child(3)) b{grid-row:1/3;margin:0;padding:10px}
+html body li.cmp:has(>div:nth-child(3)) span{padding-block:12px}
+html body li.cmp:has(>div:nth-child(3)) .ar2{margin:0;padding-block:0 12px}
+html body li.cmp:has(>div:nth-child(3)) span:last-child{grid-row:1/3;align-self:center}
+/* dhikr reset stays small */
+html body .dhikr button.dh-again{min-height:32px;padding:4px 10px;margin-top:4px;background:none;font-size:.8rem;font-weight:500;opacity:.8;text-decoration:underline;text-underline-offset:4px}
+/* quick 5 */
+.pro-quick{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;width:100%;min-height:56px;margin:10px 0 6px;padding:10px 18px;border-radius:14px;background:var(--pk-ac);color:var(--pk-on);-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .12s}
+.pro-quick b{font-size:1.08rem;font-weight:700}.pro-quick span{font-size:.86rem}
+.pro-quick:active{transform:scale(.98)}
+.pro-quick:focus-visible{outline:3px solid var(--pk-mark);outline-offset:3px}
+html body .acts .pro-quick,html body .row .pro-quick{justify-content:center;margin:0;flex:1 1 100%}
+@media (min-width:760px){html body main>.pro-quick{max-width:520px}}
+@media (prefers-reduced-motion:reduce){.pro-quick{transition:none}}
+/* pinned practice bar on phones: nothing shows through under it */
+@media (max-width:759px){
+html body button.cta,html body .cta:not(button),html body .study .dock:not([hidden]){position:fixed;z-index:30;bottom:calc(10px + env(safe-area-inset-bottom));inset-inline:16px;width:auto;margin:0;padding-block:0;background:none}
+html body button.cta{background:var(--pk-ac)}
+html body button.cta,html body .cta button,html body .study .dock .btn.main{box-shadow:0 0 0 10px var(--bg),0 50px 0 10px var(--bg),0 100px 0 10px var(--bg)}
+body:has(.cta),body:has(.study .dock){padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+/* both names keep one height, and each language starts on the same line */
+html body li.cmp:has(>div:nth-child(2):last-child){grid-template-rows:auto auto auto;gap:0 1px}
+html body li.cmp:has(>div:nth-child(2):last-child)>div{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}
 </style><script>window.PRO_COURSE='se3104';
 /* pro layer shared by the three course pages */
 (function(){
@@ -529,6 +565,26 @@ window.PRO={
     mark(here);
   }
 };
+/* Quick 5: five questions, moves on by itself after a right answer, waits on a wrong one */
+var quick=false, armedAt=null;
+PRO.quick=function(on){quick=on};
+PRO.isQuick=function(){return quick};
+PRO.quickBtn=function(fn,again){
+  var ar=isAr(), b=el('button','pro-quick');b.type='button';b.onclick=function(){quick=true;fn()};
+  b.append(el('b',null,again?(ar?'5 غيرها':'5 more'):(ar?'5 أسئلة على السريع':'Quick 5')));
+  if(!again)b.append(el('span',null,ar?'أقل من دقيقتين، وينتقل لحاله':'Under two minutes, moves on by itself'));
+  return b;
+};
+new MutationObserver(function(){
+  if(!quick)return;
+  var ok=document.querySelector('main .fb.ok');
+  if(!ok||ok===armedAt)return;armedAt=ok;
+  setTimeout(function(){
+    if(!quick||!ok.isConnected||document.querySelector('dialog[open]'))return;
+    var bar=document.querySelector('main .qnav'), next=bar&&bar.querySelectorAll('button')[1];
+    if(next&&!next.disabled)next.click();
+  },1300);
+}).observe(d,{childList:true,subtree:true});
 function mark(p){document.querySelectorAll('.pro-nav button').forEach(function(b){if(b.dataset.p===p)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
 addEventListener('scroll',function(){
   var e=document.querySelector('.pro-nav')&&document.querySelector('ol.tree,.chaps,.chs')&&document.querySelector('main .exam');if(!e)return;
@@ -1854,7 +1910,7 @@ home(){
  const sel=h('select',{'aria-label':t('Exam type','نوع الاختبار')},h('option',{value:'mock'},t('Final exam: 30 mixed questions','الاختبار النهائي: 30 سؤالاً مختلطاً')),h('option',{value:'all'},t('All questions','كل الأسئلة')+' ('+ALL.length+')'),CH.map(c=>h('option',{value:c.n},t('All of chapter ','كل أسئلة الشابتر ')+c.n)));
  const link=(icon,title,sub,fn)=>B([ic(icon),h('span',{class:'lt'},h('b',{},title),h('span',{class:'muted'},sub)),ic('fwd','flip-x go')],fn,'line');
  const img=h('img',{src:MEME,alt:'تم القبض عليه بتهمة: شايل هم المذاكرة وما يذاكر',width:374,height:298});
- return(a=>[a[0],a[3],a[4],a[1],a[2]])([D('hero',
+ PRO.quick(false);return(a=>[a[0],PRO.quickBtn(quick5),a[3],a[4],a[1],a[2]])([D('hero',
   D('hero-t',h('h1',{},t('Web and Mobile Engineering','هندسة تطبيقات الويب والجوال')),
    h('p',{class:'muted'},t('Final exam revision, limited to the slides on your exam list.','مراجعة الاختبار النهائي حسب السلايدات المقررة فقط.'))),
   D('salute',RB.glare(img),h('p',{class:'slogan',dir:'rtl',lang:'ar'},'مع أبو غزيز أنت في الأمان'),
@@ -1896,7 +1952,8 @@ function practice(n){const s=saves()['p'+n],c=CH[n-1],open=s&&s.ans.some(x=>x!==
   resume:()=>resume(s),start:k=>startQuiz(k===c.q.length?c.q:shuffle(k<c.q.length?c.q:[...c.q,...c.x]).slice(0,k),meta)})}
 function startQuiz(list,meta){const Q={list,meta,i:0,ans:list.map(()=>null),streak:0,bestStreak:0,points:0};save(Q);go({name:'quiz',Q})}
 /* one saved quiz per chapter, one exam, one other: starting one never wipes the rest */
-const slot=m=>m.kind==='practice'?'p'+m.ch:m.kind==='exam'?'exam':'other';
+const quick5=()=>startQuiz(shuffle(ALL).slice(0,5),{kind:'quick'});
+const slot=m=>m.kind==='quick'?'quick':m.kind==='practice'?'p'+m.ch:m.kind==='exam'?'exam':'other';
 function saves(){let s=store.get('quiz',null);if(!s)return{};if(s.ids)s={[slot(s.meta)]:s};for(const k in s)if(!s[k]||!s[k].ids.every(i=>byId[i]))delete s[k];return s}
 const drop=m=>{const s=saves();delete s[slot(m)];store.set('quiz',s)};
 const frac=(a,b)=>'\u2066'+a+' / '+b+'\u2069';
@@ -1940,8 +1997,8 @@ function resultsView(){
  const m=r.meta,ch=m.ch,nx=m.kind==='practice'&&CH[ch],on=nx&&pct>=60,nxb=()=>B(t('Next: chapter ','الشابتر التالي: ')+nx.n,()=>go({name:'study',ch:nx.n,tab:0}),on?'primary':'');
  return[D('card center',s,h('h1',{},grade),h('p',{},r.note||t(`${r.right} of ${r.total} correct`,`${r.right} من ${r.total} صحيحة`)),r.points!=null&&h('p',{class:'muted'},r.points+' '+t('points','نقطة')+(r.streak!=null?' · '+t('best streak ','أطول سلسلة ')+r.streak:'')),
   h('div',{class:'row',style:'justify-content:center'},
-   nx&&on&&nxb(),B(t('Try again','أعد المحاولة'),()=>m.kind==='game'?startGame(m.mode,ch):startQuiz(r.list,m),on?'':'primary'),nx&&!on&&nxb(),
-   m.kind!=='game'&&r.miss.length>0&&B(t('Retry missed only','أعد الأخطاء فقط'),()=>startQuiz(r.miss.map(x=>x.src),{kind:'weak'})),
+   m.kind==='quick'&&PRO.quickBtn(quick5,true),nx&&on&&nxb(),m.kind!=='quick'&&B(t('Try again','أعد المحاولة'),()=>m.kind==='game'?startGame(m.mode,ch):startQuiz(r.list,m),on?'':'primary'),nx&&!on&&nxb(),
+   m.kind!=='game'&&r.miss.length>0&&B(t('Retry missed only','أعد الأخطاء فقط'),()=>(PRO.quick(false),startQuiz(r.miss.map(x=>x.src),{kind:'weak'}))),
    m.kind==='game'&&B(t('Other games','ألعاب أخرى'),()=>go({name:'games',ch})),
    ch>0&&B(t('Study chapter','ذاكر الشابتر'),()=>go({name:'study',ch,tab:0})))),
   r.miss.length>0&&h('h2',{},t('Missed','الأخطاء')+' ('+r.miss.length+')'),
@@ -2252,7 +2309,7 @@ function tap(box,b,i,ev){
     p.style.left=(ev.clientX?ev.clientX-r.left:r.width/2)+'px';p.style.top=(ev.clientY?ev.clientY-r.top:r.height/2)+'px';
     b.appendChild(p);var a=pop(p,[{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-34px)'}],600);
     if(a)a.onfinish=function(){p.remove();};else p.remove();
-    if(n[i]===MAX){p.remove();heart(b);}
+    if(n[i]===MAX){p.remove();}
   }
   if(n.every(function(x){return x>=MAX;}))pop(box,[{transform:'scale(1)'},{transform:'scale(1.025)'},{transform:'scale(1)'}],500);
 }
@@ -2412,10 +2469,11 @@ function norm(s){return s.replace(/[\u200e\u200f]/g,'').replace(/\s+/g,' ').trim
 function el(tag,text){var n=document.createElement(tag);n.textContent=text;return n;}
 function run(){
   document.querySelectorAll('li:not(.cmp)').forEach(function(li){
-    var rows=MAP[norm(li.textContent)];if(!rows)return;
+    var a2=li.querySelector(':scope>.ar2'),ra=a2&&MAP[norm(a2.textContent)],own=a2?Array.prototype.filter.call(li.childNodes,function(x){return x!==a2}).map(function(x){return x.textContent}).join(''):li.textContent;
+    var rows=MAP[norm(own)];if(!rows)return;if(ra&&ra.length!==rows.length)ra=null;
     li.textContent='';li.classList.add('cmp');
-    rows.forEach(function(r){var d=document.createElement('div'),b=el('b','');b.appendChild(el('bdi',r[0]));d.appendChild(b);var s=el('span',r[1]);s.dir='auto';
-      if(document.documentElement.dir==='rtl')s.dir='rtl';d.appendChild(s);li.appendChild(d);});
+    rows.forEach(function(r,ri){var d=document.createElement('div'),b=el('b','');b.appendChild(el('bdi',r[0]));d.appendChild(b);var s=el('span',r[1]);s.dir='auto';
+      if(document.documentElement.dir==='rtl')s.dir='rtl';d.appendChild(s);if(ra&&ra[ri][1]!==r[1]){var z=el('div',ra[ri][1]);z.className='ar2';z.dir='rtl';z.lang='ar';d.appendChild(z);}li.appendChild(d);});
   });
 }
 new MutationObserver(run).observe(document.body,{childList:true,subtree:true});run();
