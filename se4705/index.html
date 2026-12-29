@@ -171,6 +171,7 @@ header{margin-bottom:12px}header .cap{font-size:14px;font-weight:600;color:var(-
 [dir=rtl] .term .flip-card__face{text-align:right}[dir=rtl] .term b[dir=ltr]{text-align:right}
 .tipl{list-style:none;counter-reset:t;padding:0}.tipl li{counter-increment:t;display:grid;grid-template-columns:40px 1fr;padding:16px 0;border-bottom:1px solid var(--ln);margin:0}
 .tipl li::before{content:counter(t);font-weight:650;font-size:20px;line-height:1.35;color:var(--ac)}
+.tipl li>div{grid-column:2;min-width:0}
 /* quiz */
 .q{font-size:19px;line-height:1.65;font-weight:550}
 .opt{justify-content:flex-start;border:1.5px solid var(--ln)}.opt .mark{margin-inline-start:auto}
@@ -284,6 +285,9 @@ dialog.pk::backdrop{background:rgba(0,0,0,.55)}
 .pk .pk-chips button[aria-pressed=true]{border:2px solid var(--pk-ac);font-weight:700}
 .pk .pk-go{position:sticky;bottom:0;display:block;width:100%;background:var(--pk-ac);color:var(--pk-on);border-color:transparent;font-weight:700;min-height:52px}
 .pk .pk-res{display:block;width:100%;margin-top:14px;font-weight:700;border:2px solid var(--pk-ac)}
+.pk .pk-type{margin:16px 0 0;font-size:16px;font-weight:700;opacity:1}
+.pk .pk-type+.pk-num{margin-top:6px}
+.pk .pk-go{margin-top:14px}.pk .pk-go:disabled{opacity:.45;cursor:default}
 </style>
 <script>
 /* PICK: ask how many questions before practising.
@@ -292,6 +296,7 @@ window.PICK=function(o){
   var ar=(document.documentElement.lang||'').indexOf('ar')===0, t=function(e,a){return ar?a:e;};
   var el=function(tag,cls,text){var x=document.createElement(tag);if(cls)x.className=cls;if(text!=null)x.textContent=text;return x;};
   var btn=function(cls,text,fn){var b=el('button',cls,text);b.type='button';b.onclick=fn;return b;};
+  if(o.split) return split();
   var max=o.total, n=o.usual;
   try{n=+localStorage.getItem('pick-count')||Math.min(10,o.usual);}catch(e){}
   var d=el('dialog','pk');d.dir=ar?'rtl':'ltr';
@@ -326,12 +331,55 @@ window.PICK=function(o){
     d.append(btn('pk-res',t('Continue where you stopped ','أكمل من حيث وقفت ')+'\u2066'+o.saved.done+' / '+o.saved.count+'\u2069',function(){done();o.resume();}));
   }
   d.append(num,range,chips,go);
+  set(n);
+  show();
+  function split(){
+    var sp=o.split,max={t:sp.t,m:sp.m},v={t:Math.min(sp.t,sp.usual.t),m:Math.min(sp.m,sp.usual.m)};
+    try{var k=JSON.parse(localStorage.getItem('pick-split'));if(k&&k.t+k.m>0)v={t:Math.max(0,Math.min(sp.t,k.t|0)),m:Math.max(0,Math.min(sp.m,k.m|0))};}catch(e){}
+    var d=el('dialog','pk');d.dir=ar?'rtl':'ltr';
+    var done=function(){window.removeEventListener('popstate',done);if(d.open)d.close();d.remove();};
+    var head=el('div','pk-head'),titles=el('div'),h=el('h2',null,t('How many questions?','كم سؤال تبي؟'));
+    h.id='pk-title';d.setAttribute('aria-labelledby','pk-title');
+    titles.append(h,el('p',null,t('Choose each type','اختر كل نوع على حدة')));
+    var x=btn('pk-x','×',done);x.setAttribute('aria-label',t('Close','إغلاق'));head.append(titles,x);d.append(head);
+    if(o.saved)d.append(btn('pk-res',t('Continue where you stopped ','أكمل من حيث وقفت ')+'\u2066'+o.saved.done+' / '+o.saved.count+'\u2069',function(){done();o.resume();}));
+    var go=btn('pk-go','',function(){try{localStorage.setItem('pick-split',JSON.stringify(v));}catch(e){}done();o.start(v.t,v.m);});
+    var rows={};
+    function set(key,val,typing){
+      v[key]=Math.max(0,Math.min(max[key],Math.round(val)||0));
+      if(!typing)rows[key].inp.value=v[key];
+      rows[key].range.value=v[key];
+      var n=v.t+v.m;go.disabled=!n;
+      go.textContent=(o.saved?t('Start a new set of ','ابدأ من جديد بـ '):t('Start ','ابدأ '))+n+t(n===1?' question':' questions',' سؤال');
+    }
+    [['t',t('True or false','صح أو خطأ')],['m',t('Multiple choice','اختيار من متعدد')]].forEach(function(r){
+      var key=r[0],label=r[1];
+      var title=el('p','pk-type',label+' ('+t('up to ','من 0 إلى ')+max[key]+')');
+      var inp=el('input');inp.type='number';inp.min=0;inp.max=max[key];inp.inputMode='numeric';inp.setAttribute('aria-label',label);
+      var range=el('input');range.type='range';range.min=0;range.max=max[key];range.dir='ltr';range.setAttribute('aria-label',label);
+      var less=btn('','−',function(){set(key,v[key]-1);}),more=btn('','+',function(){set(key,v[key]+1);});
+      less.setAttribute('aria-label',t('One fewer: ','أقل بواحد: ')+label);more.setAttribute('aria-label',t('One more: ','زيادة واحد: ')+label);
+      var num=el('div','pk-num');num.append(less,inp,more);
+      inp.oninput=function(){if(inp.value!=='')set(key,+inp.value,true);};
+      inp.onblur=function(){inp.value=v[key];};
+      inp.onkeydown=function(e){e.stopPropagation();if(e.key==='Enter'){e.preventDefault();go.click();}};
+      range.oninput=function(){set(key,+range.value);};
+      rows[key]={inp:inp,range:range};d.append(title,num,range);
+    });
+    d.append(go);
+    set('t',v.t);set('m',v.m);
+    show(d,done,go);
+  }
+  function show(dlg,close,first){
+  var d_=dlg||d,done_=close||done,go_=first||go;
+  (function(d,done,go){
   d.addEventListener('close',done);
   d.addEventListener('click',function(e){if(e.target===d){var r=d.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)done();}});
   d.addEventListener('keydown',function(e){e.stopPropagation();});
   window.addEventListener('popstate',done);
-  set(n);
   document.body.append(d);d.showModal();(d.querySelector('.pk-res')||go).focus({preventScroll:true});
+  })(d_,done_,go_);
+  }
 };
 </script>
 <meta name="description" content="مراجعة SE4705: الشباتر 4 إلى 8 مع أسئلة تدريب واختبار تجريبي."><meta name="theme-color" content="#300a24"><style>:root{--pk-bg:var(--sf);--pk-tx:var(--tx);--pk-ac:var(--ac);--pk-on:var(--on);--pk-mark:var(--ac)}
@@ -1965,9 +2013,16 @@ const extra=n=>Object.keys(Q).filter(k=>Q[k].ch===n&&Q[k].extra);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function start(key,ids){S.saved[key]={ids,ans:{},i:0,pts:0,streak:0,top:0,done:false};save();go({n:'quiz',key})}
 function open(key,make){const s=S.saved[key];if(s&&!s.done&&s.ids.every(i=>Q[i]))go({n:'quiz',key});else start(key,make())}
-function practice(n){const key='ch-'+n,main=core(n),all=[...main,...extra(n)],s=S.saved[key],live=s&&!s.done&&s.ids.every(i=>Q[i]);
- PICK({total:all.length,usual:main.length,saved:live?{done:Object.keys(s.ans).length,count:s.ids.length}:null,
-  resume:()=>go({n:'quiz',key}),start:k=>start(key,k===main.length?main:shuffle(k<main.length?main:all).slice(0,k))})}
+/* take k questions spread over chapters, key points alternating with the rest */
+function spread(ids,k){
+ const groups=shuffle(CH.map(c=>{const g=ids.filter(i=>Q[i].ch===c.n),a=shuffle(g.filter(i=>Q[i].key)),b=shuffle(g.filter(i=>!Q[i].key)),o=[];while(a.length||b.length){if(a.length)o.push(a.shift());if(b.length)o.push(b.shift())}return o}).filter(g=>g.length)),out=[];
+ while(out.length<k&&groups.some(g=>g.length))for(const g of groups){if(out.length<k&&g.length)out.push(g.shift())}
+ return out}
+function pickTypes(key,ids,usual){
+ const s=S.saved[key],live=s&&!s.done&&s.ids.every(i=>Q[i]),tf=a=>a.filter(i=>Q[i].type==='t'),mc=a=>a.filter(i=>Q[i].type!=='t');
+ PICK({split:{t:tf(ids).length,m:mc(ids).length,usual},saved:live?{done:Object.keys(s.ans).length,count:s.ids.length}:null,
+  resume:()=>go({n:'quiz',key}),start:(t,m)=>start(key,shuffle([...spread(tf(ids),t),...spread(mc(ids),m)]))})}
+function practice(n){const all=[...core(n),...extra(n)];pickTypes('ch-'+n,all,{t:5,m:5})}
 function go(v){const same=view.n===v.n;view=v;armed=false;render();scrollTo(0,0);if(!same&&v.n!=='quiz'&&v.n!=='game')RB.rise([...app.children].slice(1))}
 function title(key){if(key==='mock')return T('Mock exam','اختبار تجريبي');if(key==='all')return T('All questions','كل الأسئلة');if(key==='weak')return T('Weak spots','نقاط الضعف');return chName(+key.split('-')[1])}
 const horizon=p=>h('div',{class:'hz','aria-hidden':'true'},h('i',{style:'width:'+Math.round(p*100)+'%'}));
@@ -1998,10 +2053,11 @@ function home(){
  const bests=CH.map(c=>S.best[c.n]).filter(x=>x!=null);
  const avg=bests.length?Math.round(bests.reduce((a,b)=>a+b,0)/bests.length):0;
  const weak=Object.keys(S.weak).filter(k=>Q[k]);
- const sel=h('select',{'aria-label':T('Exam type','نوع الاختبار')},h('option',{value:'mock'},T('Mock exam: 30 mixed questions','اختبار تجريبي: 30 سؤالاً منوعاً')),h('option',{value:'all'},T('All questions','كل الأسئلة')),CH.map(c=>h('option',{value:'full-'+c.n},T('All of: ','كل أسئلة: ')+chName(c.n))));
+ const sel=h('select',{'aria-label':T('Exam type','نوع الاختبار')},h('option',{value:'mock'},T('Mock exam: mixed chapters','اختبار تجريبي: من كل الشباتر')),h('option',{value:'all'},T('All questions','كل الأسئلة')),CH.map(c=>h('option',{value:'full-'+c.n},T('All of: ','كل أسئلة: ')+chName(c.n))));
  const make=v=>v==='mock'?shuffle(CH.flatMap(c=>{const ids=[...core(c.n),...extra(c.n)],k=shuffle(ids.filter(i=>Q[i].key)).slice(0,3);return[...k,...shuffle(ids.filter(i=>!Q[i].key)).slice(0,6-k.length)]})):v==='all'?Object.keys(Q):[...core(+v.split('-')[1]),...extra(+v.split('-')[1])];
- const startB=btn('',()=>open(sel.value,()=>make(sel.value)),'p'),overB=btn(T('Start over','ابدأ من جديد'),()=>start(sel.value,make(sel.value)));
- const upd=()=>{const s=S.saved[sel.value],on=s&&!s.done;startB.textContent=on?T('Resume ','أكمل ')+Object.keys(s.ans).length+'/'+s.ids.length:T('Start exam','ابدأ الاختبار');overB.hidden=!on};
+ const choose=()=>{const v=sel.value,ids=v.startsWith('full-')?[...core(+v.split('-')[1]),...extra(+v.split('-')[1])]:Object.keys(Q),t=ids.filter(i=>Q[i].type==='t').length;pickTypes(v,ids,v==='mock'?{t:15,m:15}:{t,m:ids.length-t})};
+ const startB=btn('',choose,'p'),overB=btn(T('Start over','ابدأ من جديد'),choose);
+ const upd=()=>{const s=S.saved[sel.value],on=s&&!s.done;startB.textContent=on?T('Resume ','أكمل ')+Object.keys(s.ans).length+'/'+s.ids.length:T('Start exam','ابدأ الاختبار');startB.onclick=on?()=>go({n:'quiz',key:sel.value}):choose;overB.hidden=!on};
  sel.onchange=upd;upd();
  return (a=>[...a.slice(0,3),a[4],a[3]])([head(),
  salute(),
@@ -2875,5 +2931,17 @@ function add(){
  var p=el('p',s.contact+' '),a=el('a','@frezx99_');a.href='https://x.com/frezx99_';a.target='_blank';a.rel='noopener';a.dir='ltr';p.append(a);d.append(p,el('p',s.date));h.append(d);}
 new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add();
 })();</script>
+<!-- online-now counter -->
+<div id="online" hidden dir="rtl" style="display:flex;justify-content:center;padding:12px 0 20px;font-size:14px"><span style="display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:99px"><i style="width:8px;height:8px;border-radius:50%;background:#22c55e"></i>المتصلين الآن <b></b></span></div>
+<script>(()=>{const site='se',box=document.getElementById('online');let ws,timer;
+const get=(s,k,v)=>{try{let x=s.getItem(k);if(!x){s.setItem(k,v);return[v,true]}return[x,false]}catch(e){return[v,false]}};
+const [id]=get(window.localStorage,'online-id',Math.random().toString(36).slice(2)+Date.now().toString(36));
+let fresh=get(window.sessionStorage,'visit-'+site,'1')[1];
+function open(){clearTimeout(timer);if(ws||document.hidden||location.hostname!=='frezx99.github.io')return;
+const w=ws=new WebSocket('wss://sites-counter.fguzaiz.workers.dev/live?site='+site+'&id='+id+(fresh?'&new=1':''));
+w.onopen=()=>{fresh=false};w.onmessage=e=>{box.querySelector('b').textContent=e.data;box.hidden=false};
+w.onclose=()=>{if(ws!==w)return;ws=null;box.hidden=true;timer=setTimeout(open,15000)}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)return open();clearTimeout(timer);if(ws){const w=ws;ws=null;w.close()}});
+open()})();</script>
 </body>
 </html>

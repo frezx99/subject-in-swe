@@ -2999,5 +2999,17 @@ function add(){
  var p=el('p',s.contact+' '),a=el('a','@frezx99_');a.href='https://x.com/frezx99_';a.target='_blank';a.rel='noopener';a.dir='ltr';p.append(a);d.append(p,el('p',s.date));h.append(d);}
 new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add();
 })();</script>
+<!-- online-now counter -->
+<div id="online" hidden dir="rtl" style="display:flex;justify-content:center;padding:12px 0 20px;font-size:14px"><span style="display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:99px"><i style="width:8px;height:8px;border-radius:50%;background:#22c55e"></i>المتصلين الآن <b></b></span></div>
+<script>(()=>{const site='se',box=document.getElementById('online');let ws,timer;
+const get=(s,k,v)=>{try{let x=s.getItem(k);if(!x){s.setItem(k,v);return[v,true]}return[x,false]}catch(e){return[v,false]}};
+const [id]=get(window.localStorage,'online-id',Math.random().toString(36).slice(2)+Date.now().toString(36));
+let fresh=get(window.sessionStorage,'visit-'+site,'1')[1];
+function open(){clearTimeout(timer);if(ws||document.hidden||location.hostname!=='frezx99.github.io')return;
+const w=ws=new WebSocket('wss://sites-counter.fguzaiz.workers.dev/live?site='+site+'&id='+id+(fresh?'&new=1':''));
+w.onopen=()=>{fresh=false};w.onmessage=e=>{box.querySelector('b').textContent=e.data;box.hidden=false};
+w.onclose=()=>{if(ws!==w)return;ws=null;box.hidden=true;timer=setTimeout(open,15000)}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)return open();clearTimeout(timer);if(ws){const w=ws;ws=null;w.close()}});
+open()})();</script>
 </body>
 </html>
