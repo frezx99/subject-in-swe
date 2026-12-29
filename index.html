@@ -85,14 +85,20 @@ if('caches' in window)caches.delete('swe-v1').catch(function(){});
 })();
 </script>
 <!-- online-now counter -->
-<div id="online" hidden dir="rtl" style="display:flex;justify-content:center;padding:10px 0 0;font-size:14px"><span style="display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:99px"><i style="width:8px;height:8px;border-radius:50%;background:#22c55e"></i>المتصلين الآن <b></b></span></div>
-<script>(()=>{const site='se',box=document.getElementById('online');document.body.prepend(box);let ws,timer;
+<div id="online" hidden><span><i></i><em></em><b></b></span></div>
+<style>#online{margin:10px 0;text-align:start}#online[hidden]{display:none}#online span{display:inline-flex;align-items:center;gap:8px;font-size:14px;line-height:1.6;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#d6d3d1;background:#300a24;border-radius:8px;padding:6px 12px;--dot:#7fd928;--num:#7fd928}#online i{width:8px;height:8px;border-radius:50%;background:var(--dot)}#online em{font-style:normal}#online b{color:var(--num);font-variant-numeric:tabular-nums}</style>
+<script>(()=>{const site='se',box=document.getElementById('online');let ws,timer;
+/* sits under the home page's intro, in the page language */
+const place=()=>{const a=document.querySelector('main .top h1');if(a&&a.nextElementSibling!==box)a.after(box);box.style.display=a?'':'none';
+const ar=document.documentElement.lang.indexOf('ar')===0,t='online now',em=box.querySelector('em');box.firstElementChild.dir='ltr';if(em.textContent!==t)em.textContent=t;box.dir=ar?'rtl':'ltr'};
+new MutationObserver(place).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['lang']});place();
 const get=(s,k,v)=>{try{let x=s.getItem(k);if(!x){s.setItem(k,v);return[v,true]}return[x,false]}catch(e){return[v,false]}};
 const [id]=get(window.localStorage,'online-id',Math.random().toString(36).slice(2)+Date.now().toString(36));
 let fresh=get(window.sessionStorage,'visit-'+site,'1')[1];
+window.showOnline=n=>{box.hidden=false;box.querySelector('b').textContent=n};
 function open(){clearTimeout(timer);if(ws||document.hidden||location.hostname!=='frezx99.github.io')return;
 const w=ws=new WebSocket('wss://sites-counter.fguzaiz.workers.dev/live?site='+site+'&id='+id+(fresh?'&new=1':''));
-w.onopen=()=>{fresh=false};w.onmessage=e=>{box.querySelector('b').textContent=e.data;box.hidden=false};
+w.onopen=()=>{fresh=false};w.onmessage=e=>window.showOnline(e.data);
 w.onclose=()=>{if(ws!==w)return;ws=null;box.hidden=true;timer=setTimeout(open,15000)}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)return open();clearTimeout(timer);if(ws){const w=ws;ws=null;w.close()}});
 open()})();</script>
