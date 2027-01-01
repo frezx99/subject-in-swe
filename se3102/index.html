@@ -1652,6 +1652,10 @@ return function(key,ar,specs){
 };
 })();
 </script>
+<style>.vcard{margin:18px 0 0;max-width:820px;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--solid)}.vcard h3{margin:0 0 10px;font-size:1.1rem}.vcard .vid{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#111012;border-radius:10px}
+.vbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}.vbar .vchip{min-height:44px;width:auto;min-width:0;margin:0;padding:0 4px;border:1px solid var(--line-strong);border-radius:10px;background:var(--solid-2);color:var(--text);font:inherit;font-weight:700;cursor:pointer;box-shadow:none}
+.vbar .vchip[aria-pressed=true]{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}.vbar .cc{grid-column:1/-1}
+@media (min-width:700px){.vbar{display:flex}.vbar .vchip{min-width:56px;padding:0 12px}.vbar .cc{margin-left:auto}}</style>
 <script>
 (function(){
 "use strict";
@@ -2024,6 +2028,27 @@ function mvcFig(){
 }
 
 /* ---------- study ---------- */
+/* chapter videos: one <video> per chapter is kept, so a re-render (tab, language, theme) keeps the place */
+var VIDEOS={}, SPEEDS=[.75,1,1.25,1.5,2], VSET={rate:1,subs:false};
+try{ var vs=JSON.parse(localStorage.getItem(KEY+":video")||"null"); if(isObj(vs)){ if(SPEEDS.indexOf(vs.rate)>=0) VSET.rate=vs.rate; VSET.subs=vs.subs===true; } }catch(e){}
+function vsave(){ try{ localStorage.setItem(KEY+":video",JSON.stringify(VSET)); }catch(e){} }
+function videoCard(n){
+  var v=VIDEOS[n];
+  if(!v){
+    v=VIDEOS[n]=h("video",{"class":"vid",controls:true,playsinline:true,preload:"metadata",poster:"video/ch"+n+".jpg",src:"video/ch"+n+".mp4"},
+      h("track",{kind:"subtitles",src:"video/ch"+n+".ar.vtt",srclang:"ar",label:"العربية"}));
+    v.addEventListener("play",function(){v.wanted=true}); v.addEventListener("pause",function(){ if(v.isConnected) v.wanted=false; });
+  }
+  v.defaultPlaybackRate=v.playbackRate=VSET.rate;
+  function showSubs(){ var t=v.textTracks[0]; if(t) t.mode=VSET.subs?"showing":"disabled"; }
+  var chips=SPEEDS.map(function(x){ return button("x"+x,"vchip",function(){ VSET.rate=x; vsave(); v.defaultPlaybackRate=v.playbackRate=x; paint(); },{"data-rate":x}); });
+  var cc=button(lang==="ar"?"الترجمة":"Arabic subtitles","vchip cc",function(){ VSET.subs=!VSET.subs; vsave(); showSubs(); paint(); });
+  function paint(){ chips.forEach(function(b){ b.setAttribute("aria-pressed",+b.getAttribute("data-rate")===VSET.rate); }); cc.setAttribute("aria-pressed",VSET.subs); }
+  paint();
+  v.onratechange=function(){ if(v.isConnected&&v.readyState&&v.playbackRate!==VSET.rate){ VSET.rate=v.playbackRate; vsave(); paint(); } };
+  var resume=v.wanted; queueMicrotask(function(){ showSubs(); if(resume) v.play().catch(function(){}); });
+  return h("div",{"class":"vcard"},h("h3",null,lang==="ar"?"شاهد شرح الشابتر":"Watch the chapter"),v,h("div",{"class":"vbar",dir:"ltr"},chips,cc));
+}
 function study(){
   var c = chapter(view.arg)||CH[0], n = SETS["c"+c.id].length, r = S.runs["c"+c.id];
   topbar();
@@ -2068,6 +2093,7 @@ function study(){
     h("p",{"class":"kicker"},"Chapter "+c.id),
     h("h1",{"class":"page-h"},c.title),
     h("p",{"class":"overview"},rich(c.overview)),bi(c.overview,rich),
+    +c.id<=5?videoCard(c.id):null, /* videos ready so far: chapters 1-5 */
     top, strip, panel,
     h("div",{"class":"dock"},button(r?"Continue practice at "+at(r):"I'm ready · Practice","btn main",function(){practice(c)}),moreBtn(c,"btn",true)));
 }

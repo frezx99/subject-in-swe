@@ -617,6 +617,10 @@ if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(
 if('caches' in window)caches.delete('swe-v1').catch(function(){});
 })();
 </script>
+<style>.vcard{margin-top:16px}.vcard h2{margin:0 0 10px}.vcard .vid{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0e1224;border-radius:10px}
+.vbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}.vbar .chip{min-width:0;padding:0 4px;border-color:var(--ln);border-radius:10px;background:var(--sf);color:var(--tx);font-weight:700}
+.vbar .chip[aria-pressed=true]{background:var(--ac);color:var(--on);border-color:var(--ac)}.vbar .cc{grid-column:1/-1}
+@media (min-width:700px){.vbar{display:flex}.vbar .chip{min-width:56px;padding:0 12px}.vbar .cc{margin-left:auto}}</style>
 </head>
 <body>
 <main id="app"></main>
@@ -2075,13 +2079,31 @@ function home(){
   h('div',{class:'three row'},btn([ic('study'),T('Study','ادرس')],()=>go({n:'study',ch:c.n,tab:0})),btn([ic('practice'),s&&!s.done?T('Resume','أكمل'):T('Practice','تدرّب')],()=>practice(c.n),'t'),btn([ic('games'),T('Games','ألعاب')],()=>go({n:'games',ch:c.n})))].filter(Boolean),'chcard')}))]);
 }
 const keyBox=c=>c.kp?h('section',{class:'kp'},h('h2',null,T('★ Key Points','★ النقاط الرئيسية (Key Points)')),h('p',{class:'cap'},T('Important for the exam','مهمة للاختبار')),h('ul',null,c.kp.map(k=>h('li',null,...lead(P(k)),BI(k,lead))))):null;
+/* chapter videos: one <video> per chapter is kept, so a re-render (tab, language, theme) keeps the place */
+const VIDEOS={},SPEEDS=[.75,1,1.25,1.5,2];
+function videoCard(n){
+ let v=VIDEOS[n];
+ if(!v){v=VIDEOS[n]=h('video',{class:'vid',controls:true,playsinline:true,preload:'metadata',poster:'video/ch'+n+'.jpg',src:'video/ch'+n+'.mp4'},
+   h('track',{kind:'subtitles',src:'video/ch'+n+'.ar.vtt',srclang:'ar',label:'العربية'}));
+  v.addEventListener('play',()=>{v.wanted=true});v.addEventListener('pause',()=>{if(v.isConnected)v.wanted=false})}
+ const rate=S.vrate||1,subs=!!S.vsubs;
+ v.defaultPlaybackRate=v.playbackRate=rate;
+ const showSubs=on=>{const tr=v.textTracks[0];if(tr)tr.mode=on?'showing':'disabled'};
+ const chips=SPEEDS.map(x=>btn('x'+x,()=>{S.vrate=x;save();v.defaultPlaybackRate=v.playbackRate=x;paint()},'chip',{'data-rate':x}));
+ const cc=btn(T('Arabic subtitles','الترجمة'),()=>{S.vsubs=!S.vsubs;save();showSubs(S.vsubs);paint()},'chip cc');
+ function paint(){chips.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.rate===(S.vrate||1)));cc.setAttribute('aria-pressed',!!S.vsubs)}
+ paint();
+ v.onratechange=()=>{if(v.isConnected&&v.readyState&&v.playbackRate!==(S.vrate||1)){S.vrate=v.playbackRate;save();paint()}};
+ const resume=v.wanted;queueMicrotask(()=>{showSubs(subs);if(resume)v.play().catch(()=>{})});
+ return h('section',{class:'card vcard'},h('h2',null,T('Watch the chapter','شاهد شرح الشابتر')),
+  v,h('div',{class:'vbar',dir:'ltr'},chips,cc))}
 function study(){
  const c=CH.find(x=>x.n===view.ch),tabs=[T('Notes','الملخص'),T('Key terms','المصطلحات'),T('Exam tips','نصائح الاختبار')];
  let body;
  if(view.tab===0)body=[keyBox(c),...c.sections.map(s=>h('section',{class:'sec stack'},h('h2',null,P(s[0]),BI(s[0])),h('div',{class:'bi2'},h('p',null,P(s[1])),BI(s[1])),h('ul',null,s[2].map(k=>h('li',null,...rich(P(k)),BI(k,rich)))),DG(c.n+'|'+s[0][0],S.lang==='ar',SPECS)))];
  else if(view.tab===1)body=h('div',{class:'terms'},c.terms.map(([t,d])=>{const w=()=>h('b',{dir:'ltr'},t),hint=T('Tap to reveal','اضغط للكشف');return RB.term({front:[w(),h('span',{class:'cap mut'},hint)],back:[w(),h('span',null,P(d)),BI(d)].filter(Boolean),label:t,answer:P(d),hint})}));
  else body=h('ol',{class:'tipl'},c.tips.map(x=>h('li',null,P(x),BI(x))));
- return [head({n:'home'}),h('h1',null,P(c.title)),h('p',{class:'mut',style:'margin-top:8px'},P(c.overview)),BI(c.overview),h('div',{class:'stack',style:'margin-top:16px'},
+ return [head({n:'home'}),h('h1',null,P(c.title)),h('p',{class:'mut',style:'margin-top:8px'},P(c.overview)),BI(c.overview),videoCard(c.n),h('div',{class:'stack',style:'margin-top:16px'},
   RB.tabs('study'+c.n+S.lang,tabs,view.tab,i=>{view.tab=i;render()},P(c.title)),body),
   h('div',{class:'cta'},btn(T("I'm ready · Practice",'أنا جاهز · تدرّب'),()=>practice(c.n),'p'))];
 }
