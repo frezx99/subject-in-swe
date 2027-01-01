@@ -925,14 +925,16 @@ c background-position: center;   /* or top */
 - @font-face loads your own font: give it a name and the font file¦‏‎@font-face لتحميل خطك: أعطه اسماً ورابط الملف
 c font-family: "Roboto", Arial, sans-serif;
 c @font-face { font-family: MyFont; src: url(my.woff); }
-@sec Relative font sizes¦أحجام الخط النسبية
+@sec Relative font sizes: percent, em, rem¦أحجام الخط النسبية: percent و em و rem
 - Relative units work better across screen sizes and avoid magic numbers¦الوحدات النسبية أنسب للشاشات المختلفة وأوضح من الأرقام الثابتة
-! %: relative to the parent font size. 1em = inherited size, same as 100%. rem: relative to the root (html) size only.¦‏%: من خط الأب. ‏1em هو الحجم الموروث ويساوي 100%. ‏rem من خط الجذر html فقط.
+! % and em: relative to the parent font size. 1em = 100% = the inherited size.¦‏% و em: نسبة من حجم خط الأب. ‏1em = 100% = الحجم الموروث.
+! rem: relative to the root (html) size only. The browser default is 16px.¦‏rem: نسبة من حجم خط الجذر html فقط. الافتراضي في المتصفح 16px.
+! em and % compound through nesting; rem does not.¦‏em و % تتضاعف مع التداخل، و rem لا تتضاعف.
 c html { font-size: 30px; }
 c body > div { font-size: 2em; }   /* 60px */
 c div p      { font-size: .75em; }  /* 45px  (.75*60) */
 c div p      { font-size: .75rem; } /* 22.5px (.75*30) */
-! em and % compound through nesting; rem does not. The browser default h1 is 2em, so a nested strong can reach 30×2×2 = 120px.¦‏em و % تتضاعف مع التداخل و rem لا. الـ h1 افتراضياً 2em فقد يصل strong بداخله إلى 30×2×2 = 120px.
+- The browser default h1 is 2em, so a nested strong can reach 30×2×2 = 120px¦الـ h1 افتراضياً 2em فقد يصل strong بداخله إلى 30×2×2 = 120px
 - Prefer em and rem over %; also use them for line-height and margins¦فضّل em و rem على %، واستخدمهما أيضاً في line-height و margin
 @sec Do not mix up¦لا تخلط بينها
 p Pairs that are easy to swap.¦أزواج يسهل الخلط بينها.
@@ -1603,7 +1605,7 @@ JSON~JSON¦Key-value pairs~أزواج مفتاح وقيمة;;Lightweight~خفي�
 '2|Layout and semantic elements':[['nest',['body',[['<header>'],['<nav>'],['<section>',[['<article>']]],['<footer>']]]]],
 '3|box-sizing':[['boxsizing']],
 '3|position':[['position']],
-'3|Relative font sizes':[['units']],
+'3|Relative font sizes: percent, em, rem':[['units']],
 '4|Events and the DOM':[['chain',[['element',['fires an event','يطلق حدثاً']],['event listener',['is waiting','ينتظر']],['event handler',['function runs','تعمل الدالة']]]]],
 '5|Development lifecycle and distribution':[['chain',[['Planning',null],['Design',null],['Development',null],['Testing',null],['Deployment and Maintenance',null]]]],
 '5|Flutter and Dart':[['graph',{h:230,nodes:{d:[85,26,'Dart',['language','اللغة'],140],w:[85,115,'Widgets',null,140],e:[85,200,'Flutter Engine',['renders','يرسم'],140],p:[258,26,'Platform Channels',null,140],n:[258,115,['Native code','كود المنصة'],null,120]},edges:[['d','w'],['w','e'],['d','p','',1],['p','n','',1]]}]],
@@ -1719,10 +1721,31 @@ W.collapse=function(box){
   slider(box,'A margin-bottom',0,50,x,function(v){x=v;d()});slider(box,'B margin-top',0,50,y,function(v){y=v;d()});out=H('div','out',null,box);d();
 };
 W.units=function(box){
-  var st=H('div','units',null,box);st.dir='ltr';var root=30;
-  var rows=[['html',1],['body > div  2em',2],['div p  .75em',1.5],['div p  .75rem',.75]].map(function(r){var d=H('div','u',null,st),a=H('b',null,'Aa',d),c=H('span',null,'',d);return {a:a,c:c,n:r[0],k:r[1]}});
-  function d(){rows.forEach(function(r){var px=root*r.k;r.a.style.fontSize=px*.6+'px';r.c.textContent=r.n+' = '+px+'px'})}
-  slider(box,'html font-size',10,40,root,function(v){root=v;d()});d();H('div','hint',T(['Sizes drawn at 60%','الأحجام مرسومة بنسبة 60%']),box);
+  box.dir=AR?'rtl':'ltr';
+  var say=function(p,en,ar,c){var d=H('div',c,null,p);if(AR){d.dir='rtl';d.textContent=ar;return d}H('div',null,en,d).dir='ltr';var a=H('div','ar2',ar,d);a.dir='rtl';a.lang='ar';return d};
+  var root=16,par=24,unit='em',val={'%':150,em:1.5,rem:1.5},R={'%':[50,200,10],em:[.5,2,.25],rem:[.5,2,.25]};
+  say(box,'Try it: which box does the child measure from?','جرّب: من أي صندوق يحسب الابن حجمه؟','u-h');
+  var tree=H('div','u-tree',null,box);tree.dir='ltr';
+  var h=H('div','u-box',null,tree),ht=H('code',null,null,h),p=H('div','u-box',null,h),pt=H('code',null,null,p),c=H('div','u-box u-child',null,p),ct=H('code',null,null,c);
+  var hs=H('span','u-s','html text',h),ps=H('span','u-s','parent text',p),cs=H('span','u-s','child text',c);h.insertBefore(hs,p);p.insertBefore(ps,c);
+  var out=H('div','u-out',null,box);out.dir='ltr';out.setAttribute('aria-live','polite');
+  var ctl=function(name){var l=H('label','ctl',null,box),n=H('span',null,name,l),i=H('input',null,null,l);i.type='range';i.dir='ltr';i.setAttribute('data-u',name);return {n:n,i:i}};
+  var r=ctl('html'),q=ctl('parent');r.i.min=10;r.i.max=30;r.i.value=root;q.i.min=10;q.i.max=40;q.i.value=par;
+  var seg=H('div','u-seg',null,box);seg.dir='ltr';H('span',null,'child unit',seg);
+  var btns=['%','em','rem'].map(function(u){var b=H('button',null,u,seg);b.type='button';b.onclick=function(){unit=u;set();d()};return b});
+  var v=ctl('child');
+  function set(){var k=R[unit];v.i.min=k[0];v.i.max=k[1];v.i.step=k[2];v.i.value=val[unit];btns.forEach(function(b){b.setAttribute('aria-pressed',b.textContent===unit)})}
+  function d(){var base=unit==='rem'?root:par,x=val[unit],px=+(x*(unit==='%'?base/100:base)).toFixed(2);
+    h.style.fontSize=root+'px';p.style.fontSize=par+'px';c.style.fontSize=px+'px';
+    ht.textContent='html { font-size: '+root+'px }';pt.textContent='parent { font-size: '+par+'px }';ct.textContent='child { font-size: '+x+unit+' }';
+    h.classList.toggle('from',unit==='rem');p.classList.toggle('from',unit!=='rem');
+    r.n.textContent='html: '+root+'px';q.n.textContent='parent: '+par+'px';v.n.textContent='child: '+x+unit;
+    out.textContent=x+unit+' \u00d7 '+base+'px ('+(unit==='rem'?'html':'parent')+') = '+px+'px'}
+  r.i.oninput=function(){root=+r.i.value;d()};q.i.oninput=function(){par=+q.i.value;d()};v.i.oninput=function(){val[unit]=+v.i.value;d()};set();d();
+  say(box,'Nest the same value three times (html = 16px)','كرّر نفس القيمة في ثلاثة مستويات متداخلة (html = 16px)','u-h');
+  var two=H('div','u-two',null,box);two.dir='ltr';
+  ['em','rem'].forEach(function(u){var col=H('div',null,null,two);H('code','u-name','1.5'+u,col);var at=col,px=16;for(var i=0;i<3;i++){px=u==='em'?px*1.5:24;at=H('div','u-box',null,at);var t=H('span','u-s',px+'px',at);t.style.fontSize=px+'px'}});
+  say(box,'em compounds: 24, 36, 54. rem stays 24.','‏em تتضاعف: 24 ثم 36 ثم 54. و rem تبقى 24.','u-note');
 };
 W.counter=function(box){
   var wrap=H('div','two',null,box),n=0;
@@ -1754,7 +1777,7 @@ var css='.dg{--a:var(--accent,var(--ac));--c:var(--surface,var(--sf));--t:var(--
 +'.dg .bm-m{border:1px dashed var(--m)}.dg .bm-b{border:0 solid var(--a)}.dg .bm-p{background:var(--s)}.dg .bm-b>.tag{padding-top:3px}.dg .bm-c{width:120px;padding:12px 0;text-align:center;border:1px solid var(--l);background:var(--c);box-sizing:border-box}.dg .bm-m>.tag{margin-top:-14px;margin-bottom:4px}.dg .bm-p>.tag{margin-top:-14px;margin-bottom:4px}'
 +'.dg .bs{width:180px;border:8px solid var(--a);background:var(--s);text-align:center}'
 +'.dg .win{height:240px;overflow:auto;border:2px solid var(--t);border-radius:10px;padding:8px;direction:ltr;font-size:13px}.dg .ghost{padding:10px;margin:6px 0;border-radius:8px;background:var(--l);text-align:center;color:var(--m)}'
-+'.dg .shell{position:relative}.dg .shell>.el{box-shadow:0 0 0 3px var(--c)}.dg .units .u{display:flex;align-items:center;gap:10px;min-height:34px;border-bottom:1px solid var(--l)}.dg .units b{width:92px;flex:none;text-align:center;line-height:1.15;color:var(--a)}.dg .units span{font:12px ui-monospace,Menlo,monospace;min-width:0}'
++'.dg .shell{position:relative}.dg .shell>.el{box-shadow:0 0 0 3px var(--c)}.dg .u-h{font-size:14px;font-weight:700;margin:4px 0 8px;text-align:center}.dg .u-h .ar2,.dg .u-note .ar2{text-align:center!important;margin-inline:auto}.dg .u-note{font-size:13px;text-align:center;margin-top:8px}.dg .u-box{border:1px solid var(--l);border-radius:10px;padding:6px;margin-top:6px;text-align:left;min-width:0;line-height:1.3;background:var(--c)}.dg .u-box.from{border:2.5px solid var(--a);background:var(--s)}.dg .u-child{border:1.8px dashed var(--a)}.dg .u-box code{display:block;font:12px/1.5 ui-monospace,Menlo,monospace;color:var(--m);overflow-wrap:anywhere}.dg .u-s{display:block;overflow-wrap:anywhere}.dg .u-out{font:700 14px/1.6 ui-monospace,Menlo,monospace;text-align:center;margin:10px 0;color:var(--a)}.dg .u-seg{display:flex;align-items:center;gap:8px;min-height:44px;font-size:13px}.dg .u-seg span{min-width:128px}.dg .u-seg button{min-width:52px;min-height:44px;padding:0 10px;border:1px solid var(--a);border-radius:10px;background:var(--c);color:var(--t);font:inherit;font-weight:700;cursor:pointer}.dg .u-seg button[aria-pressed=true]{background:var(--a);color:var(--c)}.dg .u-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start;text-align:center}.dg .u-two .u-name{font:700 13px ui-monospace,Menlo,monospace;color:var(--a)}.dg .u-two .u-box{text-align:center;padding:4px}'
 +'@media (max-width:600px){pre,pre code{white-space:pre-wrap!important;overflow-wrap:anywhere}}'
 +'.dg .still{cursor:default}.dg .dash{stroke-dasharray:6 5}.dg rect.bg{fill:var(--c)}.dg .node rect{}.dg .bm-key{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;font-size:12px;margin-bottom:8px}.dg .bm-key span:before{content:"";display:inline-block;width:11px;height:11px;margin-inline-end:5px;border:1px dashed var(--m)}.dg .bm-key .k-border:before{background:var(--a);border:0}.dg .bm-key .k-padding:before{background:var(--s);border:1px solid var(--a)}.dg .bm-key .k-content:before{background:var(--c);border:1px solid var(--l)}.dg .ghost{text-align:left!important}'
 +'.dg .par{position:relative;border:2px dashed var(--a);border-radius:10px;padding:8px}.dg .sib,.dg .el{width:90px;height:40px;line-height:40px;text-align:center;border-radius:8px;border:1px solid var(--a);margin:4px 0;font-weight:700}.dg .sib{background:var(--s)}.dg .el{background:var(--a);color:var(--c);z-index:2}'
