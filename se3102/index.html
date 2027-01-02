@@ -2093,7 +2093,7 @@ function study(){
     h("p",{"class":"kicker"},"Chapter "+c.id),
     h("h1",{"class":"page-h"},c.title),
     h("p",{"class":"overview"},rich(c.overview)),bi(c.overview,rich),
-    +c.id<=5?videoCard(c.id):null, /* videos ready so far: chapters 1-5 */
+    videoCard(c.id),
     top, strip, panel,
     h("div",{"class":"dock"},button(r?"Continue practice at "+at(r):"I'm ready · Practice","btn main",function(){practice(c)}),moreBtn(c,"btn",true)));
 }

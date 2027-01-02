@@ -17,7 +17,7 @@
 | `index.html` | الصفحة الرئيسية، فيها ثلاث بطاقات توديك لكل مادة |
 | `se3102/index.html` | موقع تصميم ومعمارية البرمجيات: شرح الشباتر وأسئلة التدريب |
 | `se3104/index.html` | موقع هندسة تطبيقات الجوال والويب: شرح وأسئلة وألعاب |
-| `se3104/video/` و `se4705/video/` و `se3102/video/` | مقاطع شرح الشباتر مع الترجمة (SE3102 شابتر ١–٥ حاليًا) |
+| `se3104/video/` و `se4705/video/` و `se3102/video/` و `mth1182t/video/` | مقاطع شرح الشباتر مع الترجمة |
 | `se4705/index.html` | موقع موضوعات مختارة: شرح وأسئلة واختبار وألعاب |
 | `THIRD-PARTY-NOTICES.md` | رخص المكتبات والخطوط المستخدمة) |
 | `.nojekyll` | ملف فاضي يقول لـ GitHub Pages: انشر الملفات كما هي |
@@ -49,7 +49,7 @@ Exam revision websites for three Software Engineering courses.
 | `index.html` | Home page with a card linking to each course |
 | `se3102/index.html` | Software Design and Architecture: chapter notes and practice questions |
 | `se3104/index.html` | Mobile and Web Application Engineering: notes, practice questions and quiz games |
-| `se3104/video/`, `se4705/video/`, `se3102/video/` | Chapter explainer videos with Arabic subtitles (SE3102 has chapters 1–5 so far) |
+| `se3104/video/`, `se4705/video/`, `se3102/video/`, `mth1182t/video/` | Chapter explainer videos with Arabic subtitles |
 | `se4705/index.html` | Selected Topics in Software Engineering: notes, practice questions, mixed final exam and quiz games |
 | `THIRD-PARTY-NOTICES.md` | Licenses of the libraries and fonts used (keep this file) |
 | `.nojekyll` | Empty file that tells GitHub Pages to publish the files as they are |

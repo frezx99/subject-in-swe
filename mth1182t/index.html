@@ -864,6 +864,13 @@ html[lang=ar]:root:root #lesson :is(ol.wh,.tw) .fx{text-align:right}html[lang=ar
 .pager button *{pointer-events:none}
 @media(min-width:1100px) and (min-height:600px){:root:root .qbar.pager.one button,:root:root .qbar.pager.one button:last-child{flex:0 1 460px;margin-inline:0 auto}}
 :root:root #view .cp{margin-top:22px}:root:root button.wk{width:100%;max-width:460px;min-height:60px;margin-bottom:14px}button.wk *{pointer-events:none}
+</style><style>/* chapter video */
+:root:root #lesson .vcard{margin:10px 0 28px}.vcard h3{margin:0 0 10px}.vcard .vid{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#111;border-radius:14px}
+.vbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+:root:root .vbar .chip{min-height:44px;min-width:0;margin:0;padding:0 4px;border:1px solid var(--line);border-radius:var(--r);background:var(--sf);color:var(--ink);font-weight:700}
+:root:root .vbar .chip[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.vbar .cc{grid-column:1/-1}
+@media(min-width:700px){.vbar{display:flex}:root:root .vbar .chip{min-width:56px;padding:0 12px}:root:root .vbar .cc{margin-left:auto}}
 </style></head><body>
 <!-- React Bits (c) David Haz, MIT + Commons Clause. Preact (MIT), Motion (MIT), canvas-confetti (ISC), GSAP (standard license), Tabler icons (MIT), Phosphor Icons (MIT), React Bits ChapterRail. Icons: Pixel free icons by Streamline (https://streamlinehq.com), CC BY 4.0, recoloured -->
 <header><div class="wrap">
@@ -1735,9 +1742,27 @@ function pickTool(n){var k=n?'pick-'+n:'pick',q=idsFor(k).length,b=setTool(k,'we
 function whenView(){var V=$('view');V.innerHTML='';V.appendChild(el('h2','bi',t('متى أستخدم أي قانون؟','Which rule, and when?')));V.insertAdjacentHTML('beforeend',note('اختر الشابتر وتطلع لك علامة كل طريقة، والأسئلة اللي تتشابه وكيف تفرق بينها.','big'));
 var g=el('div','tools');CH.forEach(function(c){g.append(tool('',c.ch,t(c.title[0],c.title[1]),t('كيف تفرق بين طرقه','How to tell its methods apart'),function(){openChapter(c.ch,'when')}))});V.appendChild(g);V.appendChild(el('h3','bi',t('كل الشباتر مع بعض','All chapters together')));var h=el('div','tools');h.append(pickTool(0));V.appendChild(h)}
 function openChapter(n,id){if(screen==='home')pos.home=window.scrollY;drawChapter(n,id);pos['l'+n]=0;mark('lesson');show('lesson');window.scrollTo(0,0)}
-function drawChapter(n,id){CC=chOf(n);var L=$('lesson');L.innerHTML='';
+/* chapter video: one player per chapter, kept so its place survives leaving and coming back */
+var VIDEOS={},SPEEDS=[.75,1,1.25,1.5,2];
+function stopVideos(){for(var k in VIDEOS)VIDEOS[k].pause()}
+function rate(){return +get('vrate')||1}
+function videoCard(n){
+var v=VIDEOS[n];
+if(!v){v=VIDEOS[n]=el('video','vid');v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';v.poster='video/ch'+n+'.jpg';v.src='video/ch'+n+'.mp4';
+var tr=el('track');tr.kind='subtitles';tr.src='video/ch'+n+'.ar.vtt';tr.srclang='ar';tr.label='العربية';v.appendChild(tr)}
+v.defaultPlaybackRate=v.playbackRate=rate();
+function showSubs(){var x=v.textTracks[0];if(x)x.mode=get('vsubs')==='1'?'showing':'disabled'}
+var card=el('div','vcard'),bar=el('div','vbar'),chips=SPEEDS.map(function(x){var b=btn('x'+x,function(){put('vrate',String(x));v.defaultPlaybackRate=v.playbackRate=x;paint()},'chip');b.dataset.rate=x;return b});
+var cc=btn(t('الترجمة','Arabic subtitles'),function(){put('vsubs',get('vsubs')==='1'?'0':'1');showSubs();paint()},'chip cc');
+function paint(){chips.forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.rate===rate())});cc.setAttribute('aria-pressed',get('vsubs')==='1')}
+paint();
+v.onratechange=function(){if(v.isConnected&&v.readyState&&v.playbackRate!==rate()){put('vrate',String(v.playbackRate));paint()}};
+bar.dir='ltr';bar.append.apply(bar,chips.concat(cc));card.append(el('h3','',t('شاهد شرح الشابتر','Watch the chapter')),v,bar);
+queueMicrotask(showSubs);return card}
+function drawChapter(n,id){stopVideos();CC=chOf(n);var L=$('lesson');L.innerHTML='';
 CC.sections.forEach(function(s,i){var n=sectionNode(CC,s,!i);L.appendChild(n);if(s.no==='5.2'){live.forEach(function(x){L.appendChild(x)});var q=el('section','');q.id='s5-2q';q.dataset.tab='أسئلة 5.2|5.2 questions';q.appendChild(n.querySelector('.quick'));L.appendChild(q)}});
 L.append(whenNode(CC),termsSec,quizSec);fillTerms(CC);
+L.querySelector('.kicker').after(videoCard(CC.ch));
 secs=[].slice.call(L.querySelectorAll('section'));$('tabs').innerHTML='';
 secs.forEach(function(s){var p=s.dataset.tab.split('|'),a=el('a','','<span class="sh">'+(p[0]===p[1]?'<bdi>'+p[0]+'</bdi>':bi(p[0],p[1]))+'</span><span class="lg">'+titleOf(s)+'</span>');a.href='#'+s.id;a.onclick=function(e){e.preventDefault();to(s)};$('tabs').appendChild(a)});
 at=Math.max(0,secs.map(function(s){return s.id}).indexOf(id));only()}
@@ -1762,7 +1787,7 @@ var x=e.state||{s:'home',d:0};if(window.MXCLOSE&&x.s!=='game'){var f=window.MXCL
 if(x.s==='game'){op('back');return}
 if(x.s===screen&&(x.s!=='lesson'||x.ch===CC.ch)){at_=x;return}render(x)});
 window.NAV={open:function(close){window.MXCLOSE=close;at_={s:'game',d:at_.d+1};op('pushState',at_)},closed:function(){if(!window.MXCLOSE)return;window.MXCLOSE=null;at_={s:'home',d:Math.max(0,at_.d-1)};op('back')}};
-function show(s){if(screen==='home'||screen==='lesson')pos[key()]=window.scrollY;screen=s;
+function show(s){if(screen==='home'||screen==='lesson')pos[key()]=window.scrollY;screen=s;if(s!=='lesson')stopVideos();
 var k=run?kc(run.kind):0,n=s==='lesson'?CC.ch:(s==='quiz'||s==='results')?k:0;
 document.querySelector('header .t').innerHTML=n?t('الشابتر '+M(n),'Chapter '+n):t('تفاضل وتكامل ٢','Calculus 2');$('home').hidden=s!=='home';$('lesson').hidden=s!=='lesson';$('view').hidden=s==='home'||s==='lesson';
 $('back').hidden=s==='home';$('tabs').hidden=$('where').hidden=$('pager').hidden=s!=='lesson';$('go').hidden=s!=='home';document.documentElement.classList.remove('menu');if(s==='home')home();if(s==='lesson')starts();window.scrollTo(0,0);if(s==='lesson')spy();if(s==='home'||s==='results')RB.rise($(s==='home'?'home':s==='lesson'?'lesson':'view').children)}
@@ -1851,7 +1876,7 @@ addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationF
 $('where').onclick=function(e){e.stopPropagation();menu(!document.documentElement.classList.contains('menu'))};
 document.addEventListener('click',function(e){if(!e.target.closest('#tabs'))menu(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.documentElement.classList.contains('menu')){menu(false);$('where').focus()}});
-function only(){secs.forEach(function(s,i){s.hidden=i!==at});spy()}
+function only(){if(at)stopVideos();secs.forEach(function(s,i){s.hidden=i!==at});spy()}
 var at=at||0;function spy(){if(!secs.length)return;
 [].forEach.call($('tabs').children,function(a,i){var on=i===at,n=$('tabs');a.setAttribute('aria-current',on);if(on)n.scrollLeft+=a.getBoundingClientRect().left-n.getBoundingClientRect().left-n.clientWidth/2+a.offsetWidth/2});
 where();var last=at===secs.length-1,n=secs[at+1],k='all-'+CC.ch,r=runOf(k),p=n&&n.dataset.tab.split('|');
